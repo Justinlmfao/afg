@@ -168,6 +168,13 @@ phrase that matters most.
 - No small labels above headings. A name or a pair of years goes under the
   heading (`.case-period`). Dates above a stage of a case, and "Part 1 · Maths"
   on the lesson, stay: they are information, not decoration.
+- Interactive pieces ask for a guess before they show an answer, the way a
+  lesson does (`Guess.astro` on Home, `TryIt.astro` on the sample lesson).
+  Real figures carry their source; invented ones say so. Both show the answer
+  outright without JavaScript.
+- Photographs in a grid open in `Viewer.astro`, over the page.
+- On the timeline (`Timeline.astro`) a filled dot is ours, in the colour of
+  the work; a hollow dot is something the government did. Keep them apart.
 - Straight quotes in the source become typeset ones (’ “ ”) on the built
   pages, by `scripts/smart-quotes.mjs`. Type whichever is easier.
 - Motion only answers a press, in the header:

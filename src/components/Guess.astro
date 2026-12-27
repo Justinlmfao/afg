@@ -1,0 +1,74 @@
+---
+// A hundred homes. The reader guesses how many low-income ones had internet,
+// then checks. Without JavaScript the answer is simply shown.
+import { guess, guessWords as w } from '../data/guess';
+import { getLangFromUrl, localizePath } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const homes = Array.from({ length: 100 }, (_, i) => i + 1);
+---
+
+<div
+  class="guess"
+  data-answer={guess.answer}
+  data-close={w.close[lang]}
+  data-high={w.high[lang]}
+  data-low={w.low[lang]}
+>
+  <p class="guess-question">{w.question[lang]}</p>
+  <div class="guess-homes" aria-hidden="true">
+    {homes.map((n) => <span class:list={[n <= guess.answer && 'is-on']} />)}
+  </div>
+  <div class="guess-ask">
+    <label>
+      <span>{w.label[lang]}</span>
+      <output>{guess.start}%</output>
+      <input type="range" name="guess" min="0" max="100" step="1" value={guess.start} />
+    </label>
+    <button class="btn" type="button">{w.check[lang]}</button>
+  </div>
+  <div class="guess-answer">
+    <p class="guess-verdict" role="status">{w.high[lang]}</p>
+    <div class="guess-after">
+      <p>{w.after[lang]}</p>
+      <p class="guess-links">
+        <a class="textlink" href={localizePath('/policy/think-first', lang)}>{w.link[lang]}</a>
+        <a class="guess-source" href={guess.source} rel="noopener">{w.sourceName[lang]}</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.guess').forEach((box) => {
+    const answer = Number(box.dataset.answer);
+    const slider = box.querySelector('input')!;
+    const shown = box.querySelector('output')!;
+    const verdict = box.querySelector<HTMLElement>('.guess-verdict')!;
+    const homes = [...box.querySelectorAll('.guess-homes span')];
+    const fill = (n: number) => homes.forEach((home, i) => home.classList.toggle('is-on', i < n));
+
+    const move = () => {
+      const n = Number(slider.value);
+      shown.textContent = `${n}%`;
+      slider.setAttribute('aria-valuetext', `${n}%`);
+      fill(n);
+    };
+    box.dataset.step = 'guess';
+    verdict.textContent = '';
+    slider.addEventListener('input', move);
+    move();
+
+    box.querySelector('button')!.addEventListener('click', () => {
+      const n = Number(slider.value);
+      fill(answer);
+      // The homes between the guess and the truth are outlined
+      homes.forEach((home, i) => home.classList.toggle('is-gap', i >= Math.min(n, answer) && i < Math.max(n, answer)));
+      box.dataset.step = 'done';
+      verdict.textContent =
+        (Math.abs(n - answer) <= 3 ? box.dataset.close : n > answer ? box.dataset.high : box.dataset.low) ?? '';
+      verdict.tabIndex = -1;
+      verdict.focus({ preventScroll: true });
+    });
+  });
+</script>

@@ -34,7 +34,7 @@ const t = ui[getLangFromUrl(Astro.url)];
         </li>
         <li id="schools">
           <h2>学校与伙伴</h2>
-          <p>如果你的学校或机构服务基层家庭的孩子，我们很希望和你合作。课程、导师和器材都由我们负责。</p>
+          <p>如果你的学校或机构服务基层家庭的孩子，我们很希望和你合作。课程、导师和器材都由我们负责。<a href="/zh-hans/teaching/schools">了解详情</a></p>
         </li>
         <li>
           <h2>其他查询</h2>
@@ -60,6 +60,15 @@ const t = ui[getLangFromUrl(Astro.url)];
             如果您是真人，请勿填写此栏： <input name="_gotcha" tabindex="-1" autocomplete="off" />
           </label>
         </p>
+
+        <fieldset class="field as">
+          <legend>我是</legend>
+          <div class="as-row">
+            <label><input type="radio" name="writing_as" value="Student" /><span>学生</span></label>
+            <label><input type="radio" name="writing_as" value="School or organisation" /><span>学校或机构</span></label>
+            <label><input type="radio" name="writing_as" value="Something else" /><span>其他</span></label>
+          </div>
+        </fieldset>
 
         <div class="field">
           <label for="name">姓名</label>
@@ -126,6 +135,11 @@ const t = ui[getLangFromUrl(Astro.url)];
       if (error) error.hidden = false;
     }
   });
+
+  // A link to #schools or #students already says who is writing
+  const as: Record<string, string> = { '#schools': 'School or organisation', '#students': 'Student' };
+  const choice = form?.querySelector<HTMLInputElement>(`input[name="writing_as"][value="${as[location.hash]}"]`);
+  if (choice) choice.checked = true;
 
   // Coming back with the browser's Back button restores a usable form
   window.addEventListener('pageshow', reset);

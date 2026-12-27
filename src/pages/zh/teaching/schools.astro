@@ -1,0 +1,137 @@
+---
+// Traditional Chinese page for schools. Keep in step with
+// src/pages/teaching/schools.astro. Keep each paragraph on one source line.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTop from '../../../components/PageTop.astro';
+import Steps from '../../../components/Steps.astro';
+import Photo from '../../../components/Photo.astro';
+import FigureRow from '../../../components/FigureRow.astro';
+import '../../../styles/pages/teaching.css';
+import { getCollection } from 'astro:content';
+import { facts as f } from '../../../data/facts';
+
+const modules = (await getCollection('programs'))
+  .filter((m) => !m.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+const questions = [
+  { q: '要付費嗎？', a: '不用。我們的教學永遠免費。' },
+  {
+    q: '由誰來教？',
+    a: '由中學生任教。每位導師都先完成我們的培訓，並跟從書面課程。上課時，必定有一位貴校職員在場。',
+  },
+  {
+    q: '每組有多少人？',
+    a: '人數不多，讓每個孩子都得到照顧。以我們的示範課堂為例，每 8 至 10 位學生配 2 位導師。',
+  },
+  {
+    q: '孩子會用哪些人工智能工具？',
+    a: '只用貴校批准的工具。孩子先自己嘗試每道題目，再向人工智能要提示，永遠不直接問答案。',
+  },
+  { q: '孩子的資料怎樣處理？', a: '我們不收集孩子的個人資料。' },
+  { q: '我們不是學校，也可以聯絡你們嗎？', a: '可以。我們也和社區中心及兒童計劃合作。' },
+];
+---
+
+<BaseLayout
+  title="給學校"
+  pageClass="page-teaching tone-teaching"
+  description="為香港的小學和兒童計劃提供免費的人工智能課堂和補習。課程、受訓學生導師和器材，都由我們帶來。"
+>
+  <PageTop vertical="教學" band>
+    <p class="back"><a class="textlink" href="/zh/teaching">我們的教學</a></p>
+    <h1>我們到你的學校上課，<wbr /><span class="drawn-under">全部免費</span>。</h1>
+    <p class="lead">
+      如果你負責一間小學、社區中心，或服務基層家庭的兒童計劃，我們的學生導師可以到你那裡上課。課程、導師和器材，都由我們帶來。
+    </p>
+    <div class="actions">
+      <a class="btn-light" href="/zh/get-involved#schools">邀請我們</a>
+      <a class="textlink" href="/zh/teaching/sample-lesson">先試一課</a>
+    </div>
+  </PageTop>
+
+  <section class="sec" aria-labelledby="how-it-works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-it-works">你只需要<wbr />一個房間<wbr />和一位職員。</h2>
+      </div>
+      <Steps
+        items={[
+          { name: '寫信給我們', text: '介紹一下你的學生。我們通常會在一星期內回覆。' },
+          { name: '批准工具', text: '我們只用貴校批准的人工智能工具。' },
+          { name: '我們到場', text: '帶同課程、受訓導師和器材。' },
+          { name: '你在場', text: '上課時，必定有一位貴校職員在場。' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <figure class="photo">
+    <Photo
+      name="teaching-ai-tools.jpg"
+      alt="兩位導師在天主教領島學校，向一班小學生介紹人工智能助理可以做什麼。"
+      sizes="100vw"
+      position="50% 34%"
+    />
+    <figcaption class="wrap">在天主教領島學校，向學生介紹人工智能助理。</figcaption>
+  </figure>
+
+  <section class="sec" aria-labelledby="what-they-learn">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="what-they-learn">你的學生會學到什麼</h2>
+        <p><a class="textlink" href="/zh/teaching#modules">單元詳情</a></p>
+      </div>
+      <ul class="offer">
+        {
+          modules.map((m) => (
+            <li>
+              <h3>{m.data.title_zh}</h3>
+              <p>{m.data.summary_zh}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec washed" aria-labelledby="good-to-know">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="good-to-know">你可能想知道</h2>
+      </div>
+      <div class="people">
+        {
+          questions.map(({ q, a }) => (
+            <details class="person">
+              <summary>
+                <span class="person-head"><h3>{q}</h3></span>
+              </summary>
+              <div class="prose"><p>{a}</p></div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="so-far">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="so-far">我們教過的地方</h2>
+        <p>
+          我們在七間學校上課，包括天主教領島學校和 Kennedy Town School，也和 St. Barnabas' Home &amp; Society 及 10% Organisation 合作。
+        </p>
+      </div>
+      <FigureRow
+        inline
+        items={[
+          { figure: f.children.value, label: '教過的孩子' },
+          { figure: f.schools.value, label: '學校' },
+          { figure: f.tutors.value, label: '受訓學生導師' },
+          { figure: `${f.bandUp.value}${f.bandUp.unit}`, label: `自 ${f.bandUp.since} 年起，至少升了一個組別的學生` },
+        ]}
+      />
+      <a class="btn" href="/zh/get-involved#schools">邀請我們到你的學校</a>
+    </div>
+  </section>
+</BaseLayout>

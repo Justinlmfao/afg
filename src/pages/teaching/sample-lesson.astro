@@ -6,6 +6,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTop from '../../components/PageTop.astro';
 import Worksheet from '../../components/Worksheet.astro';
+import TryIt from '../../components/TryIt.astro';
 import Lesson from '../_lesson.astro';
 import '../../styles/pages/teaching.css';
 ---
@@ -28,6 +29,16 @@ import '../../styles/pages/teaching.css';
       <li><span>Staffing</span>2 tutors for every 8–10 students</li>
     </ul>
   </PageTop>
+
+  <section class="sec no-print" aria-labelledby="try">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="try">Try it yourself</h2>
+        <p>Guess first, then check. That's how every lesson works.</p>
+      </div>
+      <TryIt />
+    </div>
+  </section>
 
   <section class="sec" aria-label="The lesson">
     <div class="wrap">

@@ -1,6 +1,7 @@
 ---
 name: "David Dong"
 role: "Technical"
+photo: "team-david-dong.jpg"
 role_zh: "技術"
 role_hans: "技术"
 bio_zh:

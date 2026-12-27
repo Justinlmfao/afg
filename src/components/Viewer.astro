@@ -1,0 +1,72 @@
+---
+// Opens any photograph in a PhotoGrid over the page, with the ones before and
+// after it. Each photo is still a plain link to its full-size file, which is
+// what happens without JavaScript. Put one Viewer on a page with grids.
+import { getLangFromUrl } from '../i18n';
+
+const w = {
+  en: { name: 'Photographs', back: 'Previous photo', next: 'Next photo', close: 'Close' },
+  zh: { name: '相片', back: '上一張', next: '下一張', close: '關閉' },
+  hans: { name: '照片', back: '上一张', next: '下一张', close: '关闭' },
+}[getLangFromUrl(Astro.url)];
+---
+
+<dialog class="viewer" aria-label={w.name}>
+  <figure>
+    <img alt="" />
+    <figcaption><span class="viewer-count"></span><span class="viewer-text" aria-hidden="true"></span></figcaption>
+  </figure>
+  <button class="viewer-back" type="button" aria-label={w.back}><span aria-hidden="true"></span></button>
+  <button class="viewer-next" type="button" aria-label={w.next}><span aria-hidden="true"></span></button>
+  <button class="viewer-close" type="button" aria-label={w.close}><span aria-hidden="true"></span></button>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.photo-grid a')];
+
+  if (viewer && links.length && typeof viewer.showModal === 'function') {
+    const picture = viewer.querySelector('img')!;
+    const count = viewer.querySelector('.viewer-count')!;
+    const text = viewer.querySelector('.viewer-text')!;
+    let at = 0;
+
+    const show = (i: number) => {
+      at = (i + links.length) % links.length;
+      const words = links[at].querySelector('img')?.alt ?? '';
+      picture.src = links[at].href;
+      picture.alt = words;
+      text.textContent = words;
+      count.textContent = `${at + 1} / ${links.length}`;
+      // Fetch the next one early, so it is there when asked for
+      new Image().src = links[(at + 1) % links.length].href;
+    };
+
+    links.forEach((link, i) =>
+      link.addEventListener('click', (event) => {
+        // Leave "open in a new tab" alone
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        show(i);
+        viewer.showModal();
+      })
+    );
+    viewer.querySelector('.viewer-back')!.addEventListener('click', () => show(at - 1));
+    viewer.querySelector('.viewer-next')!.addEventListener('click', () => show(at + 1));
+    viewer.querySelector('.viewer-close')!.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', (event) => event.target === viewer && viewer.close());
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(at - 1);
+      if (event.key === 'ArrowRight') show(at + 1);
+    });
+    // Closing puts the reader back on the photo they ended on
+    viewer.addEventListener('close', () => links[at].focus());
+
+    let from = 0;
+    viewer.addEventListener('touchstart', (event) => (from = event.changedTouches[0].clientX), { passive: true });
+    viewer.addEventListener('touchend', (event) => {
+      const moved = event.changedTouches[0].clientX - from;
+      if (Math.abs(moved) > 50) show(at + (moved < 0 ? 1 : -1));
+    });
+  }
+</script>

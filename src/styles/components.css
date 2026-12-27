@@ -335,6 +335,11 @@
   border-top: 0;
 }
 
+/* The link back to the section, above the title of a page inside it */
+.page-top .back {
+  margin: 0 0 1rem;
+}
+
 .page-top h1 {
   max-width: 22ch;
 }
@@ -1592,8 +1597,43 @@ div.person {
   text-underline-offset: 4px;
 }
 
+/* A portrait at the start of the row, where there is one */
+.person-photo {
+  flex: none;
+  width: 5.25rem;
+  overflow: hidden;
+}
+
+.person-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.person > summary:hover .person-photo img {
+  transform: scale(1.03);
+}
+
 .person-head {
   display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 40rem) {
+  .person-photo {
+    width: 7.5rem;
+  }
+
+  .person > summary:has(.person-photo) {
+    gap: 1.6rem;
+  }
+
+  /* The bio lines up with the name, not the portrait */
+  .person:has(.person-photo) .prose {
+    padding-left: 9.1rem;
+  }
 }
 
 .person-role {
@@ -1747,4 +1787,502 @@ html[lang^='zh'] .annotated .pins li {
   font-family: var(--serif);
   font-size: var(--step-0);
   line-height: 1.6;
+}
+
+/* ---- The story so far (Timeline.astro) ---------------------------------- */
+.timeline {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 0 1.75rem 2rem;
+}
+
+/* The line runs from dot to dot and stops at the last */
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 0.8em;
+  bottom: -0.8em;
+  left: 5px;
+  width: 2px;
+  background: var(--rule);
+}
+
+.timeline li::after {
+  content: '';
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline li:not([class*='tone'])::after {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.timeline li.is-gov::after {
+  background: var(--paper);
+}
+
+.timeline-when {
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.timeline-who {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.timeline [class*='tone'] .timeline-who {
+  color: var(--accent);
+}
+
+.timeline li a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+}
+
+.timeline li a:hover {
+  text-decoration-color: var(--accent);
+}
+
+@media (min-width: 40rem) {
+  .timeline li {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+
+  .timeline-who {
+    padding-top: 0.25rem;
+  }
+}
+
+/* ---- Try it (TryIt.astro) ----------------------------------------------- */
+.tryit {
+  max-width: 46rem;
+}
+
+.tryit-question {
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.tryit-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 2.5rem);
+  margin-top: var(--space-4);
+}
+
+.tryit-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ink);
+}
+
+.tryit-side h3 {
+  font-size: var(--step-1);
+}
+
+.tryit-side label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+}
+
+/* On a phone each number sits under its label, so the two sides line up */
+@media (max-width: 39.99rem) {
+  .tryit-side label {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.tryit-side label span {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.tryit-side output {
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.tryit-side input {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.tryit-pick {
+  justify-content: center;
+}
+
+.tryit-answer p {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.tryit-answer b {
+  display: block;
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.tryit-bar {
+  height: 10px;
+  margin-top: 0.5rem;
+  background: var(--wash);
+}
+
+.tryit-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--v, 0));
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tryit-verdict {
+  min-height: 3.4em;
+  margin-top: var(--space-4);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.tryit-change {
+  width: fit-content;
+}
+
+.tryit-note {
+  margin-top: var(--space-4);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Before a guess the answer stays hidden; after it, the buttons go */
+.tryit[data-step='guess'] :is(.tryit-answer, .tryit-verdict, .tryit-change, input),
+.tryit[data-step='play'] .tryit-pick,
+.tryit:not([data-step]) :is(.tryit-pick, .tryit-change, input) {
+  display: none;
+}
+
+/* ---- Guess first (Guess.astro): a hundred homes ------------------------- */
+.guess {
+  max-width: 46rem;
+}
+
+.guess-question {
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+html[lang^='zh'] .guess-question {
+  max-width: 24em;
+  line-height: 1.5;
+}
+
+.guess-homes {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: clamp(3px, 0.7vw, 7px);
+  margin-top: var(--space-4);
+}
+
+/* Each home is a little gable */
+.guess-homes span {
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+  transition: background-color 250ms ease;
+}
+
+.guess-homes .is-on {
+  background: var(--accent);
+}
+
+.guess-homes .is-gap {
+  background: var(--pencil);
+}
+
+.guess-homes .is-on.is-gap {
+  background: var(--accent);
+}
+
+.guess-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: var(--space-4);
+}
+
+.guess-ask label {
+  display: grid;
+  flex: 1 1 16rem;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+.guess-ask label span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guess-ask output {
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.guess-ask input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.guess-answer {
+  margin-top: var(--space-4);
+}
+
+.guess-verdict {
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  line-height: 1.2;
+  color: var(--ink);
+  outline: none;
+}
+
+.guess-after > p:first-child {
+  max-width: var(--text-w);
+  margin-top: 0.8rem;
+}
+
+.guess-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  margin-top: 0.4rem;
+}
+
+.guess-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.guess[data-step='guess'] .guess-after,
+.guess[data-step='done'] .guess-ask,
+.guess:not([data-step]) .guess-ask {
+  display: none;
+}
+
+.guess[data-step='guess'] .guess-answer {
+  margin: 0;
+}
+
+/* ---- The photo viewer (Viewer.astro) ------------------------------------ */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b0c0e;
+  color: var(--cream);
+  overscroll-behavior: contain;
+}
+
+.viewer::backdrop {
+  background: none;
+}
+
+.viewer[open] {
+  animation: viewer-in 220ms ease both;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.viewer figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  height: 100%;
+  margin: 0;
+  padding: 4rem clamp(1rem, 6vw, 5.5rem) 1.5rem;
+  pointer-events: none;
+}
+
+.viewer img {
+  place-self: center;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.viewer figcaption {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  min-height: 3.2em;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.viewer-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
+}
+
+.viewer-text {
+  max-width: 40rem;
+}
+
+.viewer button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.viewer button:focus-visible {
+  outline-color: var(--cream);
+  outline-offset: -4px;
+}
+
+.viewer-back,
+.viewer-next {
+  top: calc(50% - 24px);
+}
+
+.viewer-back {
+  left: 0.5rem;
+}
+
+.viewer-next {
+  right: 0.5rem;
+}
+
+.viewer-close {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.viewer-back span,
+.viewer-next span {
+  width: 14px;
+  height: 14px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transition: translate 200ms ease;
+  rotate: 45deg;
+}
+
+.viewer-back span {
+  rotate: 225deg;
+}
+
+.viewer-back:hover span {
+  translate: -3px 0;
+}
+
+.viewer-next:hover span {
+  translate: 3px 0;
+}
+
+.viewer-close span {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.viewer-close span::before,
+.viewer-close span::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+.viewer-close span::after {
+  rotate: -45deg;
+}
+
+/* On a phone the two arrows drop below the photo, within thumb's reach */
+@media (max-width: 39.99rem) {
+  .viewer figure {
+    padding: 4rem 0 5rem;
+  }
+
+  .viewer figcaption {
+    justify-content: start;
+    padding-inline: var(--gutter);
+  }
+
+  .viewer-back,
+  .viewer-next {
+    top: auto;
+    bottom: 1rem;
+  }
 }

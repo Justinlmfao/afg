@@ -23,7 +23,7 @@
   --night-muted: #b9b6ae;  /* secondary text on night      8.8:1 */
   --night-rule: #3a3b3f;
   --mark: #ffe27a;         /* highlighter behind ink text, once per page */
-  --pencil: #c4441c;       /* hand-drawn marks and handwritten notes   4.9:1 */
+  --pencil: #b93d17;       /* hand-drawn marks and handwritten notes   5.6:1, 4.9:1 on a wash */
   --field: #868a87;        /* form field borders           3.5:1 */
 
   /* The two halves of the work each have a colour: Policy is the navy,

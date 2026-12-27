@@ -118,10 +118,6 @@
     max-width: 26ch;
   }
 
-  .back {
-    margin: 0 0 0.6rem;
-  }
-
   /* The paper reads like a paper: the serif, at text size */
   /* The paper's sections, beside it as you read (above it on a phone) */
   .paper-toc ul {

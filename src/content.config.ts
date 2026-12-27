@@ -117,6 +117,8 @@ const team = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
+    // A portrait in src/assets/photos/: head and shoulders, 4 wide to 5 tall.
+    photo: z.string().optional(),
     role_zh: z.string().optional(),
     role_hans: z.string().optional(),
     bio_zh: z.array(z.string()).optional(),

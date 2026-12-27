@@ -10,6 +10,8 @@ import Ledger from '../components/Ledger.astro';
 import Steps from '../components/Steps.astro';
 import Gallery from '../components/Gallery.astro';
 import MarginNote from '../components/MarginNote.astro';
+import Guess from '../components/Guess.astro';
+import { guessWords } from '../data/guess';
 import '../styles/pages/home.css';
 import { getCollection } from 'astro:content';
 import { facts, showSamples } from '../data/facts';
@@ -126,6 +128,17 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
       <Case id="ai-for-all" {...story}>
         <a slot="claim-more" href="/policy#ai-for-all">{story.more}</a>
       </Case>
+    </div>
+  </section>
+
+  <!-- Guess, then check: the way we teach, on the gap we write about -->
+  <section class="sec tone-policy washed" aria-labelledby="guess-h">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="guess-h">{guessWords.title[lang]}</h2>
+        <p>{guessWords.side[lang]}</p>
+      </div>
+      <Guess />
     </div>
   </section>
 

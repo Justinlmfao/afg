@@ -5,6 +5,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageTop from '../../../components/PageTop.astro';
 import Worksheet from '../../../components/Worksheet.astro';
+import TryIt from '../../../components/TryIt.astro';
 import Lesson from '../_lesson.astro';
 import '../../../styles/pages/teaching.css';
 ---
@@ -26,6 +27,16 @@ import '../../../styles/pages/teaching.css';
       <li><span>人手</span>每 8–10 位學生配 2 位導師</li>
     </ul>
   </PageTop>
+
+  <section class="sec no-print" aria-labelledby="try">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="try">親自試試</h2>
+        <p>先猜，再核對。我們每一節課都是這樣。</p>
+      </div>
+      <TryIt />
+    </div>
+  </section>
 
   <section class="sec" aria-label="課堂內容">
     <div class="wrap">
