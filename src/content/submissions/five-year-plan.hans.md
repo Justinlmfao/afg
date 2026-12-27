@@ -3,7 +3,7 @@
 title: "第一个五年规划（2026–2030）"
 lang: hans
 key: five-year-plan
-date: "2026"
+date: "2026-06/2026-08"
 area: "人工智能与经济政策"
 status: submitted
 ask: "延续并深化 AI for All，把资源投放到有需要的地方。"

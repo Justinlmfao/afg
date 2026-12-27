@@ -102,7 +102,8 @@ export const story: Moment[] = [
     link: '/policy#record',
   },
   {
-    date: '2026',
+    // Sent during the public consultation, 15 June to 14 August
+    date: '2026-06/2026-08',
     who: 'policy',
     text: {
       en: 'We send our submission to the First Five-Year Plan (2026–2030): keep AI for All going, and take it deeper.',
@@ -110,6 +111,16 @@ export const story: Moment[] = [
       hans: '我们就第一个五年规划（2026–2030）提交意见书：延续并深化 AI for All。',
     },
     link: '/policy#submissions',
+  },
+  {
+    date: '2026-09',
+    who: 'government',
+    text: {
+      en: 'The First Five-Year Plan is published. It commits to raising the AI literacy of the public and of students.',
+      zh: '第一個五年規劃公布，承諾提升市民和學生的人工智能素養。',
+      hans: '第一个五年规划公布，承诺提升市民和学生的人工智能素养。',
+    },
+    link: '/policy#record-five-year-plan',
   },
   {
     who: 'both',

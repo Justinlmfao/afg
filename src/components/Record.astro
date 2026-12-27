@@ -43,3 +43,16 @@ const lang = getLangFromUrl(Astro.url);
     ))
   }
 </div>
+
+<script>
+  // A link to one topic, such as /policy#record-retraining, opens it
+  const openTopic = () => {
+    const topic = location.hash && document.getElementById(location.hash.slice(1));
+    if (topic instanceof HTMLDetailsElement && topic.closest('.on-record')) {
+      topic.open = true;
+      topic.scrollIntoView();
+    }
+  };
+  openTopic();
+  addEventListener('hashchange', openTopic);
+</script>
