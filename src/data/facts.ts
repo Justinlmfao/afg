@@ -63,10 +63,10 @@ export const facts = {
     source: 'https://www.info.gov.hk/gia/general/202606/10/P2026061000476.htm',
   },
   now: {
-    en: 'Working on our submission to the First Five-Year Plan (2026–2030), and going back to Ho Man Tin Ling To Catholic School next year with new tutors.',
-    zh: '正在撰寫第一個五年規劃（2026–2030）的意見書；明年會帶新一批導師重返天主教領島學校。',
-    hans: '正在撰写第一个五年规划（2026–2030）的意见书；明年会带新一批导师重返天主教领岛学校。',
-    updated: '2026-11',
+    en: 'Our First Five-Year Plan submission is in: keep AI for All going, and take it deeper. Now working on the 2027–28 Budget, and going back to Ho Man Tin Ling To Catholic School next year with new tutors.',
+    zh: '已就第一個五年規劃提交意見書，要求延續並深化 AI for All。現正準備 2027–28 年度財政預算案的意見書；明年會帶新一批導師重返天主教領島學校。',
+    hans: '已就第一个五年规划提交意见书，要求延续并深化 AI for All。现正准备 2027–28 年度财政预算案的意见书；明年会带新一批导师重返天主教领岛学校。',
+    updated: '2026-12',
   },
 };
 
