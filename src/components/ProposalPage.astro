@@ -19,14 +19,16 @@ interface Props {
 const { submission: s } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = ui[lang].proposal;
-const { Content } = await render(s.entry);
+const { Content, headings } = await render(s.entry);
+// The paper's own sections, for the list that stays beside it as you read
+const sections = headings.filter((h) => h.depth === 3);
 
 const sent = formatDate(s.date, lang, 'long');
 const year = s.date.slice(0, 4);
 const address = new URL(localizePath(`/policy/${s.key}`, lang) + '/', Astro.site).href;
 ---
 
-<BaseLayout title={s.short ?? s.title} description={s.summary} pageClass="page-policy tone-policy">
+<BaseLayout title={s.short ?? s.title} description={s.ask ?? s.summary} pageClass="page-policy tone-policy">
   <PageTop vertical="政策" band>
     <p class="back"><a class="textlink" href={localizePath('/policy#submissions', lang)}>{t.back}</a></p>
     <p class="meta-line">
@@ -77,6 +79,17 @@ const address = new URL(localizePath(`/policy/${s.key}`, lang) + '/', Astro.site
         <h2 id="paper">{t.paper}</h2>
         <p>{t.paperNote}</p>
         {s.pdf && <p><a class="textlink" href={s.pdf}>{t.pdf}</a></p>}
+        {
+          sections.length > 2 && (
+            <nav class="paper-toc" aria-label={ui[lang].onThisPage}>
+              <ul>
+                {sections.map((h) => (
+                  <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                ))}
+              </ul>
+            </nav>
+          )
+        }
       </div>
       <div>
         <article class="paper">
@@ -89,3 +102,30 @@ const address = new URL(localizePath(`/policy/${s.key}`, lang) + '/', Astro.site
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Marks the section being read in the list beside the paper
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.paper-toc a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a])
+  );
+  const heads = [...document.querySelectorAll<HTMLElement>('.paper h3[id]')];
+  const mark = () => {
+    const line = window.innerHeight * 0.35;
+    const now = heads.filter((h) => h.getBoundingClientRect().top < line).pop();
+    links.forEach((a, id) => (id === now?.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  if (heads.length) {
+    let waiting = false;
+    const soon = () => {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(() => {
+        waiting = false;
+        mark();
+      });
+    };
+    window.addEventListener('scroll', soon, { passive: true });
+    window.addEventListener('resize', soon);
+    mark();
+  }
+</script>

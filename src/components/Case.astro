@@ -35,7 +35,7 @@ interface Stage {
 }
 interface Props {
   id?: string;
-  /** A small line above the title, e.g. "AI for All, 2024–2026". */
+  /** A small line under the title, e.g. "AI for All, 2024–2026". */
   period?: string;
   /** States the arc, without the number. May contain <wbr> and nowrap spans. */
   title: string;
@@ -66,8 +66,8 @@ const gaps = stages.map((stage, i) =>
 
 <div class="case">
   <div class="sec-head">
-    {period && <p class="kicker-date">{period}</p>}
     <h2 id={id} set:html={title} />
+    {period && <p class="case-period">{period}</p>}
     <slot name="intro" />
   </div>
   <slot name="figures" />

@@ -10,16 +10,24 @@
 interface Props {
   /** The heading level of each part: 3 inside the Teaching page, 2 on the lesson's own page. */
   level?: 2 | 3;
+  /** Teaching page: each part folds away under its title. The lesson's own page shows everything, ready to print. */
+  fold?: boolean;
 }
+const { fold = false } = Astro.props;
+const Part = fold ? 'details' : 'article';
+const Head = fold ? 'summary' : 'div';
+const Box = fold ? 'span' : 'div';
 const Heading = Astro.props.level === 2 ? 'h2' : 'h3';
 ---
 
-<div class="lesson">
-  <article class="rail lesson-part">
-    <div class="rail-head">
-      <p class="part-tag">第一部分 · 数学 · 30 分钟</p>
-      <Heading>数字大，不代表比较强</Heading>
-    </div>
+<div class:list={['lesson', fold && 'lesson-folded']}>
+  <Part class:list={fold ? 'person lesson-fold' : 'rail lesson-part'}>
+    <Head class:list={!fold && 'rail-head'}>
+      <Box class="person-head">
+        <span class="part-tag">第一部分 · 数学 · 30 分钟</span>
+        <Heading>数字大，不代表比较强</Heading>
+      </Box>
+    </Head>
     <div class="prose">
       <p class="objective">
         <b>学习目标</b>学生计算一个比率，并解释为什么一个较大的数字，也可能输给较小的那个。
@@ -40,13 +48,15 @@ const Heading = Astro.props.level === 2 ? 'h2' : 'h3';
         <b>留意</b>算式做对、却说不出为什么答案出乎意料的学生。能解释才是目标，乘法只是过程。
       </p>
     </div>
-  </article>
+  </Part>
 
-  <article class="rail lesson-part">
-    <div class="rail-head">
-      <p class="part-tag">第二部分 · 英文 · 30 分钟</p>
-      <Heading>把理由写出来</Heading>
-    </div>
+  <Part class:list={fold ? 'person lesson-fold' : 'rail lesson-part'}>
+    <Head class:list={!fold && 'rail-head'}>
+      <Box class="person-head">
+        <span class="part-tag">第二部分 · 英文 · 30 分钟</span>
+        <Heading>把理由写出来</Heading>
+      </Box>
+    </Head>
     <div class="prose">
       <p class="objective">
         <b>学习目标</b>学生写一段短论证，包括主张、证据、公平地写出对方的看法，以及建议。
@@ -71,9 +81,9 @@ const Heading = Astro.props.level === 2 ? 'h2' : 'h3';
         <b>留意</b>把反方论点写成贬低别人的话，例如“有人会选它，因为他玩得差”。这要退回重写。学会公平地说出对方的立场，正是这个练习的意义。
       </p>
     </div>
-  </article>
+  </Part>
 
-  <div class="rail lesson-part">
+  <div class:list={['rail', !fold && 'lesson-part', fold && 'lesson-tie']}>
     <div class="rail-head"></div>
     <div class="prose">
       <p>

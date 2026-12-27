@@ -47,8 +47,8 @@
   }
 
   .ledger-note {
+    width: fit-content;
     margin-top: var(--space-4);
-    color: var(--muted);
   }
 
   .format-intro {
@@ -123,6 +123,50 @@
   }
 
   /* The paper reads like a paper: the serif, at text size */
+  /* The paper's sections, beside it as you read (above it on a phone) */
+  .paper-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+    margin: var(--space-4) 0 0;
+    padding: 0.4rem 0 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+    font-size: var(--step--1);
+  }
+
+  .paper-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  @media (min-width: 56rem) {
+    .paper-toc ul {
+      display: block;
+      max-height: calc(100svh - var(--header-h) - 14rem);
+      overflow-y: auto;
+    }
+
+    .paper-toc a {
+      min-height: 2.1rem;
+      color: var(--muted);
+      font-weight: 400;
+      text-decoration-color: transparent;
+    }
+
+    .paper-toc a:hover,
+    .paper-toc a[aria-current] {
+      color: var(--accent);
+      text-decoration-color: currentColor;
+    }
+
+    .paper-toc a[aria-current] {
+      font-weight: 600;
+    }
+  }
+
   .paper {
     max-width: 38rem;
     font-family: var(--serif);

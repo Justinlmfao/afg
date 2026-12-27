@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/check-design.mjs",
+    "build": "astro build && node scripts/smart-quotes.mjs && node scripts/check-design.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "zh-hans": "node scripts/generate-simplified.mjs",

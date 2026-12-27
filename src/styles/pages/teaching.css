@@ -197,14 +197,32 @@
     color: var(--band-muted);
   }
 
+  /* On the Teaching page each part folds away, in the right-hand column */
+  .lesson-fold .prose {
+    padding-bottom: var(--space-4);
+  }
+
+  .lesson-tie {
+    display: block;
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 56rem) {
+    .lesson-folded {
+      max-width: 46rem;
+      margin-left: calc(17rem + clamp(2rem, 5vw, 5rem));
+    }
+  }
+
   .part-tag {
+    display: block;
     font-size: var(--step--1);
     font-variant-numeric: tabular-nums;
     color: var(--muted);
   }
 
-  .rail-head .part-tag {
-    margin: 0 0 0.4rem;
+  .lesson .part-tag {
+    margin: 0 0 0.3rem;
   }
 
   /* Notes for the tutor: run-in labels, set apart by a rule, not a box */

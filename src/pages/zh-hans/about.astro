@@ -26,46 +26,46 @@ const f = facts;
   description="AI For Good 是一个由香港学生运营的组织，于 2023 年 6 月成立。我们为政府撰写政策建议，也为基层家庭的孩子提供免费补习。"
 >
   <PageTop vertical="关于我们">
-    <h1>政策和教学，<wbr />出于同一个原因。</h1>
+    <h1>政策和教学，<wbr />出于<span class="drawn-under">同一个原因</span>。</h1>
     <p class="lead">
       AI For Good 是一个由香港学生运营的组织，于 {f.founded[lang]}成立。我们做两件事：一是撰写人工智能和经济政策的建议，提交给香港政府，每年大约{f.recsPerYear.word[lang]}项；二是为基层家庭的小学生提供免费补习，到目前为止已教过 {f.children.value} 个孩子。
     </p>
   </PageTop>
 
-  <section class="sec" aria-labelledby="at-a-glance">
+  <figure class="photo photo-tall">
+    <Photo
+      name="vsa-2025-26-group.jpg"
+      alt="年度结束时，导师在写着“Thanks for joining — A.I. For Good 25–26”的白板前合照。"
+      sizes="100vw"
+      position="50% 62%"
+      positionPhone="50% 60%"
+    />
+    <figcaption class="wrap">2025–26 年度结束时的合照。</figcaption>
+  </figure>
+
+  <!-- Justin's own account, in the first person and left in his words. -->
+  <section class="sec" aria-labelledby="why-i-started">
     <div class="wrap rail">
       <div class="rail-head">
-        <h2 id="at-a-glance">概览</h2>
+        <h2 id="why-i-started">我为什么创办它</h2>
       </div>
-      <SummaryList
-        rows={[
-          { key: '成立', value: `${f.founded[lang]}，由 ${f.founders[0]}、${f.founders[1]} 和 ${f.founders[2]} 创办` },
-          { key: '成员', value: `${f.members.value} 位学生` },
-          {
-            key: '政策',
-            value: `每年约 ${f.recsPerYear.value.replace('~', '')} 项建议；自 ${f.recsPerYear.since} 年起，回应每一份施政报告及财政预算案咨询`,
-          },
-          {
-            key: '教学',
-            value: `${f.children.value} 个孩子、${f.schools.value} 所学校、${f.tutors.value} 位受训导师、${f.modules.length} 个单元`,
-          },
-          {
-            key: '成果',
-            value: `${f.aiForAll.budget} 年度财政预算案<a href="/zh-hans/policy#ai-for-all">拨款${f.aiForAll.amount[lang]}推行 AI for All</a>`,
-          },
-          {
-            key: '合作伙伴',
-            value: "天主教领岛学校、Kennedy Town School、St. Barnabas' Home &amp; Society 及 10% Organisation",
-          },
-        ]}
-      />
+      <div class="prose">
+        <h3>为什么做政策研究</h3>
+        <p>
+          人工智能来到香港的速度，比这座城市决定它应该为谁服务还要快。我先在自己的学校看到它，然后是朋友的实习，再然后是政府的规划，每次的情况都一样：本来机会最多的人，最先得到它。没有人刻意这样选择，只是因为从来没有人被问过。我花了两年时间去了解公帑怎样分配、一个决定的代价最后由谁承担。眼看这些决定就在几公里外发生，自己却什么都不做，实在说不过去。所以我们开始写信给作决定的人。
+        </p>
+        <h3>为什么做教学</h3>
+        <p>
+          一开始，只是我们几个同学在学校里互相教人工智能，大多是边玩边学。我们做过很多失败的东西，也做出了几样成功的。很明显，只要有人教你第一步，这些工具能帮到你很多。接着我们也看得很清楚，是谁没有人教。最能从人工智能得益的孩子，往往最没有机会接触它，而这个差距不会自己消失。于是我们把原本在教室里玩得很开心的事，带到一些没有人提供这些的学校。
+        </p>
+        <p class="signed"><span class="hand-note">Justin</span>Justin Lo，创办人兼总监</p>
+      </div>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="why-both">
     <div class="wrap rail">
       <div class="rail-head">
-        <p class="kicker-date">为什么两样都做</p>
         <h2 id="why-both">写政策的人，<wbr />应该见过<wbr />受政策影响的人。</h2>
       </div>
       <div class="prose">
@@ -103,23 +103,33 @@ const f = facts;
     </div>
   </section>
 
-  <!-- Justin's own account, in the first person and left in his words. -->
-  <section class="sec" aria-labelledby="why-i-started">
+  <section class="sec" aria-labelledby="at-a-glance">
     <div class="wrap rail">
       <div class="rail-head">
-        <h2 id="why-i-started">我为什么创办它</h2>
+        <h2 id="at-a-glance">概览</h2>
       </div>
-      <div class="prose">
-        <h3>为什么做政策研究</h3>
-        <p>
-          人工智能来到香港的速度，比这座城市决定它应该为谁服务还要快。我先在自己的学校看到它，然后是朋友的实习，再然后是政府的规划，每次的情况都一样：本来机会最多的人，最先得到它。没有人刻意这样选择，只是因为从来没有人被问过。我花了两年时间去了解公帑怎样分配、一个决定的代价最后由谁承担。眼看这些决定就在几公里外发生，自己却什么都不做，实在说不过去。所以我们开始写信给作决定的人。
-        </p>
-        <h3>为什么做教学</h3>
-        <p>
-          一开始，只是我们几个同学在学校里互相教人工智能，大多是边玩边学。我们做过很多失败的东西，也做出了几样成功的。很明显，只要有人教你第一步，这些工具能帮到你很多。接着我们也看得很清楚，是谁没有人教。最能从人工智能得益的孩子，往往最没有机会接触它，而这个差距不会自己消失。于是我们把原本在教室里玩得很开心的事，带到一些没有人提供这些的学校。
-        </p>
-        <p class="signed">创办人兼总监 Justin Lo</p>
-      </div>
+      <SummaryList
+        rows={[
+          { key: '成立', value: `${f.founded[lang]}，由 ${f.founders[0]}、${f.founders[1]} 和 ${f.founders[2]} 创办` },
+          { key: '成员', value: `${f.members.value} 位学生` },
+          {
+            key: '政策',
+            value: `每年约 ${f.recsPerYear.value.replace('~', '')} 项建议；自 ${f.recsPerYear.since} 年起，回应每一份施政报告及财政预算案咨询`,
+          },
+          {
+            key: '教学',
+            value: `${f.children.value} 个孩子、${f.schools.value} 所学校、${f.tutors.value} 位受训导师、${f.modules.length} 个单元`,
+          },
+          {
+            key: '成果',
+            value: `${f.aiForAll.budget} 年度财政预算案<a href="/zh-hans/policy#ai-for-all">拨款${f.aiForAll.amount[lang]}推行 AI for All</a>`,
+          },
+          {
+            key: '合作伙伴',
+            value: "天主教领岛学校、Kennedy Town School、St. Barnabas' Home &amp; Society 及 10% Organisation",
+          },
+        ]}
+      />
     </div>
   </section>
 
@@ -222,7 +232,6 @@ const f = facts;
       </div>
     </div>
   </section>
-
 
   <section class="sec" aria-labelledby="partners">
     <div class="wrap rail">
