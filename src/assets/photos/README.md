@@ -23,6 +23,10 @@ The team (both are on the Team page, side by side):
 | `team-classroom.jpg` | About, "Run entirely by students" |
 | `team-outside-school.jpg` | About, "How it started" |
 
+Portraits, one per person on the Team page: `team-<name>.jpg`, head and
+shoulders, 4 wide to 5 tall, with faces about the same size. The file name goes
+in `photo:` in that person's file in `src/content/team/`.
+
 Sessions with Victoria Shanghai Academy. All twelve are on the Teaching page,
 six under each year; two also appear in the home gallery:
 

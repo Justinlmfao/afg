@@ -15,6 +15,7 @@ const members = await Promise.all(
     .map(async (m) => ({
       name: m.data.name,
       role: m.data.role,
+      photo: m.data.photo,
       Bio: m.body?.trim() ? (await render(m)).Content : null,
     }))
 );
@@ -60,10 +61,11 @@ const members = await Promise.all(
       </figure>
       <div class="people">
         {
-          members.map(({ name, role, Bio }) =>
+          members.map(({ name, role, photo, Bio }) =>
             Bio ? (
               <details class="person">
                 <summary>
+                  {photo && <Photo name={photo} alt="" sizes="(min-width: 40rem) 7.5rem, 5.25rem" widths={[120, 240, 360]} frame="person-photo" />}
                   <span class="person-head">
                     <h2>{name}</h2>
                     <span class="person-role">{role}</span>
@@ -75,6 +77,7 @@ const members = await Promise.all(
               </details>
             ) : (
               <div class="person">
+                {photo && <Photo name={photo} alt="" sizes="(min-width: 40rem) 7.5rem, 5.25rem" widths={[120, 240, 360]} frame="person-photo" />}
                 <span class="person-head">
                   <h2>{name}</h2>
                   <span class="person-role">{role}</span>

@@ -1,6 +1,7 @@
 ---
 name: "Ka Hei Ng"
 role: "Vice President & Co-founder"
+photo: "team-ka-hei-ng.jpg"
 role_zh: "副會長兼共同創辦人"
 role_hans: "副会长兼共同创办人"
 bio_zh:

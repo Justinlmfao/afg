@@ -1,6 +1,7 @@
 ---
 name: "Oscar Zheng"
 role: "Co-founder & Research"
+photo: "team-oscar-zheng.jpg"
 role_zh: "共同創辦人．研究"
 role_hans: "共同创办人．研究"
 bio_zh:

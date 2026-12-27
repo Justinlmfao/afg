@@ -1,6 +1,7 @@
 ---
 name: "Jackie Xue"
 role: "Research"
+photo: "team-jackie-xue.jpg"
 role_zh: "研究"
 role_hans: "研究"
 bio_zh:

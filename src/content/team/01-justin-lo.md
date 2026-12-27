@@ -1,6 +1,7 @@
 ---
 name: "Justin Lo"
 role: "Founder & Director"
+photo: "team-justin-lo.jpg"
 role_zh: "創辦人兼總監"
 role_hans: "创办人兼总监"
 bio_zh:
