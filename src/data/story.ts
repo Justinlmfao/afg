@@ -92,11 +92,21 @@ export const story: Moment[] = [
     link: '/policy/think-first',
   },
   {
+    date: '2026',
+    who: 'policy',
+    text: {
+      en: 'We send our submission to the First Five-Year Plan (2026–2030): keep AI for All going, and take it deeper.',
+      zh: '我們就第一個五年規劃（2026–2030）提交意見書：延續並深化 AI for All。',
+      hans: '我们就第一个五年规划（2026–2030）提交意见书：延续并深化 AI for All。',
+    },
+    link: '/policy#submissions',
+  },
+  {
     who: 'both',
     text: {
-      en: "We're writing our submission to the First Five-Year Plan, and going back to Ho Man Tin Ling To Catholic School with new tutors.",
-      zh: '我們正在撰寫第一個五年規劃的意見書，也會帶新一批導師重返天主教領島學校。',
-      hans: '我们正在撰写第一个五年规划的意见书，也会带新一批导师重返天主教领岛学校。',
+      en: "We're working on our submission for the 2027–28 Budget, and going back to Ho Man Tin Ling To Catholic School with new tutors.",
+      zh: '我們正在準備 2027–28 年度財政預算案的意見書，也會帶新一批導師重返天主教領島學校。',
+      hans: '我们正在准备 2027–28 年度财政预算案的意见书，也会带新一批导师重返天主教领岛学校。',
     },
   },
 ];
