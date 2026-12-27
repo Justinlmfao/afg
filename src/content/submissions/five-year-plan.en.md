@@ -2,7 +2,7 @@
 title: "First Five-Year Plan, 2026–2030"
 lang: en
 key: five-year-plan
-date: "2026"
+date: "2026-06/2026-08"
 area: "AI & economic policy"
 status: submitted
 ask: "Keep AI for All going and take it deeper, with the funding going where the need is."

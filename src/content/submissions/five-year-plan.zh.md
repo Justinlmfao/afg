@@ -2,7 +2,7 @@
 title: "第一個五年規劃（2026–2030）"
 lang: zh
 key: five-year-plan
-date: "2026"
+date: "2026-06/2026-08"
 area: "人工智能與經濟政策"
 status: submitted
 ask: "延續並深化 AI for All，把資源投放到有需要的地方。"
