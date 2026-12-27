@@ -8,6 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTop from './PageTop.astro';
 import Case from './Case.astro';
 import ThreePart from './ThreePart.astro';
+import Share from './Share.astro';
 import '../styles/pages/policy.css';
 import { formatDate } from '../lib/dates';
 import { statusText, type Submission } from '../lib/submissions';
@@ -37,6 +38,10 @@ const address = new URL(localizePath(`/policy/${s.key}`, lang) + '/', Astro.site
     </p>
     <h1>{s.title}</h1>
     {s.summary && <p class="lead">{s.summary}</p>}
+    <div class="actions no-print">
+      {s.pdf && <a class="btn-light" href={s.pdf} download>{t.pdf}</a>}
+      <Share text={s.title} />
+    </div>
   </PageTop>
 
   {

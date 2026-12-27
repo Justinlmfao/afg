@@ -145,6 +145,11 @@ export const voteWords = {
     zh: '閱讀我們的建議書',
     hans: '阅读我们的建议书',
   },
+  pass: {
+    en: 'Know someone who’d disagree? Send it to them.',
+    zh: '認識會反對你的人？傳給他們。',
+    hans: '认识会反对你的人？传给他们。',
+  },
   note: {
     en: 'A straw poll of people who visit this site, not a survey. We store the vote and nothing about you.',
     zh: '這是網站訪客的非正式投票，不是民意調查。我們只記錄投票，不記錄你的任何資料。',

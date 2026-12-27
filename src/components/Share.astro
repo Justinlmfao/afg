@@ -1,0 +1,61 @@
+---
+// Ways to pass a page on: the phone's own share sheet where there is one,
+// WhatsApp, and copying the link. No tracking and nothing loaded from
+// elsewhere. Without JavaScript only the WhatsApp link shows.
+import { getLangFromUrl } from '../i18n';
+
+interface Props {
+  /** The page to share, e.g. "/policy/vote/". Defaults to the page it is on. */
+  path?: string;
+  /** What to say with the link. */
+  text: string;
+}
+const { path = Astro.url.pathname, text } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const w = {
+  en: { share: 'Share', copy: 'Copy link', copied: 'Link copied' },
+  zh: { share: '分享', copy: '複製連結', copied: '已複製連結' },
+  hans: { share: '分享', copy: '复制链接', copied: '已复制链接' },
+}[lang];
+const url = new URL(path.endsWith('/') || path.includes('#') ? path : `${path}/`, Astro.site ?? Astro.url).href;
+---
+
+<div class="share no-print" data-url={url} data-text={text} data-copied={w.copied}>
+  <ul>
+    <li hidden><button type="button" data-do="share">{w.share}</button></li>
+    <li><a href={`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a></li>
+    <li hidden><button type="button" data-do="copy">{w.copy}</button></li>
+  </ul>
+  <span class="visually-hidden" role="status"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.share').forEach((box) => {
+    const { url = '', text = '', copied = '' } = box.dataset;
+    const share = box.querySelector<HTMLButtonElement>('[data-do="share"]')!;
+    const copy = box.querySelector<HTMLButtonElement>('[data-do="copy"]')!;
+    const said = box.querySelector('[role="status"]')!;
+
+    if (typeof navigator.share === 'function') {
+      share.parentElement!.hidden = false;
+      // Closing the share sheet counts as an error; there is nothing to do
+      share.addEventListener('click', () => navigator.share({ text, url }).catch(() => {}));
+    }
+    if (navigator.clipboard) {
+      copy.parentElement!.hidden = false;
+      const label = copy.textContent;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch {
+          return;
+        }
+        copy.textContent = said.textContent = copied;
+        setTimeout(() => {
+          copy.textContent = label;
+          said.textContent = '';
+        }, 2500);
+      });
+    }
+  });
+</script>

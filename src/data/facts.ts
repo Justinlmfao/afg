@@ -58,7 +58,7 @@ export const facts = {
       hans: '五千万港元',
     },
     budget: '2026–27',
-    launched: '2026-06',
+    launched: '2026-07',
     reach: 50000,
     source: 'https://www.info.gov.hk/gia/general/202606/10/P2026061000476.htm',
   },

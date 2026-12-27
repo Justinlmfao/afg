@@ -14,7 +14,7 @@ const lang = getLangFromUrl(Astro.url);
 const [current, ...earlier] = [...questions].reverse();
 ---
 
-<BaseLayout title="本月问题" pageClass="page-policy tone-policy" description={`${current.question[lang]}先选一边，读一读反对你的最好理由，再作决定。`}>
+<BaseLayout image={`/share/${lang}/vote-${current.id}.jpg`} title="本月问题" pageClass="page-policy tone-policy" description={`${current.question[lang]}先选一边，读一读反对你的最好理由，再作决定。`}>
   <PageTop vertical="政策" band>
     <p class="back"><a class="textlink" href="/zh-hans/policy">我们的政策研究</a></p>
     <h1>先反驳<span class="drawn-under">自己</span>。</h1>

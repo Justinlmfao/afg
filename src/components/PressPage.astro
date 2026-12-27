@@ -1,0 +1,185 @@
+---
+// The press page, shared by the three languages. Words: src/data/press.ts.
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTop from './PageTop.astro';
+import SummaryList from './SummaryList.astro';
+import Photo from './Photo.astro';
+import '../styles/pages/press.css';
+import { press as w } from '../data/press';
+import { contactEmail, facts as f } from '../data/facts';
+import { formatDate } from '../lib/dates';
+import { photo } from '../lib/photos';
+import { getLangFromUrl, localizePath } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const values: Record<string, string> = {
+  email: `<a href="mailto:${contactEmail}">${contactEmail}</a>`,
+  tutors: String(f.tutors.value),
+  children: String(f.children.value),
+  schools: String(f.schools.value),
+  band: `${f.bandUp.value}${f.bandUp.unit}`,
+  budget: f.aiForAll.budget,
+  n: f.members.value,
+  when: f.founded[lang],
+  who: lang === 'en' ? `${f.founders[0]}, ${f.founders[1]} and ${f.founders[2]}` : `${f.founders[0]}、${f.founders[1]} 和 ${f.founders[2]}`,
+  date: formatDate(f.children.asOf, lang, 'long'),
+};
+const t = (key: keyof typeof w) => w[key][lang].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? '');
+
+const about = [
+  { label: t('shortLabel'), text: t('short') },
+  { label: t('longLabel'), text: t('long') },
+];
+const logos = [
+  { name: t('logoLight'), file: 'ai-for-good-logo-light', view: 'light' },
+  { name: t('logoDark'), file: 'ai-for-good-logo-dark', view: 'dark' },
+  { name: t('logoSquare'), file: 'avatar', png: 'avatar-1024.png', view: 'square' },
+];
+const photos = await Promise.all(
+  [
+    { name: 'team-classroom.jpg', text: t('photoClassroom'), save: 'ai-for-good-team-classroom.jpg' },
+    { name: 'team-outside-school.jpg', text: t('photoOutside'), save: 'ai-for-good-team-outside.jpg' },
+    { name: 'vsa-2025-26-group.jpg', text: t('photoYear'), save: 'ai-for-good-tutors-2025-26.jpg' },
+  ].map(async (p) => ({
+    ...p,
+    full: (await getImage({ src: photo(p.name), format: 'jpg', quality: 92 })).src,
+  }))
+);
+---
+
+<BaseLayout title={t('title')} pageClass="page-press" description={t('description')}>
+  <PageTop vertical="關於我們">
+    <h1 set:html={t('heading')} />
+    <p class="lead" set:html={t('lead')} />
+  </PageTop>
+
+  <section class="sec" aria-labelledby="about">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="about">{t('aboutTitle')}</h2>
+        <p>{t('aboutNote')}</p>
+      </div>
+      <div class="blurbs">
+        {
+          about.map((b) => (
+            <div class="blurb">
+              <h3>{b.label}</h3>
+              <p>{b.text}</p>
+              <button type="button" data-copied={t('copied')} aria-label={`${t('copy')}: ${b.label}`} hidden>{t('copy')}</button>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="facts">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="facts">{t('factsTitle')}</h2>
+        <p>{t('asOf')}</p>
+      </div>
+      <SummaryList
+        rows={[
+          { key: t('founded'), value: t('foundedBy') },
+          { key: t('members'), value: t('membersValue') },
+          { key: t('policy'), value: t('policyValue') },
+          { key: t('teaching'), value: t('teachingValue') },
+          { key: t('result'), value: t('resultValue') },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="sec washed" aria-labelledby="right">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="right">{t('rightTitle')}</h2>
+        <p>{t('rightNote')}</p>
+      </div>
+      <div class="rights">
+        <div><h3>{t('nameHead')}</h3><p>{t('nameText')}</p></div>
+        <div><h3>{t('allHead')}</h3><p>{t('allText')}</p></div>
+        <div><h3>{t('bandHead')}</h3><p>{t('bandText')}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="logos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="logos">{t('logosTitle')}</h2>
+        <p>{t('logosNote')}</p>
+      </div>
+      <ul class="press-grid">
+        {
+          logos.map((l) => (
+            <li>
+              <div class:list={['press-logo', `is-${l.view}`]}>
+                <img src={`/brand/${l.file}.svg`} alt="" loading="lazy" />
+              </div>
+              <h3>{l.name}</h3>
+              <p class="press-links">
+                <a href={`/brand/${l.file}.svg`} download aria-label={`${t('download')} SVG: ${l.name}`}>SVG</a>
+                <a href={`/brand/${l.png ?? `${l.file}.png`}`} download aria-label={`${t('download')} PNG: ${l.name}`}>PNG</a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="photos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="photos">{t('photosTitle')}</h2>
+        <p>{t('photosNote')}</p>
+      </div>
+      <ul class="press-grid">
+        {
+          photos.map((p) => (
+            <li>
+              <Photo name={p.name} alt="" sizes="(min-width: 48rem) 24rem, 100vw" widths={[480, 800]} />
+              <h3>{p.text}</h3>
+              <p class="press-links">
+                <a href={p.full} download={p.save} aria-label={`${t('download')}: ${p.text}`}>{t('download')}</a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec washed tone-policy" aria-labelledby="more">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="more">{t('moreTitle')}</h2>
+      </div>
+      <div class="prose">
+        <p>{t('moreText')}</p>
+        <p><a class="textlink" href={localizePath('/policy#submissions', lang)}>{t('moreLink')}</a></p>
+        <p><a class="textlink" href={localizePath('/policy#record', lang)}>{t('recordLink')}</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.blurb button').forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.parentElement!.querySelector('p')!.textContent ?? '');
+      } catch {
+        return;
+      }
+      button.textContent = button.dataset.copied ?? '';
+      setTimeout(() => (button.textContent = label), 2500);
+    });
+  });
+</script>

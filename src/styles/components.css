@@ -2441,11 +2441,63 @@ html[lang^='zh'] .vote .vote-question {
 }
 
 /* pick: just the question. read: only the case against them. done: all. */
-.vote[data-step='pick'] :is(.vote-cases, .vote-keep, .vote-ours),
-.vote[data-step='read'] :is(.vote-pick, .vote-ours),
+.vote[data-step='pick'] :is(.vote-cases, .vote-keep, .vote-ours, .vote-share),
+.vote[data-step='read'] :is(.vote-pick, .vote-ours, .vote-share),
 .vote[data-step='done'] :is(.vote-pick, .vote-keep),
 .vote[data-against='yes'][data-step='read'] [data-case='no'],
 .vote[data-against='no'][data-step='read'] [data-case='yes'],
 .vote:not([data-step]) :is(.vote-pick, .vote-keep) {
   display: none;
+}
+
+.vote-share {
+  margin-top: var(--space-4);
+}
+
+.vote-share > p {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---- Passing a page on (Share.astro) ------------------------------------ */
+.share ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.share li[hidden] {
+  display: none;
+}
+
+.share :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 var(--step-0) / 1.2 var(--sans);
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.share :is(a, button):hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+
+.page-band .share :is(a, button) {
+  color: inherit;
+}
+
+.page-band .actions .btn-light {
+  color: var(--night);
 }

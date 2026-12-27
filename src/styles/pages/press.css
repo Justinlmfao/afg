@@ -1,0 +1,120 @@
+/* Press page, in every language. */
+.page-press {
+  .blurbs {
+    max-width: 46rem;
+  }
+
+  .blurb {
+    padding-block: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .blurb:first-child {
+    border-top: 1px solid var(--ink);
+  }
+
+  .blurb h3 {
+    font: 600 var(--step--1) / 1.5 var(--sans);
+    color: var(--muted);
+  }
+
+  .blurb p {
+    margin-top: 0.3rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .blurb button {
+    min-height: 44px;
+    margin-top: 0.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: 600 var(--step-0) / 1.2 var(--sans);
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .rights {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 46rem;
+  }
+
+  .rights h3 {
+    font-size: var(--step-1);
+  }
+
+  .rights p {
+    max-width: var(--text-w);
+    margin-top: 0.3rem;
+  }
+
+  .press-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4) 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .press-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .press-grid img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .press-grid h3 {
+    margin-top: 0.8rem;
+    font: 400 var(--step--1) / 1.5 var(--sans);
+    color: var(--text);
+  }
+
+  /* The logos keep their own grounds in dark mode: that is what they're for */
+  .press-logo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 2;
+    padding: 2rem;
+    border: 1px solid var(--rule);
+    background: #ffffff;
+  }
+
+  .press-logo.is-dark {
+    border-color: #16171b;
+    background: #16171b;
+  }
+
+  .press-logo img {
+    max-width: 15rem;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .press-logo.is-square img {
+    width: 6.5rem;
+  }
+
+  .press-links {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .press-links a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+}

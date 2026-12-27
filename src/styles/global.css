@@ -950,4 +950,8 @@ details > summary:hover {
   .rail-head {
     margin-bottom: 0.6rem;
   }
+
+  .paper-toc {
+    display: none;
+  }
 }
