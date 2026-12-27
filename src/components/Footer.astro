@@ -4,6 +4,7 @@
 // for students. No page carries a separate closing section.
 import Logo from './Logo.astro';
 import { contactEmail } from '../data/facts';
+import { press } from '../data/press';
 import { monthOf } from '../lib/dates';
 import { getLangFromUrl, localizePath, ui, navItems, langOrder, langShort, htmlLangs } from '../i18n';
 
@@ -46,6 +47,9 @@ const updated = monthOf(new Date(), lang);
               </li>
             ))
           }
+          <li>
+            <a href={localizePath('/press', lang)}>{press.title[lang]}</a>
+          </li>
         </ul>
       </nav>
       <ul aria-label={t.langLabel}>

@@ -10,7 +10,7 @@ import { questions } from '../../data/vote';
 const [current, ...earlier] = [...questions].reverse();
 ---
 
-<BaseLayout title="This month's question" pageClass="page-policy tone-policy" description={`${current.question.en} Pick a side, read the best case against it, then decide.`}>
+<BaseLayout image={`/share/${'en'}/vote-${current.id}.jpg`} title="This month's question" pageClass="page-policy tone-policy" description={`${current.question.en} Pick a side, read the best case against it, then decide.`}>
   <PageTop vertical="政策" band>
     <p class="back"><a class="textlink" href="/policy">Our policy work</a></p>
     <h1>Argue against <span class="drawn-under">yourself</span> first.</h1>

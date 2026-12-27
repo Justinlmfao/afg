@@ -154,6 +154,7 @@ for (const name of fs.readdirSync(PROPOSALS).filter((f) => f.endsWith('.zh.md'))
   const source = fs.readFileSync(path.join(PROPOSALS, name), 'utf8');
   const out = toHans(source)
     .replace(/^lang: zh$/m, 'lang: hans')
+    .replace(/^(pdf: .*)-zh\.pdf/m, '$1-hans.pdf')
     .replace(/^---\n/, '---\n# GENERATED FILE: run `npm run zh-hans` to rebuild this from the .zh.md.\n');
   const target = path.join(PROPOSALS, name.replace(/\.zh\.md$/, '.hans.md'));
   fs.writeFileSync(target, out);

@@ -113,6 +113,75 @@
     color: var(--muted);
   }
 
+  .take {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    margin-top: var(--space-5);
+  }
+
+  /* On the record (Record.astro): each line with the report beside it */
+  .on-record .person-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1rem;
+  }
+
+  .record-count {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .record-asked {
+    max-width: var(--text-w);
+  }
+
+  .record-list {
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .record-list li {
+    display: grid;
+    gap: 0.2rem 1.5rem;
+    padding-block: 1rem 0.6rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .record-list time {
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.8;
+    color: var(--muted);
+  }
+
+  .record-list p {
+    max-width: var(--text-w);
+    color: var(--ink);
+  }
+
+  .record-list .record-source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.8rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .record-source a {
+    padding-block: 0.65rem;
+  }
+
+  @media (min-width: 44rem) {
+    .record-list li {
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+    }
+  }
+
   /* ---- A proposal page (ProposalPage.astro) ---- */
   .page-top h1 {
     max-width: 26ch;

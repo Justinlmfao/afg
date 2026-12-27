@@ -9,6 +9,9 @@ import Case from '../components/Case.astro';
 import CaseBrief from '../components/CaseBrief.astro';
 import Ledger from '../components/Ledger.astro';
 import Steps from '../components/Steps.astro';
+import Record from '../components/Record.astro';
+import Share from '../components/Share.astro';
+import { recordWords } from '../data/record';
 import Vote from '../components/Vote.astro';
 import { questions } from '../data/vote';
 import ThreePart from '../components/ThreePart.astro';
@@ -39,7 +42,7 @@ const story = {
   },
   changed: {
     ...short.changed,
-    text: "The 2026–27 Budget allocated HK$50 million to AI for All, and the programme launched in June 2026. The argument we'd been making was echoed in how it was designed: Cyberport's part is aimed at <mark>students, parents, older people and underprivileged communities</mark>, the same groups we said a general push on AI skills would reach last. The sources are listed below, so you can check this yourself.",
+    text: "The 2026–27 Budget allocated HK$50 million to AI for All, and the first events opened in July 2026. The argument we'd been making was echoed in how it was designed: Cyberport's part is aimed at <mark>students, parents, older people and underprivileged communities</mark>, the same groups we said a general push on AI skills would reach last. The sources are listed below, so you can check this yourself.",
   },
 };
 // Real submissions only (src/content/submissions/, one file per language).
@@ -62,6 +65,7 @@ const proposals = submissions.filter((s) => s.hasPaper);
       items={[
         { href: '#so-far', label: 'So far' },
         { href: '#ai-for-all', label: 'AI for All' },
+        { href: '#record', label: 'On the record' },
         { href: '#submissions', label: 'Every submission' },
         { href: '#how-we-write', label: 'How we write a proposal' },
         { href: '#question', label: "This month's question" },
@@ -230,8 +234,25 @@ const proposals = submissions.filter((s) => s.hasPaper);
               <span>South China Morning Post</span>
             </li>
           </ul>
+          <p class="no-print"><a class="textlink" href="#record">{recordWords.more[lang]}</a></p>
         </aside>
       </div>
+
+      <div class="take no-print">
+        <a class="btn" href={`/research/ai-for-all-${lang}.pdf`} download>{recordWords.pdf[lang]}</a>
+        <Share path="/policy/#ai-for-all" text="AI for All, HK$50M: AI For Good Hong Kong" />
+      </div>
+    </div>
+  </section>
+
+  <!-- What has happened since, and who reported it (src/data/record.ts) -->
+  <section class="sec" id="record" aria-labelledby="record-h">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="record-h">{recordWords.title[lang]}</h2>
+        <p>{recordWords.intro[lang]}</p>
+      </div>
+      <Record />
     </div>
   </section>
 

@@ -39,6 +39,7 @@ below.
 | `/policy` | The record so far, AI for All in full, a ledger of every submission, how a proposal is written, two proposals |
 | `/policy/<key>` | One page per proposal: its case, the argument in three lines, the paper |
 | `/teaching` | The programme as a case, why we teach, the Think First steps and worksheet, modules, the sample lesson (folded; opens in place), promises, all the classroom photographs |
+| `/press` | For journalists: descriptions to copy, facts, logos, photos |
 | `/policy/vote` | The monthly question, with earlier ones and their results |
 | `/teaching/schools` | For schools: how it works, the modules in brief, common questions |
 | `/teaching/sample-lesson` | A small interactive version, then the sample lesson, set up to print |
@@ -82,6 +83,8 @@ Chinese changes.
 | The AI for All story (home and Policy) | `src/data/cases.ts` |
 | Nav labels, footer text, labels such as "What we noticed" | `src/i18n.ts` (all three languages) |
 | English page copy | `src/pages/*.astro` |
+| "On the record" on Policy (press and government sources) | `src/data/record.ts`: read a source before adding it, then `npm run zh-hans` |
+| The press page | `src/data/press.ts` |
 | The monthly question | `src/data/vote.ts`: add the new one at the end, then `npm run zh-hans` |
 | "The story so far" on About | `src/data/story.ts` |
 | The words in the "Try it yourself" activity | `src/data/tryit.ts` |
@@ -188,6 +191,12 @@ called `afg`, built from this repository. It runs `npm run build` and serves
 the `dist/` folder, as set in `wrangler.jsonc`. aiforgoodhk.org and afghk.org point at it, with free
 HTTPS that renews itself. Unknown addresses show `404.html`; the thank-you
 pages are kept out of search results and the sitemap.
+
+**PDFs and link pictures:** the PDFs in `public/research/` and the pictures in
+`public/share/` are made from the built pages. After changing a proposal, the AI
+for All story, a page's main heading or the monthly question, run
+`npm run build && npm run pdfs && npm run share`, then commit the new files.
+Both need Playwright and the Noto CJK fonts.
 
 **Votes:** the monthly question is counted by `worker/index.js` and stored in
 the same Cloudflare account (a Durable Object called `VoteCount`, on the free

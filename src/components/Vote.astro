@@ -6,6 +6,7 @@
 import { voteWords as w, type Question } from '../data/vote';
 import { formatDate } from '../lib/dates';
 import { getLangFromUrl, localizePath } from '../i18n';
+import Share from './Share.astro';
 
 interface Props {
   item: Question;
@@ -65,6 +66,14 @@ const spoken = Object.fromEntries(Object.entries(w).map(([key, words]) => [key, 
         <b>{w.ours[lang]}{lang === 'en' ? '. ' : '：'}</b>{item.ours.text[lang]}{' '}
         <a href={localizePath(item.ours.link, lang)}>{w.read[lang]}</a>
       </p>
+    )
+  }
+  {
+    !closed && (
+      <div class="vote-share">
+        <p>{w.pass[lang]}</p>
+        <Share path={localizePath('/policy/vote', lang)} text={item.question[lang]} />
+      </div>
     )
   }
   <p class="vote-note">{w.note[lang]}</p>

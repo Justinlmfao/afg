@@ -1,0 +1,45 @@
+---
+// What the government has done on each thing we've written about, with the
+// report beside every line. Words and sources: src/data/record.ts.
+import { topics, recordWords as w } from '../data/record';
+import { formatDate, machineDate } from '../lib/dates';
+import { getLangFromUrl, localizePath } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+---
+
+<div class="on-record">
+  {
+    topics.map((topic, i) => (
+      <details class="person" id={topic.id} open={i === 0}>
+        <summary>
+          <span class="person-head">
+            <h3>{topic.name[lang]}</h3>
+            <span class="record-count">{w.count[lang].replace('{n}', String(topic.sources.length))}</span>
+          </span>
+        </summary>
+        <div>
+          <p class="record-asked">
+            {topic.asked[lang]} <a href={localizePath(topic.link, lang)}>{w.what[lang]}</a>
+          </p>
+          <ol class="record-list">
+            {topic.sources.map((s) => (
+              <li>
+                <time datetime={machineDate(s.date)}>{formatDate(s.date, lang)}</time>
+                <div>
+                  <p>{s.fact[lang]}</p>
+                  <p class="record-source">
+                    <a href={lang === 'en' ? s.url : (s.urlZh ?? s.url)} rel="noopener" lang={lang !== 'en' && !s.title.zh ? 'en' : undefined}>
+                      {lang === 'en' ? s.title.en : lang === 'zh' ? (s.title.zh ?? s.title.en) : (s.title.zh ?? s.title.en)}
+                    </a>
+                    <span>{s.by[lang]}</span>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </details>
+    ))
+  }
+</div>

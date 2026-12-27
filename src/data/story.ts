@@ -85,11 +85,21 @@ export const story: Moment[] = [
     date: '2026-06',
     who: 'government',
     text: {
-      en: 'AI for All launches. The Education Bureau publishes a blueprint with a guide to using AI in teaching and compulsory training for teachers.',
-      zh: 'AI for All 啟動。教育局公布藍圖，當中包括人工智能教學指引和教師必修培訓。',
-      hans: 'AI for All 启动。教育局公布蓝图，当中包括人工智能教学指引和教师必修培训。',
+      en: 'The Education Bureau publishes a blueprint with a guide to using AI in teaching and compulsory training for teachers.',
+      zh: '教育局公布藍圖，當中包括人工智能教學指引和教師必修培訓。',
+      hans: '教育局公布蓝图，当中包括人工智能教学指引和教师必修培训。',
     },
     link: '/policy/think-first',
+  },
+  {
+    date: '2026-07',
+    who: 'government',
+    text: {
+      en: 'AI for All opens. Cyberport’s part starts with students, parents, older people and underprivileged groups.',
+      zh: 'AI for All 展開。數碼港的部分以學生、家長、長者和基層社群為重點。',
+      hans: 'AI for All 展开。数码港的部分以学生、家长、长者和基层社群为重点。',
+    },
+    link: '/policy#record',
   },
   {
     date: '2026',

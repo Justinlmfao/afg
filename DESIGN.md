@@ -173,6 +173,10 @@ phrase that matters most.
   Real figures carry their source; invented ones say so. Both show the answer
   outright without JavaScript.
 - Photographs in a grid open in `Viewer.astro`, over the page.
+- "On the record" (`Record.astro`) pairs each government step with the report
+  it came from. It never says a step happened because of us.
+- Link pictures (`npm run share`) use the page's own heading on ink, navy or
+  green, with the wordmark. PDFs (`npm run pdfs`) print the page itself.
 - On the timeline (`Timeline.astro`) a filled dot is ours, in the colour of
   the work; a hollow dot is something the government did. Keep them apart.
 - Straight quotes in the source become typeset ones (’ “ ”) on the built

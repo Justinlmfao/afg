@@ -19,6 +19,7 @@ case_for: "AI built to give hints instead of answers avoids the learning loss th
 case_against: "It keeps the youngest children away from AI, it takes class time, and the best evidence so far comes from teenagers, not primary pupils."
 recommendation: "All five measures, with the Labs starting as an independently evaluated three-year pilot in 100 schools."
 summary: "Hong Kong is about to put AI into every primary school. Used well, it can give every child the kind of patient tutor only better-off families can pay for. Used badly, it teaches children to hand their thinking to a machine before they've learned to think for themselves. We propose a \"Think First\" approach, and a HK$54 million pilot in the primary schools serving Hong Kong's lowest-income families."
+pdf: "/research/think-first-en.pdf"
 order: 3
 ---
 
