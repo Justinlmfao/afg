@@ -81,7 +81,7 @@ const modulePhotos = [
   description="為香港基層家庭的小學生提供免費補習。43 位受訓學生導師在 7 間學校教過 350 個孩子；自 2024 年起，86% 的學生至少升了一個組別。"
 >
   <PageTop vertical="教學" band>
-    <h1>免費補習：<wbr />孩子先自己嘗試，<wbr />再問人工智能。</h1>
+    <h1>免費補習：<wbr />孩子<span class="drawn-under">先自己嘗試</span>，<wbr />再問人工智能。</h1>
     <p class="lead">
       我們的學生導師在全港各區為基層家庭的小學生上課。每個科目都配上人工智能，讓孩子多了一個免費、有耐性、課後也能繼續用的學習夥伴。
     </p>
@@ -180,9 +180,8 @@ const modulePhotos = [
   <section class="sec washed" aria-labelledby="think-first">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker-date">我們怎樣教：Think First 先想後問</p>
         <h2 id="think-first">每一節課，<wbr />都跟從同樣的<wbr />四個步驟。</h2>
-        <p>每一節用到人工智能的課，都跟從同樣的四個步驟。</p>
+        <p>我們稱之為 Think First（先想後問）。每一節用到人工智能的課，都是這樣教的。</p>
       </div>
       <Steps
         items={[
@@ -218,9 +217,8 @@ const modulePhotos = [
   <section class="sec" aria-labelledby="modules">
     <div class="wrap rail">
       <div class="rail-head">
-        <p class="kicker-date">我們的四個單元</p>
         <h2 id="modules">四個學科，<wbr />每一科都以<wbr />人工智能<wbr />作為學習夥伴。</h2>
-        <p>每個單元都把一個學科和人工智能配合起來，目的是縮窄我們的學生和家境較好的同齡人之間的差距，而不是令它擴大。</p>
+        <p>我們的四個單元，每個都把一個學科和人工智能配合起來，目的是縮窄我們的學生和家境較好的同齡人之間的差距，而不是令它擴大。</p>
       </div>
       <ul class="module-list">
         {
@@ -259,8 +257,7 @@ const modulePhotos = [
     <div class="wrap">
       <div class="rail lesson-top">
         <div class="rail-head">
-          <p class="kicker-date">示範課堂</p>
-          <h2 id="sample-lesson">數字大，<wbr />不代表比較強</h2>
+          <h2 id="sample-lesson">示範課堂：<wbr />數字大，<wbr />不代表比較強</h2>
         </div>
         <div>
           <p class="prose">
@@ -274,7 +271,7 @@ const modulePhotos = [
           <p><a class="more" href="/zh/teaching/sample-lesson">獨立一頁的教案，附可列印的工作紙</a></p>
         </div>
       </div>
-      <Lesson />
+      <Lesson fold />
     </div>
   </section>
 
@@ -292,8 +289,7 @@ const modulePhotos = [
   <section class="sec band" aria-labelledby="promises">
     <div class="wrap rail">
       <div class="rail-head">
-        <p class="kicker-date">我們對學校和家長的承諾</p>
-        <h2 id="promises">學校和家長<wbr />可以放心的事。</h2>
+        <h2 id="promises">我們的承諾：<wbr />學校和家長<wbr />可以放心的事。</h2>
       </div>
       <ul class="promise-list">
         <li>導師上課時，一定有學校或中心的職員在場。</li>

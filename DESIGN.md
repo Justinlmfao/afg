@@ -161,9 +161,15 @@ phrase that matters most.
     (`.drawn-circle`), at most one of each per page;
   - short handwritten notes (`.hand-note`), in Caveat for English and the
     serif for Chinese.
+  - Justin's signature on About, and the notes beside the worksheet on
+    Teaching. On a solid band the underline is chalk yellow (`--mark`).
   These are deliberately a little imperfect. Keep them rare, or they stop
   reading as handwritten.
-- No eyebrow labels above headlines.
+- No small labels above headings. A name or a pair of years goes under the
+  heading (`.case-period`). Dates above a stage of a case, and "Part 1 · Maths"
+  on the lesson, stay: they are information, not decoration.
+- Straight quotes in the source become typeset ones (’ “ ”) on the built
+  pages, by `scripts/smart-quotes.mjs`. Type whichever is easier.
 - Motion only answers a press, in the header:
   - The phone menu's three stripes fold into a cross. The menu slides down,
     and its links arrive one after another, 40ms apart.

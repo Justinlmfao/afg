@@ -18,7 +18,7 @@ Requires [Node.js](https://nodejs.org) 18+ (set up for Node 22).
 ```bash
 npm install      # first time only
 npm run dev      # dev server at http://localhost:4321
-npm run build    # static build into dist/, then the design check
+npm run build    # static build into dist/, then typeset quotes and the design check
 npm run check    # the design check alone (scripts/check-design.mjs)
 npm run preview  # preview the built site
 npm run zh-hans  # regenerate Simplified Chinese from Traditional
@@ -38,9 +38,9 @@ below.
 | `/` | Hero and figures, the Policy and Teaching doors, the AI for All case, who we are, recent proposals, how we teach, latest work |
 | `/policy` | The record so far, AI for All in full, a ledger of every submission, how a proposal is written, two proposals |
 | `/policy/<key>` | One page per proposal: its case, the argument in three lines, the paper |
-| `/teaching` | The programme as a case, why we teach, the Think First steps and worksheet, modules, the sample lesson in full, promises, all the classroom photographs |
+| `/teaching` | The programme as a case, why we teach, the Think First steps and worksheet, modules, the sample lesson (folded; opens in place), promises, all the classroom photographs |
 | `/teaching/sample-lesson` | The sample lesson, set up to print |
-| `/about` | At a glance, why we do both, how it started, what we do and how, our impact, what's next |
+| `/about` | Why Justin started it, why we do both, how it started, at a glance, what we do and how, our impact, what's next |
 | `/team` | The five people who lead the work, with their bios, and the team photographs |
 | `/get-involved` | Contact form and email |
 

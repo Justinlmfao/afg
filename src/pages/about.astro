@@ -18,7 +18,7 @@ const f = facts;
   description="AI For Good is a student-run organisation in Hong Kong, started in June 2023. We write policy recommendations for the government and run free tutoring for children from underprivileged families."
 >
   <PageTop vertical="關於我們">
-    <h1>Policy and teaching, for the same reason.</h1>
+    <h1>Policy and teaching, for the <span class="drawn-under">same reason</span>.</h1>
     <!-- 1. What AFG is -->
     <p class="lead">
       AI For Good is a student-run organisation in Hong Kong, started in {f.founded.en}. We do two things.
@@ -28,33 +28,46 @@ const f = facts;
     </p>
   </PageTop>
 
-  <section class="sec" aria-labelledby="at-a-glance">
+  <figure class="photo photo-tall">
+    <Photo
+      name="vsa-2025-26-group.jpg"
+      alt="Tutors in front of a board reading &quot;Thanks for joining — A.I. For Good 25–26&quot; at the end of the year."
+      sizes="100vw"
+      position="50% 62%"
+      positionPhone="50% 60%"
+    />
+    <figcaption class="wrap">The end of our 2025–26 year.</figcaption>
+  </figure>
+
+  <!-- Justin's own account, in the first person and left in his words.
+       The voice shift from "we" to "I" is deliberate and signed. -->
+  <section class="sec" aria-labelledby="why-i-started">
     <div class="wrap rail">
       <div class="rail-head">
-        <h2 id="at-a-glance">At a glance</h2>
+        <h2 id="why-i-started">Why I started it</h2>
       </div>
-      <SummaryList
-        rows={[
-          { key: 'Founded', value: `${f.founded.en}, by ${f.founders[0]}, ${f.founders[1]} and ${f.founders[2]}` },
-          { key: 'Members', value: `${f.members.value} students` },
-          {
-            key: 'Policy',
-            value: `About ${f.recsPerYear.value.replace('~', '')} recommendations a year; every Policy Address and Budget consultation since ${f.recsPerYear.since}`,
-          },
-          {
-            key: 'Teaching',
-            value: `${f.children.value} children, ${f.schools.value} schools, ${f.tutors.value} trained tutors, ${f.modules.length} modules`,
-          },
-          {
-            key: 'Outcome',
-            value: `<a href="/policy#ai-for-all">${f.aiForAll.amount.en} for AI for All</a> in the ${f.aiForAll.budget} Budget`,
-          },
-          {
-            key: 'Partners',
-            value: "Ho Man Tin Ling To Catholic School, Kennedy Town School, St. Barnabas' Home &amp; Society and 10% Organisation",
-          },
-        ]}
-      />
+      <div class="prose">
+        <h3>Why the policy work</h3>
+        <p>
+          AI arrived in Hong Kong faster than the city could decide who it was for. I watched it show up in
+          my school, then in my friends' internships, then in the government's plans, and the pattern was
+          always the same: the people who already had the most access got it first. Nobody was choosing
+          that. It was just what happened when nobody was asked to choose. I had spent two years learning
+          how public money gets allocated and who ends up bearing the cost of a decision, and it seemed
+          absurd to sit on that while the decisions were being made a few kilometres away. So we started
+          writing to the people making them.
+        </p>
+        <h3>Why the teaching</h3>
+        <p>
+          This started as a group of us at school teaching each other AI, mostly by playing with it. We
+          built things that didn't work and a few that did, and it was obvious how much you could get out
+          of these tools once someone showed you the first step. Then it became obvious who wasn't getting
+          shown. The children with the most to gain from AI were the least likely to ever be handed it,
+          and that gap wasn't going to close on its own. So we took what we'd been doing for fun in a
+          classroom and brought it to schools where nobody else was offering it.
+        </p>
+        <p class="signed"><span class="hand-note">Justin</span>Justin Lo, Founder &amp; Director</p>
+      </div>
     </div>
   </section>
 
@@ -62,7 +75,6 @@ const f = facts;
   <section class="sec" aria-labelledby="why-both">
     <div class="wrap rail">
       <div class="rail-head">
-        <p class="kicker-date">Why we do both</p>
         <h2 id="why-both">People who write policy should meet the people it affects.</h2>
       </div>
       <div class="prose">
@@ -114,35 +126,33 @@ const f = facts;
     </div>
   </section>
 
-  <!-- Justin's own account, in the first person and left in his words.
-       The voice shift from "we" to "I" is deliberate and signed. -->
-  <section class="sec" aria-labelledby="why-i-started">
+  <section class="sec" aria-labelledby="at-a-glance">
     <div class="wrap rail">
       <div class="rail-head">
-        <h2 id="why-i-started">Why I started it</h2>
+        <h2 id="at-a-glance">At a glance</h2>
       </div>
-      <div class="prose">
-        <h3>Why the policy work</h3>
-        <p>
-          AI arrived in Hong Kong faster than the city could decide who it was for. I watched it show up in
-          my school, then in my friends' internships, then in the government's plans, and the pattern was
-          always the same: the people who already had the most access got it first. Nobody was choosing
-          that. It was just what happened when nobody was asked to choose. I had spent two years learning
-          how public money gets allocated and who ends up bearing the cost of a decision, and it seemed
-          absurd to sit on that while the decisions were being made a few kilometres away. So we started
-          writing to the people making them.
-        </p>
-        <h3>Why the teaching</h3>
-        <p>
-          This started as a group of us at school teaching each other AI, mostly by playing with it. We
-          built things that didn't work and a few that did, and it was obvious how much you could get out
-          of these tools once someone showed you the first step. Then it became obvious who wasn't getting
-          shown. The children with the most to gain from AI were the least likely to ever be handed it,
-          and that gap wasn't going to close on its own. So we took what we'd been doing for fun in a
-          classroom and brought it to schools where nobody else was offering it.
-        </p>
-        <p class="signed">Justin Lo, Founder &amp; Director</p>
-      </div>
+      <SummaryList
+        rows={[
+          { key: 'Founded', value: `${f.founded.en}, by ${f.founders[0]}, ${f.founders[1]} and ${f.founders[2]}` },
+          { key: 'Members', value: `${f.members.value} students` },
+          {
+            key: 'Policy',
+            value: `About ${f.recsPerYear.value.replace('~', '')} recommendations a year; every Policy Address and Budget consultation since ${f.recsPerYear.since}`,
+          },
+          {
+            key: 'Teaching',
+            value: `${f.children.value} children, ${f.schools.value} schools, ${f.tutors.value} trained tutors, ${f.modules.length} modules`,
+          },
+          {
+            key: 'Outcome',
+            value: `<a href="/policy#ai-for-all">${f.aiForAll.amount.en} for AI for All</a> in the ${f.aiForAll.budget} Budget`,
+          },
+          {
+            key: 'Partners',
+            value: "Ho Man Tin Ling To Catholic School, Kennedy Town School, St. Barnabas' Home &amp; Society and 10% Organisation",
+          },
+        ]}
+      />
     </div>
   </section>
 
@@ -275,7 +285,6 @@ const f = facts;
       </div>
     </div>
   </section>
-
 
   <!-- 7. Partners -->
   <section class="sec" aria-labelledby="partners">

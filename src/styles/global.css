@@ -478,6 +478,11 @@ html[lang^='zh'] .lead {
   height: 0.3em;
 }
 
+/* On a solid band the pencil becomes chalk, like the margin title */
+.band .drawn-under::after {
+  background: var(--mark);
+}
+
 .drawn-circle::after {
   --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath d='M118 9 C 70 4, 18 14, 8 38 C 0 62, 52 76, 104 74 C 160 72, 198 58, 192 34 C 186 12, 140 4, 84 10' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
   inset: -0.2em -0.4em -0.26em -0.45em;
@@ -598,6 +603,13 @@ html[lang^='zh'] .hand-note {
 
 .prose > h3 {
   margin-top: 1.6em;
+}
+
+/* Beside a section heading, start level with it */
+@media (min-width: 56rem) {
+  .rail > .prose > h3:first-child {
+    margin-top: 0;
+  }
 }
 
 .prose li + li {

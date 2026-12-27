@@ -107,7 +107,7 @@ const modulePhotos = [
   description="Free tutoring for primary school children from underprivileged families in Hong Kong. 350 children taught across 7 schools by 43 trained student tutors, and 86% have moved up at least one class band since 2024."
 >
   <PageTop vertical="教學" band>
-    <h1>Free tutoring where children try first and ask the AI second.</h1>
+    <h1>Free tutoring where children <span class="drawn-under">try first</span> and ask the AI second.</h1>
     <p class="lead">
       Our student tutors teach primary school children from underprivileged families across Hong Kong.
       Every subject is paired with AI, so the children leave with a free, patient study partner they can
@@ -224,9 +224,8 @@ const modulePhotos = [
   <section class="sec washed" aria-labelledby="think-first">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker-date">How we teach: Think First</p>
         <h2 id="think-first">Every lesson follows the same four steps.</h2>
-        <p>Every lesson that uses AI follows the same four steps.</p>
+        <p>We call it Think First. Every lesson that uses AI is taught this way.</p>
       </div>
       <Steps
         items={[
@@ -267,10 +266,9 @@ const modulePhotos = [
   <section class="sec" aria-labelledby="modules">
     <div class="wrap rail">
       <div class="rail-head">
-        <p class="kicker-date">Our four modules</p>
         <h2 id="modules">Four school subjects, each with AI as a study partner.</h2>
         <p>
-          Each module pairs a school subject with AI. The aim is to close the gap between our students
+          Each of our four modules pairs a school subject with AI. The aim is to close the gap between our students
           and children from better-off families, not to widen it.
         </p>
       </div>
@@ -313,8 +311,7 @@ const modulePhotos = [
     <div class="wrap">
       <div class="rail lesson-top">
         <div class="rail-head">
-          <p class="kicker-date">Sample lesson</p>
-          <h2 id="sample-lesson">Bigger isn't better</h2>
+          <h2 id="sample-lesson">A sample lesson: Bigger isn't better</h2>
         </div>
         <div>
           <p class="prose">
@@ -330,7 +327,7 @@ const modulePhotos = [
           <p><a class="more" href="/teaching/sample-lesson">The lesson on its own page, with a worksheet to print</a></p>
         </div>
       </div>
-      <Lesson />
+      <Lesson fold />
     </div>
   </section>
 
@@ -352,8 +349,7 @@ const modulePhotos = [
   <section class="sec band" aria-labelledby="promises">
     <div class="wrap rail">
       <div class="rail-head">
-        <p class="kicker-date">Our promises to schools and families</p>
-        <h2 id="promises">What schools and families can count on.</h2>
+        <h2 id="promises">Our promises: what schools and families can count on.</h2>
       </div>
       <ul class="promise-list">
         <li>Tutors always teach with a member of school or centre staff in the room.</li>

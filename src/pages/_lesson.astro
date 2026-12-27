@@ -11,16 +11,24 @@
 interface Props {
   /** The heading level of each part: 3 inside the Teaching page, 2 on the lesson's own page. */
   level?: 2 | 3;
+  /** Teaching page: each part folds away under its title. The lesson's own page shows everything, ready to print. */
+  fold?: boolean;
 }
+const { fold = false } = Astro.props;
+const Part = fold ? 'details' : 'article';
+const Head = fold ? 'summary' : 'div';
+const Box = fold ? 'span' : 'div';
 const Heading = Astro.props.level === 2 ? 'h2' : 'h3';
 ---
 
-<div class="lesson">
-  <article class="rail lesson-part">
-    <div class="rail-head">
-      <p class="part-tag">Part 1 · Maths · 30 min</p>
-      <Heading>Bigger isn't better</Heading>
-    </div>
+<div class:list={['lesson', fold && 'lesson-folded']}>
+  <Part class:list={fold ? 'person lesson-fold' : 'rail lesson-part'}>
+    <Head class:list={!fold && 'rail-head'}>
+      <Box class="person-head">
+        <span class="part-tag">Part 1 · Maths · 30 min</span>
+        <Heading>Bigger isn't better</Heading>
+      </Box>
+    </Head>
     <div class="prose">
       <p class="objective">
         <b>Objective</b> Students work out a rate and explain why a bigger single number can still lose
@@ -50,13 +58,15 @@ const Heading = Astro.props.level === 2 ? 'h2' : 'h3';
         The explanation is the goal; the multiplication is just how we get there.
       </p>
     </div>
-  </article>
+  </Part>
 
-  <article class="rail lesson-part">
-    <div class="rail-head">
-      <p class="part-tag">Part 2 · English · 30 min</p>
-      <Heading>Make the case</Heading>
-    </div>
+  <Part class:list={fold ? 'person lesson-fold' : 'rail lesson-part'}>
+    <Head class:list={!fold && 'rail-head'}>
+      <Box class="person-head">
+        <span class="part-tag">Part 2 · English · 30 min</span>
+        <Heading>Make the case</Heading>
+      </Box>
+    </Head>
     <div class="prose">
       <p class="objective">
         <b>Objective</b> Students write a short argument with a claim, evidence, a fair version of the
@@ -91,10 +101,10 @@ const Heading = Astro.props.level === 2 ? 'h2' : 'h3';
         whole point.
       </p>
     </div>
-  </article>
+  </Part>
 
   <!-- The line that makes the two halves of AFG one organisation -->
-  <div class="rail lesson-part">
+  <div class:list={['rail', !fold && 'lesson-part', fold && 'lesson-tie']}>
     <div class="rail-head"></div>
     <div class="prose">
       <p>
