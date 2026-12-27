@@ -1,0 +1,59 @@
+---
+// The monthly question on a page of its own, so it can be shared, with the
+// earlier questions and their results underneath.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTop from '../../components/PageTop.astro';
+import Vote from '../../components/Vote.astro';
+import '../../styles/pages/policy.css';
+import { questions } from '../../data/vote';
+
+const [current, ...earlier] = [...questions].reverse();
+---
+
+<BaseLayout title="This month's question" pageClass="page-policy tone-policy" description={`${current.question.en} Pick a side, read the best case against it, then decide.`}>
+  <PageTop vertical="政策" band>
+    <p class="back"><a class="textlink" href="/policy">Our policy work</a></p>
+    <h1>Argue against <span class="drawn-under">yourself</span> first.</h1>
+    <p class="lead">
+      That's the rule for every proposal we write. Once a month, it's your turn: pick a side, read the best
+      case against it, then decide.
+    </p>
+  </PageTop>
+
+  <section class="sec" aria-labelledby="question">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="question">This month's question</h2>
+      </div>
+      <Vote item={current} />
+    </div>
+  </section>
+
+  {
+    earlier.length > 0 && (
+      <section class="sec washed" aria-labelledby="earlier">
+        <div class="wrap rail">
+          <div class="rail-head">
+            <h2 id="earlier">Earlier questions</h2>
+          </div>
+          <div class="votes">{earlier.map((item) => <Vote item={item} closed />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sec" aria-labelledby="suggest">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="suggest">Got a better question?</h2>
+      </div>
+      <div class="prose">
+        <p>
+          The best ones have a real case on both sides. Send us yours, and tell us which side you'd argue
+          against.
+        </p>
+        <p><a class="textlink" href="/get-involved">Suggest a question</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

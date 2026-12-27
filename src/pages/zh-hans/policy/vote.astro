@@ -1,0 +1,59 @@
+---
+// GENERATED FILE — do not edit by hand.
+// Run `npm run zh-hans` to rebuild this from src/pages/zh/.
+// Simplified Chinese page for the monthly question. Keep in step with
+// src/pages/policy/vote.astro. Keep each paragraph on one source line.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTop from '../../../components/PageTop.astro';
+import Vote from '../../../components/Vote.astro';
+import '../../../styles/pages/policy.css';
+import { questions } from '../../../data/vote';
+import { getLangFromUrl } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const [current, ...earlier] = [...questions].reverse();
+---
+
+<BaseLayout title="本月问题" pageClass="page-policy tone-policy" description={`${current.question[lang]}先选一边，读一读反对你的最好理由，再作决定。`}>
+  <PageTop vertical="政策" band>
+    <p class="back"><a class="textlink" href="/zh-hans/policy">我们的政策研究</a></p>
+    <h1>先反驳<span class="drawn-under">自己</span>。</h1>
+    <p class="lead">
+      我们写每一份建议书，都守着这个规矩。每个月一次，轮到你：先选一边，读一读反对你的最好理由，再作决定。
+    </p>
+  </PageTop>
+
+  <section class="sec" aria-labelledby="question">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="question">本月问题</h2>
+      </div>
+      <Vote item={current} />
+    </div>
+  </section>
+
+  {
+    earlier.length > 0 && (
+      <section class="sec washed" aria-labelledby="earlier">
+        <div class="wrap rail">
+          <div class="rail-head">
+            <h2 id="earlier">过往问题</h2>
+          </div>
+          <div class="votes">{earlier.map((item) => <Vote item={item} closed />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sec" aria-labelledby="suggest">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="suggest">想到更好的问题？</h2>
+      </div>
+      <div class="prose">
+        <p>最好的问题，两边都有真正的理由。把你的问题寄给我们，也告诉我们你会反驳哪一边。</p>
+        <p><a class="textlink" href="/zh-hans/get-involved">提议一个问题</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

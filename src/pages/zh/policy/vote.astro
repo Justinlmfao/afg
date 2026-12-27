@@ -1,0 +1,57 @@
+---
+// Traditional Chinese page for the monthly question. Keep in step with
+// src/pages/policy/vote.astro. Keep each paragraph on one source line.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTop from '../../../components/PageTop.astro';
+import Vote from '../../../components/Vote.astro';
+import '../../../styles/pages/policy.css';
+import { questions } from '../../../data/vote';
+import { getLangFromUrl } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const [current, ...earlier] = [...questions].reverse();
+---
+
+<BaseLayout title="本月問題" pageClass="page-policy tone-policy" description={`${current.question[lang]}先選一邊，讀一讀反對你的最好理由，再作決定。`}>
+  <PageTop vertical="政策" band>
+    <p class="back"><a class="textlink" href="/zh/policy">我們的政策研究</a></p>
+    <h1>先反駁<span class="drawn-under">自己</span>。</h1>
+    <p class="lead">
+      我們寫每一份建議書，都守著這個規矩。每個月一次，輪到你：先選一邊，讀一讀反對你的最好理由，再作決定。
+    </p>
+  </PageTop>
+
+  <section class="sec" aria-labelledby="question">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="question">本月問題</h2>
+      </div>
+      <Vote item={current} />
+    </div>
+  </section>
+
+  {
+    earlier.length > 0 && (
+      <section class="sec washed" aria-labelledby="earlier">
+        <div class="wrap rail">
+          <div class="rail-head">
+            <h2 id="earlier">過往問題</h2>
+          </div>
+          <div class="votes">{earlier.map((item) => <Vote item={item} closed />)}</div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="sec" aria-labelledby="suggest">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="suggest">想到更好的問題？</h2>
+      </div>
+      <div class="prose">
+        <p>最好的問題，兩邊都有真正的理由。把你的問題寄給我們，也告訴我們你會反駁哪一邊。</p>
+        <p><a class="textlink" href="/zh/get-involved">提議一個問題</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
