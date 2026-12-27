@@ -7,6 +7,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageTop from '../../../components/PageTop.astro';
 import Worksheet from '../../../components/Worksheet.astro';
+import TryIt from '../../../components/TryIt.astro';
 import Lesson from '../_lesson.astro';
 import '../../../styles/pages/teaching.css';
 ---
@@ -28,6 +29,16 @@ import '../../../styles/pages/teaching.css';
       <li><span>人手</span>每 8–10 位学生配 2 位导师</li>
     </ul>
   </PageTop>
+
+  <section class="sec no-print" aria-labelledby="try">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="try">亲自试试</h2>
+        <p>先猜，再核对。我们每一节课都是这样。</p>
+      </div>
+      <TryIt />
+    </div>
+  </section>
 
   <section class="sec" aria-label="课堂内容">
     <div class="wrap">

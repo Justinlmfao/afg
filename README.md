@@ -39,8 +39,9 @@ below.
 | `/policy` | The record so far, AI for All in full, a ledger of every submission, how a proposal is written, two proposals |
 | `/policy/<key>` | One page per proposal: its case, the argument in three lines, the paper |
 | `/teaching` | The programme as a case, why we teach, the Think First steps and worksheet, modules, the sample lesson (folded; opens in place), promises, all the classroom photographs |
-| `/teaching/sample-lesson` | The sample lesson, set up to print |
-| `/about` | Why Justin started it, why we do both, how it started, at a glance, what we do and how, our impact, what's next |
+| `/teaching/schools` | For schools: how it works, the modules in brief, common questions |
+| `/teaching/sample-lesson` | A small interactive version, then the sample lesson, set up to print |
+| `/about` | Why Justin started it, why we do both, how it started, the story so far, at a glance, what we do and how, our impact, what's next |
 | `/team` | The five people who lead the work, with their bios, and the team photographs |
 | `/get-involved` | Contact form and email |
 
@@ -80,6 +81,9 @@ Chinese changes.
 | The AI for All story (home and Policy) | `src/data/cases.ts` |
 | Nav labels, footer text, labels such as "What we noticed" | `src/i18n.ts` (all three languages) |
 | English page copy | `src/pages/*.astro` |
+| "The story so far" on About | `src/data/story.ts` |
+| The words in the "Try it yourself" activity | `src/data/tryit.ts` |
+| A person's portrait | `photo:` in their file in `src/content/team/` |
 | The sample lesson's text (shown on Teaching and on its own page) | `src/pages/_lesson.astro` and `src/pages/zh/_lesson.astro` |
 | Chinese page copy | `src/pages/zh/*.astro`, then `npm run zh-hans` |
 | A submission, module or team member | `src/content/**` (see below), then `npm run zh-hans` |

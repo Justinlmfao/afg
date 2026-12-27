@@ -1783,3 +1783,213 @@ html[lang^='zh'] .annotated .pins li {
   font-size: var(--step-0);
   line-height: 1.6;
 }
+
+/* ---- The story so far (Timeline.astro) ---------------------------------- */
+.timeline {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 0 1.75rem 2rem;
+}
+
+/* The line runs from dot to dot and stops at the last */
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 0.8em;
+  bottom: -0.8em;
+  left: 5px;
+  width: 2px;
+  background: var(--rule);
+}
+
+.timeline li::after {
+  content: '';
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline li:not([class*='tone'])::after {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.timeline li.is-gov::after {
+  background: var(--paper);
+}
+
+.timeline-when {
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.timeline-who {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.timeline [class*='tone'] .timeline-who {
+  color: var(--accent);
+}
+
+.timeline li a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+}
+
+.timeline li a:hover {
+  text-decoration-color: var(--accent);
+}
+
+@media (min-width: 40rem) {
+  .timeline li {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+
+  .timeline-who {
+    padding-top: 0.25rem;
+  }
+}
+
+/* ---- Try it (TryIt.astro) ----------------------------------------------- */
+.tryit {
+  max-width: 46rem;
+}
+
+.tryit-question {
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.tryit-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 4vw, 2.5rem);
+  margin-top: var(--space-4);
+}
+
+.tryit-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ink);
+}
+
+.tryit-side h3 {
+  font-size: var(--step-1);
+}
+
+.tryit-side label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+}
+
+/* On a phone each number sits under its label, so the two sides line up */
+@media (max-width: 39.99rem) {
+  .tryit-side label {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.tryit-side label span {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.tryit-side output {
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.tryit-side input {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.tryit-pick {
+  justify-content: center;
+}
+
+.tryit-answer p {
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.tryit-answer b {
+  display: block;
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.tryit-bar {
+  height: 10px;
+  margin-top: 0.5rem;
+  background: var(--wash);
+}
+
+.tryit-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--v, 0));
+  transform-origin: left;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tryit-verdict {
+  min-height: 3.4em;
+  margin-top: var(--space-4);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.tryit-change {
+  width: fit-content;
+}
+
+.tryit-note {
+  margin-top: var(--space-4);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* Before a guess the answer stays hidden; after it, the buttons go */
+.tryit[data-step='guess'] :is(.tryit-answer, .tryit-verdict, .tryit-change, input),
+.tryit[data-step='play'] .tryit-pick,
+.tryit:not([data-step]) :is(.tryit-pick, .tryit-change, input) {
+  display: none;
+}

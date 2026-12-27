@@ -1,0 +1,94 @@
+---
+// The heart of our sample lesson, playable: guess first, then check. The
+// reader picks a character, sees damage per second, then changes the numbers.
+// Without JavaScript both characters and the answer are simply shown.
+import { tryIt as w } from '../data/tryit';
+import { getLangFromUrl } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const sides = [
+  { key: 'a', name: w.heavy[lang], hit: 1200, rate: 0.5 },
+  { key: 'b', name: w.light[lang], hit: 400, rate: 2 },
+];
+const fill = (s: string) => s.replace('{a}', '600').replace('{b}', '800');
+const spoken = Object.fromEntries(
+  (['wrong', 'right', 'heavyWins', 'lightWins', 'tie'] as const).map((k) => [k, w[k][lang]])
+);
+---
+
+<div class="tryit" data-words={JSON.stringify(spoken)}>
+  <p class="tryit-question">{w.question[lang]}</p>
+  <div class="tryit-sides">
+    {
+      sides.map((s) => (
+        <div class="tryit-side" role="group" aria-label={s.name} data-side={s.key}>
+          <h3>{s.name}</h3>
+          <label>
+            <span>{w.perShot[lang]}</span>
+            <output data-show="hit">{s.hit.toLocaleString('en')}</output>
+            <input type="range" name={`${s.key}-hit`} min="100" max="2000" step="50" value={s.hit} />
+          </label>
+          <label>
+            <span>{w.rate[lang]}</span>
+            <output data-show="rate">{s.rate}</output>
+            <input type="range" name={`${s.key}-rate`} min="0.1" max="4" step="0.1" value={s.rate} />
+          </label>
+          <button class="btn tryit-pick" type="button" aria-label={`${w.pick[lang]}: ${s.name}`}>{w.pick[lang]}</button>
+          <div class="tryit-answer">
+            <p>
+              <b data-show="dps">{(s.hit * s.rate).toLocaleString('en')}</b> {w.perSecond[lang]}
+            </p>
+            <div class="tryit-bar" aria-hidden="true"><span style={`--v: ${(s.hit * s.rate) / 2000}`} /></div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <p class="tryit-verdict" role="status">{fill(w.right[lang])}</p>
+  <p class="hand-note tryit-change">{w.change[lang]}</p>
+  <p class="tryit-note">{w.note[lang]}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.tryit').forEach((box) => {
+    const words = JSON.parse(box.dataset.words ?? '{}') as Record<string, string>;
+    const verdict = box.querySelector<HTMLElement>('.tryit-verdict')!;
+    const sides = [...box.querySelectorAll<HTMLElement>('.tryit-side')];
+    const show = (n: number) => Math.round(n).toLocaleString('en');
+
+    // Reads both characters, writes their totals and sets the two bars
+    const work = () => {
+      const totals = sides.map((side) => {
+        const [hit, rate] = [...side.querySelectorAll('input')].map((i) => Number(i.value));
+        side.querySelector('[data-show="hit"]')!.textContent = show(hit);
+        side.querySelector('[data-show="rate"]')!.textContent = String(rate);
+        side.querySelector('[data-show="dps"]')!.textContent = show(hit * rate);
+        return Math.round(hit * rate);
+      });
+      const most = Math.max(...totals, 1);
+      sides.forEach((side, i) =>
+        side.querySelector<HTMLElement>('.tryit-bar span')!.style.setProperty('--v', String(totals[i] / most))
+      );
+      return totals;
+    };
+    const say = (key: string, [a, b]: number[]) => {
+      verdict.textContent = (words[key] ?? '').replace('{a}', show(a)).replace('{b}', show(b));
+    };
+
+    box.dataset.step = 'guess';
+    verdict.textContent = '';
+
+    sides.forEach((side) =>
+      side.querySelector('.tryit-pick')!.addEventListener('click', () => {
+        box.dataset.step = 'play';
+        // Wait a frame so the bars grow from nothing
+        requestAnimationFrame(() => requestAnimationFrame(() => say(side.dataset.side === 'a' ? 'wrong' : 'right', work())));
+        sides[0].querySelector<HTMLElement>('input')!.focus({ preventScroll: true });
+      })
+    );
+    box.addEventListener('input', () => {
+      const t = work();
+      say(t[0] === t[1] ? 'tie' : t[0] > t[1] ? 'heavyWins' : 'lightWins', t);
+    });
+  });
+</script>

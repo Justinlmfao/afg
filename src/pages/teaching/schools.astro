@@ -1,0 +1,143 @@
+---
+// For schools and children's programmes: what they get, how it works, and
+// the questions they are likely to have. Every answer is a promise already
+// made elsewhere on the site; add nothing here we haven't agreed to.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageTop from '../../components/PageTop.astro';
+import Steps from '../../components/Steps.astro';
+import Photo from '../../components/Photo.astro';
+import FigureRow from '../../components/FigureRow.astro';
+import '../../styles/pages/teaching.css';
+import { getCollection } from 'astro:content';
+import { facts as f } from '../../data/facts';
+
+const modules = (await getCollection('programs'))
+  .filter((m) => !m.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+const questions = [
+  { q: 'What does it cost?', a: 'Nothing. Teaching is always free.' },
+  {
+    q: 'Who does the teaching?',
+    a: "Secondary school students. Every tutor finishes our training before they teach, and follows a written curriculum. They always teach with a member of your staff in the room.",
+  },
+  {
+    q: 'How big are the groups?',
+    a: 'Small, so every child gets attention. Our sample lesson is planned for two tutors to every 8 to 10 students.',
+  },
+  {
+    q: 'Which AI tools do the children use?',
+    a: 'Only ones you have approved. Children try each problem themselves first, then ask the AI for a hint, never the answer.',
+  },
+  { q: "What happens to children's data?", a: "We don't collect children's personal data." },
+  {
+    q: "We're not a school. Can we still ask?",
+    a: "Yes. We also work with community centres and children's programmes.",
+  },
+];
+---
+
+<BaseLayout
+  title="For schools"
+  pageClass="page-teaching tone-teaching"
+  description="Free AI and tutoring lessons for primary schools and children's programmes in Hong Kong. We bring the lessons, the trained student tutors and the equipment."
+>
+  <PageTop vertical="教學" band>
+    <p class="back"><a class="textlink" href="/teaching">Our teaching</a></p>
+    <h1>We come to your school, <span class="drawn-under">for free</span>.</h1>
+    <p class="lead">
+      If you run a primary school, community centre or children's programme for underprivileged families,
+      our student tutors will teach there. We bring the lessons, the tutors and the equipment.
+    </p>
+    <div class="actions">
+      <a class="btn-light" href="/get-involved#schools">Invite us</a>
+      <a class="textlink" href="/teaching/sample-lesson">Try a lesson first</a>
+    </div>
+  </PageTop>
+
+  <section class="sec" aria-labelledby="how-it-works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-it-works">You need a room and one member of staff.</h2>
+      </div>
+      <Steps
+        items={[
+          { name: 'Write to us', text: 'Tell us about your students. We usually reply within a week.' },
+          { name: 'Approve the tools', text: 'We only use AI tools your school has approved.' },
+          { name: 'We turn up', text: 'With the lessons, trained tutors and the equipment.' },
+          { name: 'You sit in', text: 'A member of your staff is always in the room.' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <figure class="photo">
+    <Photo
+      name="teaching-ai-tools.jpg"
+      alt="Two tutors introduce what an AI assistant can do to a primary class at Ho Man Tin Ling To Catholic School."
+      sizes="100vw"
+      position="50% 34%"
+    />
+    <figcaption class="wrap">Introducing an AI assistant to a class at Ho Man Tin Ling To Catholic School.</figcaption>
+  </figure>
+
+  <section class="sec" aria-labelledby="what-they-learn">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="what-they-learn">What your students would learn</h2>
+        <p><a class="textlink" href="/teaching#modules">The modules in full</a></p>
+      </div>
+      <ul class="offer">
+        {
+          modules.map((m) => (
+            <li>
+              <h3>{m.data.title}</h3>
+              <p>{m.data.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec washed" aria-labelledby="good-to-know">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="good-to-know">Good to know</h2>
+      </div>
+      <div class="people">
+        {
+          questions.map(({ q, a }) => (
+            <details class="person">
+              <summary>
+                <span class="person-head"><h3>{q}</h3></span>
+              </summary>
+              <div class="prose"><p>{a}</p></div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="so-far">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="so-far">Where we've taught</h2>
+        <p>
+          We teach in seven schools, including Ho Man Tin Ling To Catholic School and Kennedy Town School,
+          and with St. Barnabas' Home &amp; Society and 10% Organisation.
+        </p>
+      </div>
+      <FigureRow
+        inline
+        items={[
+          { figure: f.children.value, label: 'children taught' },
+          { figure: f.schools.value, label: 'schools' },
+          { figure: f.tutors.value, label: 'student tutors trained' },
+          { figure: `${f.bandUp.value}${f.bandUp.unit}`, label: `moved up at least one class band since ${f.bandUp.since}` },
+        ]}
+      />
+      <a class="btn" href="/get-involved#schools">Invite us to your school</a>
+    </div>
+  </section>
+</BaseLayout>

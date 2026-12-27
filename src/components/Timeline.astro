@@ -1,0 +1,30 @@
+---
+// The story so far: a date, whose doing it was, and one sentence. The dot
+// takes the colour of the work; the government's own steps get a hollow one.
+import { story, whoWords, nowWord } from '../data/story';
+import { formatDate, machineDate } from '../lib/dates';
+import { getLangFromUrl, localizePath } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const tone = { both: '', policy: 'tone-policy', teaching: 'tone-teaching', government: 'is-gov' };
+---
+
+<ol class="timeline">
+  {
+    story.map((m) => (
+      <li class={tone[m.who]}>
+        <p class="timeline-when">
+          {m.date ? (
+            machineDate(m.date) ? <time datetime={m.date}>{formatDate(m.date, lang)}</time> : formatDate(m.date, lang)
+          ) : (
+            nowWord[lang]
+          )}
+        </p>
+        <div>
+          <p class="timeline-who">{whoWords[m.who][lang]}</p>
+          <p>{m.link ? <a href={localizePath(m.link, lang)}>{m.text[lang]}</a> : m.text[lang]}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

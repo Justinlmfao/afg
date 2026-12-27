@@ -1,0 +1,139 @@
+---
+// GENERATED FILE — do not edit by hand.
+// Run `npm run zh-hans` to rebuild this from src/pages/zh/.
+// Simplified Chinese page for schools. Keep in step with
+// src/pages/teaching/schools.astro. Keep each paragraph on one source line.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageTop from '../../../components/PageTop.astro';
+import Steps from '../../../components/Steps.astro';
+import Photo from '../../../components/Photo.astro';
+import FigureRow from '../../../components/FigureRow.astro';
+import '../../../styles/pages/teaching.css';
+import { getCollection } from 'astro:content';
+import { facts as f } from '../../../data/facts';
+
+const modules = (await getCollection('programs'))
+  .filter((m) => !m.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+const questions = [
+  { q: '要付费吗？', a: '不用。我们的教学永远免费。' },
+  {
+    q: '由谁来教？',
+    a: '由中学生任教。每位导师都先完成我们的培训，并跟从书面课程。上课时，必定有一位贵校职员在场。',
+  },
+  {
+    q: '每组有多少人？',
+    a: '人数不多，让每个孩子都得到照顾。以我们的示范课堂为例，每 8 至 10 位学生配 2 位导师。',
+  },
+  {
+    q: '孩子会用哪些人工智能工具？',
+    a: '只用贵校批准的工具。孩子先自己尝试每道题目，再向人工智能要提示，永远不直接问答案。',
+  },
+  { q: '孩子的资料怎样处理？', a: '我们不收集孩子的个人资料。' },
+  { q: '我们不是学校，也可以联系你们吗？', a: '可以。我们也和社区中心及儿童计划合作。' },
+];
+---
+
+<BaseLayout
+  title="给学校"
+  pageClass="page-teaching tone-teaching"
+  description="为香港的小学和儿童计划提供免费的人工智能课堂和补习。课程、受训学生导师和器材，都由我们带来。"
+>
+  <PageTop vertical="教学" band>
+    <p class="back"><a class="textlink" href="/zh-hans/teaching">我们的教学</a></p>
+    <h1>我们到你的学校上课，<wbr /><span class="drawn-under">全部免费</span>。</h1>
+    <p class="lead">
+      如果你负责一间小学、社区中心，或服务基层家庭的儿童计划，我们的学生导师可以到你那里上课。课程、导师和器材，都由我们带来。
+    </p>
+    <div class="actions">
+      <a class="btn-light" href="/zh-hans/get-involved#schools">邀请我们</a>
+      <a class="textlink" href="/zh-hans/teaching/sample-lesson">先试一课</a>
+    </div>
+  </PageTop>
+
+  <section class="sec" aria-labelledby="how-it-works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-it-works">你只需要<wbr />一个房间<wbr />和一位职员。</h2>
+      </div>
+      <Steps
+        items={[
+          { name: '写信给我们', text: '介绍一下你的学生。我们通常会在一星期内回复。' },
+          { name: '批准工具', text: '我们只用贵校批准的人工智能工具。' },
+          { name: '我们到场', text: '带同课程、受训导师和器材。' },
+          { name: '你在场', text: '上课时，必定有一位贵校职员在场。' },
+        ]}
+      />
+    </div>
+  </section>
+
+  <figure class="photo">
+    <Photo
+      name="teaching-ai-tools.jpg"
+      alt="两位导师在天主教领岛学校，向一班小学生介绍人工智能助理可以做什么。"
+      sizes="100vw"
+      position="50% 34%"
+    />
+    <figcaption class="wrap">在天主教领岛学校，向学生介绍人工智能助理。</figcaption>
+  </figure>
+
+  <section class="sec" aria-labelledby="what-they-learn">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="what-they-learn">你的学生会学到什么</h2>
+        <p><a class="textlink" href="/zh-hans/teaching#modules">单元详情</a></p>
+      </div>
+      <ul class="offer">
+        {
+          modules.map((m) => (
+            <li>
+              <h3>{m.data.title_hans}</h3>
+              <p>{m.data.summary_hans}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec washed" aria-labelledby="good-to-know">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="good-to-know">你可能想知道</h2>
+      </div>
+      <div class="people">
+        {
+          questions.map(({ q, a }) => (
+            <details class="person">
+              <summary>
+                <span class="person-head"><h3>{q}</h3></span>
+              </summary>
+              <div class="prose"><p>{a}</p></div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="so-far">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="so-far">我们教过的地方</h2>
+        <p>
+          我们在七所学校上课，包括天主教领岛学校和 Kennedy Town School，也和 St. Barnabas' Home &amp; Society 及 10% Organisation 合作。
+        </p>
+      </div>
+      <FigureRow
+        inline
+        items={[
+          { figure: f.children.value, label: '教过的孩子' },
+          { figure: f.schools.value, label: '学校' },
+          { figure: f.tutors.value, label: '受训学生导师' },
+          { figure: `${f.bandUp.value}${f.bandUp.unit}`, label: `自 ${f.bandUp.since} 年起，至少升了一个组别的学生` },
+        ]}
+      />
+      <a class="btn" href="/zh-hans/get-involved#schools">邀请我们到你的学校</a>
+    </div>
+  </section>
+</BaseLayout>

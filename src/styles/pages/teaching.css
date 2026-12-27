@@ -153,6 +153,35 @@
     margin-block: 0.4rem var(--space-4);
   }
 
+  /* For schools: the four modules in brief, two by two */
+  .offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4) 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .offer li {
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .offer p {
+    margin-top: 0.4rem;
+  }
+
+  .page-band .actions .btn-light {
+    color: var(--night);
+  }
+
+  @media (min-width: 44rem) {
+    .offer {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   /* The sample lesson, inline and on its own page */
   .lesson-top {
     margin-bottom: var(--space-5);
