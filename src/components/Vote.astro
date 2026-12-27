@@ -1,0 +1,169 @@
+---
+// The monthly question. The reader picks a side, is shown the best case
+// against it, then keeps or changes their vote and sees the count. A closed
+// question shows both cases and its result. The count comes from
+// worker/index.js. Without JavaScript both cases are shown.
+import { voteWords as w, type Question } from '../data/vote';
+import { formatDate } from '../lib/dates';
+import { getLangFromUrl, localizePath } from '../i18n';
+
+interface Props {
+  item: Question;
+  closed?: boolean;
+}
+const { item, closed = false } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const spoken = Object.fromEntries(Object.entries(w).map(([key, words]) => [key, words[lang]]));
+---
+
+<div class:list={['vote', closed && 'is-closed']} data-q={item.id} data-words={JSON.stringify(spoken)}>
+  <p class="vote-month"><time datetime={item.month}>{formatDate(item.month, lang, 'long')}</time></p>
+  <h3 class="vote-question">{item.question[lang]}</h3>
+
+  {
+    !closed && (
+      <div class="vote-pick">
+        <button class="btn" type="button" data-side="yes">{w.yes[lang]}</button>
+        <button class="btn" type="button" data-side="no">{w.no[lang]}</button>
+      </div>
+    )
+  }
+
+  <p class="vote-say" role="status" tabindex="-1"></p>
+
+  <div class="vote-count" hidden>
+    <p>
+      <span>{w.yes[lang]} <b data-show="yes"></b></span>
+      <span>{w.no[lang]} <b data-show="no"></b></span>
+    </p>
+    <div class="vote-bar" aria-hidden="true"><span></span></div>
+  </div>
+
+  <div class="vote-cases">
+    <div data-case="yes">
+      <h4>{w.caseYes[lang]}</h4>
+      <p>{item.yes[lang]}</p>
+    </div>
+    <div data-case="no">
+      <h4>{w.caseNo[lang]}</h4>
+      <p>{item.no[lang]}</p>
+    </div>
+  </div>
+
+  {
+    !closed && (
+      <div class="vote-keep">
+        <button class="btn" type="button" data-keep>{w.keep[lang]}</button>
+        <button class="btn btn-plain" type="button" data-change>{w.change[lang]}</button>
+      </div>
+    )
+  }
+
+  {
+    item.ours && (
+      <p class="vote-ours">
+        <b>{w.ours[lang]}{lang === 'en' ? '. ' : '：'}</b>{item.ours.text[lang]}{' '}
+        <a href={localizePath(item.ours.link, lang)}>{w.read[lang]}</a>
+      </p>
+    )
+  }
+  <p class="vote-note">{w.note[lang]}</p>
+  {!closed && <noscript><p class="vote-note">{w.noScript[lang]}</p></noscript>}
+</div>
+
+<script>
+  type Side = 'yes' | 'no';
+  type Count = Record<Side | 'changed', number>;
+
+  document.querySelectorAll<HTMLElement>('.vote').forEach((box) => {
+    const q = box.dataset.q!;
+    const words = JSON.parse(box.dataset.words ?? '{}') as Record<string, string>;
+    const say = box.querySelector<HTMLElement>('.vote-say')!;
+    const panel = box.querySelector<HTMLElement>('.vote-count')!;
+    const closed = box.classList.contains('is-closed');
+    const store = `vote:${q}`;
+    let first: Side = 'yes';
+
+    const show = (count: Count, mine = false) => {
+      const all = count.yes + count.no;
+      // A percentage of a handful of people means nothing: show the votes
+      const part = (side: Side) => (all < 20 ? String(count[side]) : `${Math.round((count[side] / all) * 100)}%`);
+      panel.querySelector('[data-show="yes"]')!.textContent = part('yes');
+      panel.querySelector('[data-show="no"]')!.textContent = part('no');
+      panel.hidden = all === 0;
+      requestAnimationFrame(() =>
+        panel.querySelector<HTMLElement>('.vote-bar span')!.style.setProperty('--v', String(all ? count.yes / all : 0))
+      );
+      const changed =
+        count.changed === 0
+          ? words.changedNone
+          : count.changed === 1
+            ? words.changedOne
+            : words.changedMany.replace('{c}', String(count.changed));
+      say.textContent =
+        all === 0 ? words.noVotes
+        : all === 1 ? (mine ? words.first : words.oneVote)
+        : `${words.total.replace('{n}', String(all))} ${changed}`;
+      box.dataset.step = 'done';
+    };
+
+    const look = async () => {
+      box.dataset.step = 'done';
+      try {
+        const reply = await fetch(`/api/vote?q=${encodeURIComponent(q)}`);
+        if (!reply.ok) throw new Error(String(reply.status));
+        show(await reply.json(), !closed);
+      } catch {
+        say.textContent = words.noCount;
+      }
+    };
+
+    let voted = false;
+    try {
+      voted = localStorage.getItem(store) !== null;
+    } catch {
+      // Storage can be blocked; the vote then isn't remembered
+    }
+    if (closed || voted) {
+      look();
+      return;
+    }
+    box.dataset.step = 'pick';
+
+    box.querySelectorAll<HTMLButtonElement>('.vote-pick button').forEach((button) =>
+      button.addEventListener('click', () => {
+        first = button.dataset.side as Side;
+        box.dataset.step = 'read';
+        box.dataset.against = first === 'yes' ? 'no' : 'yes';
+        say.textContent = first === 'yes' ? words.pickedYes : words.pickedNo;
+        say.focus({ preventScroll: true });
+      })
+    );
+
+    const settle = async (final: Side) => {
+      const buttons = box.querySelectorAll<HTMLButtonElement>('.vote-keep button');
+      buttons.forEach((b) => (b.disabled = true));
+      try {
+        const reply = await fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q, first, final }),
+        });
+        if (!reply.ok) throw new Error(String(reply.status));
+        const count = await reply.json();
+        try {
+          localStorage.setItem(store, final);
+        } catch {
+          // As above
+        }
+        show(count, true);
+        say.focus({ preventScroll: true });
+      } catch {
+        say.textContent = words.failed;
+        buttons.forEach((b) => (b.disabled = false));
+      }
+    };
+    box.querySelector('[data-keep]')!.addEventListener('click', () => settle(first));
+    box.querySelector('[data-change]')!.addEventListener('click', () => settle(first === 'yes' ? 'no' : 'yes'));
+  });
+</script>

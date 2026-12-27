@@ -10,6 +10,8 @@ import Case from '../../components/Case.astro';
 import CaseBrief from '../../components/CaseBrief.astro';
 import Ledger from '../../components/Ledger.astro';
 import Steps from '../../components/Steps.astro';
+import Vote from '../../components/Vote.astro';
+import { questions } from '../../data/vote';
 import ThreePart from '../../components/ThreePart.astro';
 import MarginNote from '../../components/MarginNote.astro';
 import MeterList from '../../components/MeterList.astro';
@@ -63,6 +65,7 @@ const proposals = submissions.filter((s) => s.hasPaper);
         { href: '#ai-for-all', label: 'AI for All' },
         { href: '#submissions', label: '所有意见书' },
         { href: '#how-we-write', label: '怎样写提案' },
+        { href: '#question', label: '本月问题' },
         { href: '#proposals', label: '我们的提案' },
       ]}
     />
@@ -236,6 +239,18 @@ const proposals = submissions.filter((s) => s.hasPaper);
         </div>
         <MarginNote label="我们的规矩。">如果反对的理由更有说服力，这份提案就不会提交。</MarginNote>
       </div>
+    </div>
+  </section>
+
+  <!-- The same rule, for the reader (src/data/vote.ts) -->
+  <section class="sec washed" aria-labelledby="question">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="question">本月问题</h2>
+        <p>看过我们怎样论证，现在轮到你反驳自己。</p>
+        <p><a class="textlink" href="/zh-hans/policy/vote">分享这个问题</a></p>
+      </div>
+      <Vote item={questions.at(-1)!} />
     </div>
   </section>
 

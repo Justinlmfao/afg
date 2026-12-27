@@ -9,6 +9,8 @@ import Case from '../components/Case.astro';
 import CaseBrief from '../components/CaseBrief.astro';
 import Ledger from '../components/Ledger.astro';
 import Steps from '../components/Steps.astro';
+import Vote from '../components/Vote.astro';
+import { questions } from '../data/vote';
 import ThreePart from '../components/ThreePart.astro';
 import MarginNote from '../components/MarginNote.astro';
 import MeterList from '../components/MeterList.astro';
@@ -62,6 +64,7 @@ const proposals = submissions.filter((s) => s.hasPaper);
         { href: '#ai-for-all', label: 'AI for All' },
         { href: '#submissions', label: 'Every submission' },
         { href: '#how-we-write', label: 'How we write a proposal' },
+        { href: '#question', label: "This month's question" },
         { href: '#proposals', label: 'Our proposals' },
       ]}
     />
@@ -291,6 +294,18 @@ const proposals = submissions.filter((s) => s.hasPaper);
           If the case against turns out to be stronger, the proposal doesn't go out.
         </MarginNote>
       </div>
+    </div>
+  </section>
+
+  <!-- The same rule, for the reader (src/data/vote.ts) -->
+  <section class="sec washed" aria-labelledby="question">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="question">This month's question</h2>
+        <p>You've seen how we argue. Now try it on yourself.</p>
+        <p><a class="textlink" href="/policy/vote">Share this question</a></p>
+      </div>
+      <Vote item={questions.at(-1)!} />
     </div>
   </section>
 
