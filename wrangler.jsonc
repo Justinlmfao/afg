@@ -1,0 +1,13 @@
+{
+  // How Cloudflare serves the site: the "afg" Worker hands out the built
+  // files in dist/ and nothing else. Without this file Cloudflare guesses the
+  // setup on every deploy by installing an Astro add-on, which broke in
+  // December 2026.
+  "name": "afg",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses show our own page (src/pages/404.astro)
+    "not_found_handling": "404-page"
+  }
+}

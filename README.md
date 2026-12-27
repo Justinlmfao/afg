@@ -179,7 +179,7 @@ submission's `pdf:` field, e.g. `pdf: "/research/my-submission.pdf"`.
 
 **Cloudflare (where the site runs now):** the site is a Cloudflare Worker
 called `afg`, built from this repository. It runs `npm run build` and serves
-the `dist/` folder. aiforgoodhk.org and afghk.org point at it, with free
+the `dist/` folder, as set in `wrangler.jsonc`. aiforgoodhk.org and afghk.org point at it, with free
 HTTPS that renews itself. Unknown addresses show `404.html`; the thank-you
 pages are kept out of search results and the sitemap.
 
