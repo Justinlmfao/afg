@@ -335,6 +335,11 @@
   border-top: 0;
 }
 
+/* The link back to the section, above the title of a page inside it */
+.page-top .back {
+  margin: 0 0 1rem;
+}
+
 .page-top h1 {
   max-width: 22ch;
 }
@@ -1992,4 +1997,292 @@ html[lang^='zh'] .annotated .pins li {
 .tryit[data-step='play'] .tryit-pick,
 .tryit:not([data-step]) :is(.tryit-pick, .tryit-change, input) {
   display: none;
+}
+
+/* ---- Guess first (Guess.astro): a hundred homes ------------------------- */
+.guess {
+  max-width: 46rem;
+}
+
+.guess-question {
+  max-width: 34ch;
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+html[lang^='zh'] .guess-question {
+  max-width: 24em;
+  line-height: 1.5;
+}
+
+.guess-homes {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: clamp(3px, 0.7vw, 7px);
+  margin-top: var(--space-4);
+}
+
+/* Each home is a little gable */
+.guess-homes span {
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  clip-path: polygon(50% 0, 100% 38%, 100% 100%, 0 100%, 0 38%);
+  transition: background-color 250ms ease;
+}
+
+.guess-homes .is-on {
+  background: var(--accent);
+}
+
+.guess-homes .is-gap {
+  background: var(--pencil);
+}
+
+.guess-homes .is-on.is-gap {
+  background: var(--accent);
+}
+
+.guess-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: var(--space-4);
+}
+
+.guess-ask label {
+  display: grid;
+  flex: 1 1 16rem;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+.guess-ask label span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.guess-ask output {
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.guess-ask input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.guess-answer {
+  margin-top: var(--space-4);
+}
+
+.guess-verdict {
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  line-height: 1.2;
+  color: var(--ink);
+  outline: none;
+}
+
+.guess-after > p:first-child {
+  max-width: var(--text-w);
+  margin-top: 0.8rem;
+}
+
+.guess-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  margin-top: 0.4rem;
+}
+
+.guess-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.guess[data-step='guess'] .guess-after,
+.guess[data-step='done'] .guess-ask,
+.guess:not([data-step]) .guess-ask {
+  display: none;
+}
+
+.guess[data-step='guess'] .guess-answer {
+  margin: 0;
+}
+
+/* ---- The photo viewer (Viewer.astro) ------------------------------------ */
+.viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0b0c0e;
+  color: var(--cream);
+  overscroll-behavior: contain;
+}
+
+.viewer::backdrop {
+  background: none;
+}
+
+.viewer[open] {
+  animation: viewer-in 220ms ease both;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.viewer figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  height: 100%;
+  margin: 0;
+  padding: 4rem clamp(1rem, 6vw, 5.5rem) 1.5rem;
+  pointer-events: none;
+}
+
+.viewer img {
+  place-self: center;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.viewer figcaption {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  min-height: 3.2em;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.viewer-count {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--night-muted);
+}
+
+.viewer-text {
+  max-width: 40rem;
+}
+
+.viewer button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.viewer button:focus-visible {
+  outline-color: var(--cream);
+  outline-offset: -4px;
+}
+
+.viewer-back,
+.viewer-next {
+  top: calc(50% - 24px);
+}
+
+.viewer-back {
+  left: 0.5rem;
+}
+
+.viewer-next {
+  right: 0.5rem;
+}
+
+.viewer-close {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.viewer-back span,
+.viewer-next span {
+  width: 14px;
+  height: 14px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transition: translate 200ms ease;
+  rotate: 45deg;
+}
+
+.viewer-back span {
+  rotate: 225deg;
+}
+
+.viewer-back:hover span {
+  translate: -3px 0;
+}
+
+.viewer-next:hover span {
+  translate: 3px 0;
+}
+
+.viewer-close span {
+  position: relative;
+  width: 20px;
+  height: 20px;
+}
+
+.viewer-close span::before,
+.viewer-close span::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+.viewer-close span::after {
+  rotate: -45deg;
+}
+
+/* On a phone the two arrows drop below the photo, within thumb's reach */
+@media (max-width: 39.99rem) {
+  .viewer figure {
+    padding: 4rem 0 5rem;
+  }
+
+  .viewer figcaption {
+    justify-content: start;
+    padding-inline: var(--gutter);
+  }
+
+  .viewer-back,
+  .viewer-next {
+    top: auto;
+    bottom: 1rem;
+  }
 }

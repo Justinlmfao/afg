@@ -192,6 +192,16 @@
     border-top: 1px solid var(--rule);
   }
 
+  /* The section's own rule is already there above the first part */
+  .lesson > .lesson-part:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .figures-inline + .btn {
+    margin-top: calc(var(--space-5) - var(--space-6));
+  }
+
   .lesson-part + .lesson-part {
     margin-top: var(--space-5);
   }

@@ -8,6 +8,7 @@
 // source line.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTop from '../../components/PageTop.astro';
+import OnThisPage from '../../components/OnThisPage.astro';
 import SummaryList from '../../components/SummaryList.astro';
 import Timeline from '../../components/Timeline.astro';
 import Photo from '../../components/Photo.astro';
@@ -31,6 +32,16 @@ const f = facts;
     <p class="lead">
       AI For Good 是一个由香港学生运营的组织，于 {f.founded[lang]}成立。我们做两件事：一是撰写人工智能和经济政策的建议，提交给香港政府，每年大约{f.recsPerYear.word[lang]}项；二是为基层家庭的小学生提供免费补习，到目前为止已教过 {f.children.value} 个孩子。
     </p>
+    <OnThisPage
+      items={[
+        { href: '#why-i-started', label: "我为什么创办它" },
+        { href: '#how-it-started', label: "我们怎样开始" },
+        { href: '#story', label: "一路走来" },
+        { href: '#what-we-do', label: "我们做什么" },
+        { href: '#our-impact', label: "我们的影响" },
+        { href: '#whats-next', label: "下一步" },
+      ]}
+    />
   </PageTop>
 
   <figure class="photo photo-tall">

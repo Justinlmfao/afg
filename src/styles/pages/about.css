@@ -38,7 +38,11 @@
   /* What we do: a heading, then the two halves in their own colours */
   .what-head {
     padding-top: var(--space-6);
-    padding-bottom: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+
+  /* Ruled across the whole page, like every other section */
+  section:has(> .what-head) {
     border-top: 1px solid var(--rule);
   }
 

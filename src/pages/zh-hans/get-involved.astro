@@ -61,6 +61,15 @@ const t = ui[getLangFromUrl(Astro.url)];
           </label>
         </p>
 
+        <fieldset class="field as">
+          <legend>我是</legend>
+          <div class="as-row">
+            <label><input type="radio" name="writing_as" value="Student" /><span>学生</span></label>
+            <label><input type="radio" name="writing_as" value="School or organisation" /><span>学校或机构</span></label>
+            <label><input type="radio" name="writing_as" value="Something else" /><span>其他</span></label>
+          </div>
+        </fieldset>
+
         <div class="field">
           <label for="name">姓名</label>
           <input id="name" type="text" name="name" autocomplete="name" required />
@@ -126,6 +135,11 @@ const t = ui[getLangFromUrl(Astro.url)];
       if (error) error.hidden = false;
     }
   });
+
+  // A link to #schools or #students already says who is writing
+  const as: Record<string, string> = { '#schools': 'School or organisation', '#students': 'Student' };
+  const choice = form?.querySelector<HTMLInputElement>(`input[name="writing_as"][value="${as[location.hash]}"]`);
+  if (choice) choice.checked = true;
 
   // Coming back with the browser's Back button restores a usable form
   window.addEventListener('pageshow', reset);
