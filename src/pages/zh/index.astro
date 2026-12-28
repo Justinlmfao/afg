@@ -62,7 +62,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
     </figure>
     <div class="hero-text">
       <h1>我們<span class="drawn-under">免費</span>教香港的孩子，<wbr />再把在課室看到的<wbr />告訴政府。</h1>
-      <p class="lead">2024 年，我們在一些沒有人工智能課堂、也沒有資源開辦的學校教書。2025 年 8 月，我們把所見寫進施政報告意見書。{f.aiForAll.budget} 年度財政預算案撥款<span class="drawn-circle">{f.aiForAll.amount[lang]}</span>予 AI for All，正是我們提出的那類計劃。</p>
+      <p class="lead">2024 年，我們在一些沒有人工智能課堂、也沒有資源開辦的學校教書。2025 年 8 月，我們把所見寫進施政報告意見書。{f.aiForAll.budget} 年度財政預算案撥款<span class="drawn-circle">{f.aiForAll.amount[lang]}</span>予 AI for All（「全民AI」普惠計劃），正是我們提出的那類計劃。</p>
       <p class="hero-sub">我們有超過 35 名學生成員，研究人工智能和經濟政策如何改變這座城市，每年向政府提交約{f.recsPerYear.word[lang]}項建議，也為基層家庭的小學生免費教授人工智能和經濟知識。</p>
       <div class="actions">
         <a class="btn" href="/zh/policy">看看我們向政府說了什麼</a>
@@ -158,7 +158,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
         </li>
         <li class="tone-teaching">
           <span class="tone-tag">教學</span>
-          <span>明年會帶著新一批導師重返天主教領島學校。</span>
+          <span>2027 年會帶著新一批導師重返天主教領島學校。</span>
         </li>
       </ul>
     </div>
@@ -182,8 +182,10 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
       </div>
       <div>
         <Ledger rows={proposals} variant="brief" heading="其他近期建議" caption="其他近期建議" />
-        <a class="more" href="/zh/policy#submissions">所有意見書</a>
-        <a class="more" href="/zh/policy/vote">本月問題：先選一邊，再讀反對你的理由</a>
+        <div class="actions">
+          <a class="textlink" href="/zh/policy#submissions">所有意見書</a>
+          <a class="textlink" href="/zh/policy/vote">本月問題：先選一邊，再讀反對你的理由</a>
+        </div>
       </div>
     </div>
   </section>
@@ -205,7 +207,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
       <!-- A real line from one of our tutors (in full on the Teaching page) -->
       <figure class="home-quote">
         <blockquote><p>他們從來不缺好奇心，缺的是機會。</p></blockquote>
-        <figcaption>我們的一位導師，在天主教領島學校上完課後. <a href="/zh/teaching#a-moment">完整的故事</a></figcaption>
+        <figcaption>我們的一位導師，在天主教領島學校上完課後。<a href="/zh/teaching#a-moment">完整的故事</a></figcaption>
       </figure>
       <Gallery
         photos={[
@@ -259,7 +261,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
               <li class="tone-policy">
                 <a class="card" href={submissionHref(s, lang)}>
                   <Photo name={cardPhotos[i % cardPhotos.length]} alt="" sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 45vw, 100vw" widths={[480, 800]} />
-                  <span class="tone-tag">提案</span>
+                  <span class="tone-tag">建議書</span>
                   <span class="card-title">{s.title}</span>
                   <span class="latest-meta">{formatDate(s.date, lang, 'long')}</span>
                 </a>

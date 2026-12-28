@@ -150,8 +150,8 @@ export const press = {
   },
   allText: {
     en: 'AI for All is a government programme, paid for and run by public bodies. We recommended a programme like it, and the {budget} Budget went that way. We didn’t fund it and we don’t run it.',
-    zh: 'AI for All 是政府的計劃，由公營機構出資和推行。我們提出過這類計劃的建議，而 {budget} 年度財政預算案朝這個方向走。我們沒有出資，也沒有參與營運。',
-    hans: 'AI for All 是政府的计划，由公营机构出资和推行。我们提出过这类计划的建议，而 {budget} 年度财政预算案朝这个方向走。我们没有出资，也没有参与运营。',
+    zh: 'AI for All（中文名稱為「全民AI」普惠計劃）是政府的計劃，由公營機構出資和推行。我們提出過這類計劃的建議，而 {budget} 年度財政預算案朝這個方向走。我們沒有出資，也沒有參與營運。',
+    hans: 'AI for All（中文名称为“全民AI”普惠计划）是政府的计划，由公营机构出资和推行。我们提出过这类计划的建议，而 {budget} 年度财政预算案朝这个方向走。我们没有出资，也没有参与运营。',
   },
   bandHead: {
     en: 'The {band} is not ours alone',

@@ -205,7 +205,7 @@ export const ui = {
       cite: '引用格式',
       citeSubmitted: '提交於',
       back: '所有意見書',
-      read: '閱讀完整提案',
+      read: '閱讀完整建議書',
     },
     footer: {
       blurb: '一群香港學生，為政府撰寫政策建議，也為基層家庭的小學生提供免費補習。',
@@ -273,7 +273,7 @@ export const ui = {
       cite: '引用格式',
       citeSubmitted: '提交于',
       back: '所有意见书',
-      read: '阅读完整提案',
+      read: '阅读完整建议书',
     },
     footer: {
       blurb: '一群香港学生，为政府撰写政策建议，也为基层家庭的小学生提供免费补习。',

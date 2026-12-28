@@ -64,7 +64,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
     </figure>
     <div class="hero-text">
       <h1>我们<span class="drawn-under">免费</span>教香港的孩子，<wbr />再把在教室看到的<wbr />告诉政府。</h1>
-      <p class="lead">2024 年，我们在一些没有人工智能课堂、也没有资源开办的学校教书。2025 年 8 月，我们把所见写进施政报告意见书。{f.aiForAll.budget} 年度财政预算案拨款<span class="drawn-circle">{f.aiForAll.amount[lang]}</span>予 AI for All，正是我们提出的那类计划。</p>
+      <p class="lead">2024 年，我们在一些没有人工智能课堂、也没有资源开办的学校教书。2025 年 8 月，我们把所见写进施政报告意见书。{f.aiForAll.budget} 年度财政预算案拨款<span class="drawn-circle">{f.aiForAll.amount[lang]}</span>予 AI for All（“全民AI”普惠计划），正是我们提出的那类计划。</p>
       <p class="hero-sub">我们有超过 35 名学生成员，研究人工智能和经济政策如何改变这座城市，每年向政府提交约{f.recsPerYear.word[lang]}项建议，也为基层家庭的小学生免费教授人工智能和经济知识。</p>
       <div class="actions">
         <a class="btn" href="/zh-hans/policy">看看我们向政府说了什么</a>
@@ -160,7 +160,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
         </li>
         <li class="tone-teaching">
           <span class="tone-tag">教学</span>
-          <span>明年会带着新一批导师重返天主教领岛学校。</span>
+          <span>2027 年会带着新一批导师重返天主教领岛学校。</span>
         </li>
       </ul>
     </div>
@@ -184,8 +184,10 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
       </div>
       <div>
         <Ledger rows={proposals} variant="brief" heading="其他近期建议" caption="其他近期建议" />
-        <a class="more" href="/zh-hans/policy#submissions">所有意见书</a>
-        <a class="more" href="/zh-hans/policy/vote">本月问题：先选一边，再读反对你的理由</a>
+        <div class="actions">
+          <a class="textlink" href="/zh-hans/policy#submissions">所有意见书</a>
+          <a class="textlink" href="/zh-hans/policy/vote">本月问题：先选一边，再读反对你的理由</a>
+        </div>
       </div>
     </div>
   </section>
@@ -207,7 +209,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
       <!-- A real line from one of our tutors (in full on the Teaching page) -->
       <figure class="home-quote">
         <blockquote><p>他们从来不缺好奇心，缺的是机会。</p></blockquote>
-        <figcaption>我们的一位导师，在天主教领岛学校上完课后. <a href="/zh-hans/teaching#a-moment">完整的故事</a></figcaption>
+        <figcaption>我们的一位导师，在天主教领岛学校上完课后。<a href="/zh-hans/teaching#a-moment">完整的故事</a></figcaption>
       </figure>
       <Gallery
         photos={[
@@ -261,7 +263,7 @@ const cardPhotos = ['teaching-chalkboard-maths.jpg', 'team-outside-school.jpg'];
               <li class="tone-policy">
                 <a class="card" href={submissionHref(s, lang)}>
                   <Photo name={cardPhotos[i % cardPhotos.length]} alt="" sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 45vw, 100vw" widths={[480, 800]} />
-                  <span class="tone-tag">提案</span>
+                  <span class="tone-tag">建议书</span>
                   <span class="card-title">{s.title}</span>
                   <span class="latest-meta">{formatDate(s.date, lang, 'long')}</span>
                 </a>

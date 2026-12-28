@@ -58,8 +58,8 @@ export const aiForAll = {
     // The one highlighted phrase on the page: who the programme is aimed at.
     text: {
       en: "The 2026–27 Budget allocated it to AI for All, which opened in July 2026. Cyberport's part is aimed at <mark>students, parents, older people and underprivileged communities</mark>, the groups we said a general push on AI skills would reach last.",
-      zh: '2026–27 年度財政預算案把這筆款項撥給 AI for All，計劃在 2026 年 7 月展開。數碼港的部分以<mark>學生、家長、長者和基層社群</mark>為對象，正是我們指出一般人工智能技能推廣最遲才會照顧到的人。',
-      hans: '2026–27 年度财政预算案把这笔款项拨给 AI for All，计划在 2026 年 7 月展开。数码港的部分以<mark>学生、家长、长者和基层社群</mark>为对象，正是我们指出一般人工智能技能推广最迟才会照顾到的人。',
+      zh: '2026–27 年度財政預算案把這筆款項撥給 AI for All（「全民AI」普惠計劃），計劃在 2026 年 7 月展開。數碼港的部分以<mark>學生、家長、長者和弱勢社群</mark>為對象，正是我們指出一般人工智能技能推廣最遲才會照顧到的人。',
+      hans: '2026–27 年度财政预算案把这笔款项拨给 AI for All（“全民AI”普惠计划），计划在 2026 年 7 月展开。数码港的部分以<mark>学生、家长、长者和弱势社群</mark>为对象，正是我们指出一般人工智能技能推广最迟才会照顾到的人。',
     },
     source: {
       en: 'Government press release, 10 June 2026',
@@ -102,7 +102,7 @@ export function aiForAllCase(lang: Lang, links: { document: string }) {
       status: 'changed' as const,
       figure: w(c.changed.figure),
       text: w(c.changed.text),
-      evidence: { kind: 'source' as const, label: w(c.changed.source), href: c.changed.sourceHref },
+      evidence: { kind: 'source' as const, label: w(c.changed.source), href: lang === 'en' ? c.changed.sourceHref : facts.aiForAll.sourceZh },
     },
     claim: w(c.claim),
     more: w(c.more),
