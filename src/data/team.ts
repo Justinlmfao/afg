@@ -437,16 +437,16 @@ export const together: Record<string, Together> = {
     },
   },
   'oscar-zheng': {
-    photo: 'team-dinner.jpg',
+    photo: 'team-classroom.jpg',
     alt: {
-      en: 'The five members of the team around a restaurant table with a slice of birthday cake.',
-      zh: '五位團隊成員在餐廳桌旁合照，桌上有一件生日蛋糕。',
-      hans: '五位团队成员在餐厅桌旁合照，桌上有一件生日蛋糕。',
+      en: 'Six AI For Good members in a classroom at Ho Man Tin Ling To Catholic School, after a session.',
+      zh: '六位 AI For Good 成員在天主教領島學校的課室內，攝於一節課之後。',
+      hans: '六位 AI For Good 成员在天主教领岛学校的教室内，摄于一节课之后。',
     },
     caption: {
-      en: 'A birthday dinner with the team.',
-      zh: '團隊的生日晚餐。',
-      hans: '团队的生日晚餐。',
+      en: 'After a session at Ho Man Tin Ling To Catholic School.',
+      zh: '在天主教領島學校上課之後。',
+      hans: '在天主教领岛学校上课之后。',
     },
   },
   'david-dong': {
