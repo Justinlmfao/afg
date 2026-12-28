@@ -180,6 +180,9 @@ without penalising them for adopting AI.
   applications.
 - Hong Kong's seasonally adjusted unemployment rate rose to **3.8%** in December
   2025 to February 2026, up from 3.2% a year earlier.
+- The **2026 Policy Address** (September 2026) said the government would study
+  how AI affects jobs in that month's manpower update, and plan upskilling and
+  reskilling to match ([paragraph 123(vii)](https://www.policyaddress.gov.hk/2026/public/pdf/policy/policy-full_en.pdf)).
 - In September 2026, the Labour and Welfare Bureau's **Mid-term Update of
   Manpower Projection** projected that, as companies use more AI for routine
   admin, **clerical support workers** will see a surplus of about **25,000 to

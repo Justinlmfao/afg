@@ -107,6 +107,8 @@ order: 3
 
 2026 年 6 月，教育局发表《中小学数字教育发展蓝图》，当中包括人工智能素养学习架构和《中小学应用人工智能教学指南》，并要求教师由 2026/27 学年起，在每三年的专业发展周期内完成至少 30 小时的数字教育培训。
 
+2026 年 9 月，[2026 年施政报告](https://www.policyaddress.gov.hk/2026/public/pdf/policy/policy-full_tc.pdf)承诺为基层家庭儿童及青少年举办更多人工智能体验及培训项目（第 375(vi) 段），并推出配备人工智能的免费学习资源平台（第 270(i) 段）。两者都不是我们要求在最低收入家庭的小学推行的试验计划。
+
 ### 参考资料
 
 - [Bastani, H. et al. (2025). "Generative AI without guardrails can harm learning: Evidence from high school mathematics." *PNAS* 122(26)](https://www.pnas.org/doi/10.1073/pnas.2422633122)

@@ -151,6 +151,12 @@
     border-top: 1px solid var(--rule);
   }
 
+  /* Room before the next topic's heading */
+  .record-list li:last-child {
+    padding-bottom: 2rem;
+    border-bottom: 0;
+  }
+
   .record-list time {
     font-size: var(--step--1);
     font-weight: 600;
