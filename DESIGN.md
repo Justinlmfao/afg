@@ -228,7 +228,9 @@ would become a template.
 ## 5. Layout
 
 - **Navigation:** About · Policy · Teaching · Team · Contact. Each proposal
-  has its own page; so does the sample lesson, which prints.
+  has its own page; so does the sample lesson, which prints, and so does each
+  person on the Team page (`/team/<name>`). Portraits appear only on the Team
+  and member pages.
 - **Header:** 60px (56px on phones), sticky, white, hairline below. On
   phones: the wordmark, one visible language link (中文, or EN on the Chinese
   pages) and a Menu button. The menu opens as a full-width sheet with large

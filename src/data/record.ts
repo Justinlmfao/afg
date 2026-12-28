@@ -463,6 +463,16 @@ export const recordWords = {
     zh: '我們提交了什麼',
     hans: '我们提交了什么',
   },
+  openAll: {
+    en: 'Open all',
+    zh: '全部展開',
+    hans: '全部展开',
+  },
+  closeAll: {
+    en: 'Close all',
+    zh: '全部收起',
+    hans: '全部收起',
+  },
   pdf: {
     en: 'Download as a PDF',
     zh: '下載 PDF',

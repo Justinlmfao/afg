@@ -31,6 +31,11 @@ const pages = [
   { path: '/teaching/schools/', ground: green },
   { path: '/teaching/sample-lesson/', ground: green },
   { path: '/team/', ground: ink, photo: 'team-classroom.jpg', crop: 'south' },
+  ...['justin-lo', 'ka-hei-ng', 'oscar-zheng', 'david-dong', 'jackie-xue'].map((name) => ({
+    path: `/team/${name}/`,
+    ground: ink,
+    portrait: `team-${name}.jpg`,
+  })),
   { path: '/get-involved/', ground: ink },
   { path: '/press/', ground: ink },
 ];
@@ -41,9 +46,11 @@ for (const [lang, prefix] of Object.entries(langs)) {
   for (const item of pages) {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await page.goto(`http://localhost:${port}${prefix}${item.path}`, { waitUntil: 'load' });
+    const file = item.photo ?? item.portrait;
+    const [w, h] = item.portrait ? [360, 450] : [520, 630];
     const picture =
-      item.photo &&
-      `data:image/jpeg;base64,${(await sharp(`src/assets/photos/${item.photo}`).rotate().resize(520, 630, { fit: 'cover', position: item.crop ?? 'attention' }).jpeg({ quality: 90 }).toBuffer()).toString('base64')}`;
+      file &&
+      `data:image/jpeg;base64,${(await sharp(`src/assets/photos/${file}`).rotate().resize(w, h, { fit: 'cover', position: item.crop ?? 'attention' }).jpeg({ quality: 90 }).toBuffer()).toString('base64')}`;
     const id = await page.evaluate(
       ({ item, picture }) => {
         const vote = document.querySelector('.vote:not(.is-closed)');
@@ -54,13 +61,14 @@ for (const [lang, prefix] of Object.entries(langs)) {
         const picks = item.vote
           ? `<p class="picks">${[...vote.querySelectorAll('.vote-pick button')].map((b) => `<b>${b.textContent}</b>`).join('')}</p>`
           : '';
+        const role = document.querySelector('.member-role')?.textContent;
         const out = vote?.dataset.q;
         document.body.className = 'card page-band band';
-        document.body.innerHTML = `<div class="text"><div><h1>${heading}</h1>${picks}</div><div class="logo-box">${logo}</div></div>${picture ? `<img src="${picture}" alt="">` : ''}`;
+        document.body.innerHTML = `<div class="text"><div><h1>${heading}</h1>${role ? `<p class="role">${role}</p>` : ''}${picks}</div><div class="logo-box">${logo}</div></div>${picture ? `<img src="${picture}" alt=""${item.portrait ? ' class="portrait"' : ''}>` : ''}`;
         const length = document.querySelector('h1').textContent.trim().length;
         const wide = /[\u4e00-\u9fff]/.test(document.querySelector('h1').textContent) ? 2 : 1;
         const size = length * wide > 85 ? 60 : length * wide > 48 ? (wide === 2 ? 62 : 72) : 92;
-        document.body.style.setProperty('--h', `${picture ? Math.min(size, 62) : size}px`);
+        document.body.style.setProperty('--h', `${item.portrait ? 84 : picture ? Math.min(size, 62) : size}px`);
         return out;
       },
       { item, picture }
@@ -74,6 +82,8 @@ for (const [lang, prefix] of Object.entries(langs)) {
         html[lang^='zh'] .card h1 { line-height: 1.36 !important; letter-spacing: 0; }
         .card svg { height: 44px; width: auto; color: #f5f2eb; }
         .card img { width: 520px; height: 630px; object-fit: cover; }
+        .card img.portrait { align-self: center; width: 360px; height: 450px; margin-right: 72px; }
+        .card .role { margin: 22px 0 0; font: 400 34px/1.3 var(--sans); color: #f5f2eb; }
         .card .picks { display: flex; gap: 18px; margin: 34px 0 0; }
         .card .picks b { min-width: 150px; padding: 14px 30px; border: 2px solid #f5f2eb; border-radius: 4px; font: 600 30px/1.2 var(--sans); text-align: center; color: #f5f2eb; }
       `,
@@ -82,10 +92,10 @@ for (const [lang, prefix] of Object.entries(langs)) {
     await page.waitForTimeout(150);
     const png = await page.screenshot();
     const name = item.path.split('/').filter(Boolean).join('-');
-    const file = `public/share/${lang}/${item.vote ? `vote-${id}` : name}.jpg`;
-    await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(file);
+    const out = `public/share/${lang}/${item.vote ? `vote-${id}` : name}.jpg`;
+    await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(out);
     const box = await sharp(png).metadata();
-    console.log(file, `${box.width}x${box.height}`, `${Math.round(fs.statSync(file).size / 1024)} KB`);
+    console.log(out, `${box.width}x${box.height}`, `${Math.round(fs.statSync(out).size / 1024)} KB`);
     await page.close();
   }
 }

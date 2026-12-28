@@ -9,6 +9,7 @@ const lang = getLangFromUrl(Astro.url);
 ---
 
 <div class="on-record">
+  <button class="record-all no-print" type="button" data-close={w.closeAll[lang]} hidden>{w.openAll[lang]}</button>
   {
     topics.map((topic, i) => (
       <details class="person" id={topic.id} open={i === 0}>
@@ -54,5 +55,20 @@ const lang = getLangFromUrl(Astro.url);
     }
   };
   openTopic();
+
+  // "Open all" opens every topic, then offers to close them
+  const all = document.querySelector<HTMLButtonElement>('.record-all');
+  const list = [...document.querySelectorAll<HTMLDetailsElement>('.on-record details')];
+  if (all) {
+    const openLabel = all.textContent;
+    const relabel = () => (all.textContent = list.every((d) => d.open) ? (all.dataset.close ?? '') : openLabel);
+    all.hidden = false;
+    all.addEventListener('click', () => {
+      const open = !list.every((d) => d.open);
+      list.forEach((d) => (d.open = open));
+    });
+    list.forEach((d) => d.addEventListener('toggle', relabel));
+    relabel();
+  }
   addEventListener('hashchange', openTopic);
 </script>
