@@ -607,19 +607,19 @@ export const paper = {
 export const stories: Record<string, { desk: Words; headline: Words; text: Words }> = {
   'justin-lo': {
     desk: {
-      en: 'Politics',
-      zh: '政治',
-      hans: '政治',
+      en: 'Local news',
+      zh: '港聞',
+      hans: '港闻',
     },
     headline: {
-      en: 'Founder writes to government. Again.',
-      zh: '創辦人又寫信給政府了',
-      hans: '创办人又写信给政府了',
+      en: 'One simple question gets out of hand',
+      zh: '一條簡單問題，一發不可收拾',
+      hans: '一条简单问题，一发不可收拾',
     },
     text: {
-      en: 'Our political desk reports that he wants to know who pays, who benefits and who was never asked. He has follow-up questions.',
-      zh: '本報政治組消息：他想知道誰付錢、誰受惠、誰從來沒有被問過。他還有跟進問題。',
-      hans: '本报政治组消息：他想知道谁付钱、谁受惠、谁从来没有被问过。他还有跟进问题。',
+      en: 'In June 2023 he asked what would happen if students didn’t wait. More than 35 of them are now finding out. The group chat has not been quiet since.',
+      zh: '2023 年 6 月，他問：如果學生不再等，會怎樣？現在有超過 35 位學生正在找答案。群組從此沒有靜過。',
+      hans: '2023 年 6 月，他问：如果学生不再等，会怎样？现在有超过 35 位学生正在找答案。群组从此没有静过。',
     },
   },
   'ka-hei-ng': {
