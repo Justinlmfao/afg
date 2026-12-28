@@ -271,19 +271,19 @@ export const profiles: Record<string, Profile> = {
       hans: '在 2023 年 6 月创办 AFG，并带领团队。',
     },
     interest: {
-      en: 'Developmental and financial economics.',
-      zh: '發展經濟學與金融經濟學。',
-      hans: '发展经济学与金融经济学。',
+      en: 'Policymaking of every kind, AI and healthcare most of all.',
+      zh: '各種政策制定，尤其是人工智能和醫療。',
+      hans: '各种政策制定，尤其是人工智能和医疗。',
     },
     cares: {
-      en: 'Who pays for a policy, who benefits from it, and who is never asked.',
-      zh: '一項政策由誰付出代價、誰從中得益，又有誰從來沒有被問過。',
-      hans: '一项政策由谁付出代价、谁从中得益，又有谁从来没有被问过。',
+      en: 'Whether a policy reaches the people it was written for.',
+      zh: '一項政策有沒有真正幫到它原本要幫的人。',
+      hans: '一项政策有没有真正帮到它原本要帮的人。',
     },
     hopes: {
-      en: 'Become an economist and policymaker whose research turns into action.',
-      zh: '成為經濟學家及政策制定者，讓研究化為行動。',
-      hans: '成为经济学家及政策制定者，让研究化为行动。',
+      en: 'Become a policymaker, first in Hong Kong and then anywhere else he can be useful.',
+      zh: '成為政策制定者，先在香港，再到任何能出一分力的地方。',
+      hans: '成为政策制定者，先在香港，再到任何能出一分力的地方。',
     },
   },
   'ka-hei-ng': {
