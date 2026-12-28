@@ -6,16 +6,16 @@ key: retrain-before-redundancy
 date: "2025-03"
 area: "Labour economics"
 status: submitted
-ask: "Pay at-risk workers to retrain before they lose their jobs: up to about HK$240 million over three years."
+ask: "Pay at-risk workers to retrain before they lose their jobs, with up to HK$9,990 each a year."
 case_title: "Paying workers to retrain before AI takes their jobs, not after."
 noticed: "Hong Kong is short of workers just as AI looks set to make many routine office jobs unnecessary. Hong Kong mostly pays people to retrain after they lose their job."
-did: "We proposed paying at-risk workers to retrain before redundancy, steering them towards sectors short of staff, and rewarding employers who retrain people instead of letting them go: up to about HK$240 million over three years."
+did: "We proposed paying at-risk workers to retrain before redundancy, steering them towards sectors short of staff, and rewarding employers who retrain people instead of letting them go. The money would come from the levy employers already pay to import workers."
 changed: "The 2026–27 Budget announced that the Employees Retraining Board will be upgraded as Upskill Hong Kong, with skills-based courses that include AI applications. In September 2026 the government's own manpower update projected a surplus of 25,000 to 30,000 clerical workers by 2028 as companies use more AI, the risk our proposal was written about. From April 2027 Upskill Hong Kong will offer a free AI course to everyone, and the labour secretary has said its AI courses should reach clerical workers while they still have jobs. Paying workers for their time while they retrain is the part still to come."
 changed_status: pending
 case_for: "Paying a worker to retrain while they still have a job costs far less than unemployment afterwards, and it moves people into the sectors that are short of staff."
 case_against: "Nobody knows exactly which jobs AI will replace, some of the money pays for training that would have happened anyway, and not every job switch is realistic."
 recommendation: "All five measures, starting with an AI Exposure Index that is reviewed every year."
-summary: "Hong Kong is short of workers just as AI looks set to make many routine office jobs unnecessary. That's how structural unemployment starts: the jobs exist, but the people who lose theirs can't fill them. Hong Kong mostly pays people to retrain after they lose their job. We propose paying at-risk workers to retrain before it happens, steering them towards sectors that are short of staff, and rewarding employers who retrain people instead of letting them go, for up to about HK$240 million over three years."
+summary: "Hong Kong is short of workers just as AI looks set to make many routine office jobs unnecessary. That's how structural unemployment starts: the jobs exist, but the people who lose theirs can't fill them. Hong Kong mostly pays people to retrain after they lose their job. We propose paying at-risk workers to retrain before it happens, steering them towards sectors that are short of staff, and rewarding employers who retrain people instead of letting them go. The money would come from the levy employers already pay to import workers."
 changed_date: "2026-02/2026-12"
 pdf: "/research/retrain-before-redundancy-en.pdf"
 order: 5
@@ -105,17 +105,16 @@ staff into a reason to redeploy them.
 
 ### Cost
 
-| Item | Basis | Up to (HK$, 3 years) |
+| Item | Who it covers over three years | Cost |
 |---|---|---|
-| Retrain Before Redundancy allowance | 20,000 workers × HK$9,990 | 200 million |
-| Train-to-Keep top-up | 2,000 workers × HK$20,000 | 40 million |
-| AI Exposure Index | Within existing LWB and C&SD resources | — |
-| Upfront CEF payment | A change in payment timing, not new spending | — |
-| **Total** | | **≈ 240 million** |
+| Retrain Before Redundancy allowance | Up to 20,000 workers | Up to HK$9,990 each |
+| Train-to-Keep top-up | Up to 2,000 workers | Up to HK$20,000 each |
+| AI Exposure Index | All occupations | Within existing LWB and C&SD resources |
+| Upfront CEF payment | The same at-risk workers | A change in payment timing, not new spending |
 
 Career Switch Pathways use the ERB's existing course and allowance budgets.
-Since not every eligible worker will claim all 60 sessions, actual spending
-would likely be well below the ceiling.
+Since not every eligible worker will claim all 60 sessions, many would cost less
+than the maximum.
 
 **Funding source:** the Employees Retraining Fund, which is paid for by the
 Employees Retraining Levy that employers pay when importing workers. As labour
