@@ -477,8 +477,9 @@ export const together: Record<string, Together> = {
   },
 };
 
-/** The joke newspaper at the foot of the Team page (FrontPage.astro). Every
-    headline is a joke about something true in that person's bio. */
+/** The joke newspaper at the foot of the Team page (FrontPage.astro). The
+    stories are jokes about something true in that person's bio. Keep it in
+    colour: black-and-white portraits read as memorial photos in Chinese. */
 export const paper = {
   title: {
     en: 'The AFG Gazette',
@@ -491,14 +492,19 @@ export const paper = {
     hans: '学生版',
   },
   price: {
-    en: 'Free, like our lessons',
-    zh: '免費，跟我們的課堂一樣',
-    hans: '免费，跟我们的课堂一样',
+    en: 'Price: free, like our lessons',
+    zh: '售價：免費，跟我們的課堂一樣',
+    hans: '售价：免费，跟我们的课堂一样',
   },
-  weather: {
-    en: 'Weather: homework, heavy at times',
-    zh: '天氣：有功課，間中較多',
-    hans: '天气：有功课，间中较多',
+  hours: {
+    en: 'Printed after homework',
+    zh: '做完功課才付印',
+    hans: '做完功课才付印',
+  },
+  kicker: {
+    en: 'Front page',
+    zh: '頭條',
+    hans: '头条',
   },
   headline: {
     en: 'Students decline to wait until they’re older',
@@ -506,9 +512,89 @@ export const paper = {
     hans: '学生表示：不等长大了',
   },
   lead: {
-    en: 'Five of them have been writing to the government instead. Sources close to the team say there is still homework to do.',
-    zh: '其中五位改為向政府提交建議。據接近團隊的消息，功課仍未做完。',
-    hans: '其中五位改为向政府提交建议。据接近团队的消息，功课仍未做完。',
+    en: 'Told they could shape policy one day, five students checked the calendar and picked today. They now send the government around 20 recommendations a year.',
+    zh: '有人說他們將來可以參與政策，五位學生看了看日曆，決定就是今天。他們現時每年向政府提交約 20 項建議。',
+    hans: '有人说他们将来可以参与政策，五位学生看了看日历，决定就是今天。他们现时每年向政府提交约 20 项建议。',
+  },
+  lead2: {
+    en: 'Sources close to the team confirm there is still homework to do.',
+    zh: '據接近團隊的消息，功課仍未做完。',
+    hans: '据接近团队的消息，功课仍未做完。',
+  },
+  photo: {
+    en: 'The editorial board, off duty.',
+    zh: '編輯部全體成員，下班後。',
+    hans: '编辑部全体成员，下班后。',
+  },
+  photoAlt: {
+    en: 'A selfie of the five members of the team, out together.',
+    zh: '五位團隊成員外出時自拍。',
+    hans: '五位团队成员外出时自拍。',
+  },
+  weather: {
+    en: 'Weather',
+    zh: '天氣',
+    hans: '天气',
+  },
+  weatherText: {
+    en: 'Homework, heavy at times. Exams moving in from the east. Sunny by Friday, 4 pm.',
+    zh: '有功課，間中較多。考試正由東面移入。星期五下午四時起天晴。',
+    hans: '有功课，间中较多。考试正由东面移入。星期五下午四时起天晴。',
+  },
+  stars: {
+    en: 'Student horoscope',
+    zh: '學生星座運程',
+    hans: '学生星座运程',
+  },
+  starsText: {
+    en: 'A 90-page consultation paper will enter your life. You will say you’re only reading the summary. You will read all of it.',
+    zh: '一份 90 頁的諮詢文件將會走進你的生命。你會說只看摘要，最後全部看完。',
+    hans: '一份 90 页的咨询文件将会走进你的生命。你会说只看摘要，最后全部看完。',
+  },
+  ads: {
+    en: 'Classifieds',
+    zh: '分類廣告',
+    hans: '分类广告',
+  },
+  ad1: {
+    en: 'Lost: one free weekend. If found, please return it to the technical desk.',
+    zh: '尋物：空閒周末一個。拾獲者請交回技術組。',
+    hans: '寻物：空闲周末一个。拾获者请交回技术组。',
+  },
+  ad2: {
+    en: 'For sale: nothing. Our lessons are free.',
+    zh: '出售：沒有。我們的課堂是免費的。',
+    hans: '出售：没有。我们的课堂是免费的。',
+  },
+  ad3: {
+    en: 'Wanted: people who want to help.',
+    zh: '誠徵：想幫忙的人。',
+    hans: '诚征：想帮忙的人。',
+  },
+  ad3Link: {
+    en: 'Apply here',
+    zh: '按此報名',
+    hans: '按此报名',
+  },
+  quiz: {
+    en: 'Quick quiz',
+    zh: '有獎問答',
+    hans: '有奖问答',
+  },
+  quizText: {
+    en: 'How many of us are there? (a) five, (b) a dozen, (c) more than 35',
+    zh: '我們一共有多少人？（一）五個（二）十二個（三）超過 35 個',
+    hans: '我们一共有多少人？（一）五个（二）十二个（三）超过 35 个',
+  },
+  quizShow: {
+    en: 'Show the answer',
+    zh: '看答案',
+    hans: '看答案',
+  },
+  quizAnswer: {
+    en: '(c), more than 35. The prize is more homework.',
+    zh: '（三），超過 35 個。獎品是更多功課。',
+    hans: '（三），超过 35 个。奖品是更多功课。',
   },
   note: {
     en: 'Not a real newspaper. The work is real.',
@@ -517,31 +603,91 @@ export const paper = {
   },
 } satisfies Record<string, Words>;
 
-/** One headline each, by the member's address. */
-export const headlines: Record<string, Words> = {
+/** One story each, by the member's address. */
+export const stories: Record<string, { desk: Words; headline: Words; text: Words }> = {
   'justin-lo': {
-    en: 'Founder writes to government. Again.',
-    zh: '創辦人又寫信給政府了',
-    hans: '创办人又写信给政府了',
+    desk: {
+      en: 'Politics',
+      zh: '政治',
+      hans: '政治',
+    },
+    headline: {
+      en: 'Founder writes to government. Again.',
+      zh: '創辦人又寫信給政府了',
+      hans: '创办人又写信给政府了',
+    },
+    text: {
+      en: 'Our political desk reports that he wants to know who pays, who benefits and who was never asked. He has follow-up questions.',
+      zh: '本報政治組消息：他想知道誰付錢、誰受惠、誰從來沒有被問過。他還有跟進問題。',
+      hans: '本报政治组消息：他想知道谁付钱、谁受惠、谁从来没有被问过。他还有跟进问题。',
+    },
   },
   'ka-hei-ng': {
-    en: 'Vice president prescribes better healthcare',
-    zh: '副會長開出醫療改善處方',
-    hans: '副会长开出医疗改善处方',
+    desk: {
+      en: 'Health',
+      zh: '健康',
+      hans: '健康',
+    },
+    headline: {
+      en: 'Vice president prescribes better healthcare',
+      zh: '副會長處方：更好的醫療',
+      hans: '副会长处方：更好的医疗',
+    },
+    text: {
+      en: 'Take one healthcare policy, twice daily, with evidence. Side effects may include helping younger students use AI with confidence.',
+      zh: '醫療政策一份，每日兩次，連同證據服用。副作用包括幫助年幼學生有信心地使用 AI。',
+      hans: '医疗政策一份，每日两次，连同证据服用。副作用包括帮助年幼学生有信心地使用 AI。',
+    },
   },
   'oscar-zheng': {
-    en: 'Everything has a cost, research desk finds',
-    zh: '研究組發現：凡事皆有代價',
-    hans: '研究组发现：凡事皆有代价',
+    desk: {
+      en: 'Business',
+      zh: '財經',
+      hans: '财经',
+    },
+    headline: {
+      en: 'Everything has a cost, research desk finds',
+      zh: '研究組發現：凡事皆有代價',
+      hans: '研究组发现：凡事皆有代价',
+    },
+    text: {
+      en: 'Offered a free snack, our economist asked what the incentive was. Markets were calm. The snack was eaten.',
+      zh: '有人請吃小食，本報經濟學家先問誘因是什麼。市場平靜，小食已吃完。',
+      hans: '有人请吃小食，本报经济学家先问诱因是什么。市场平静，小食已吃完。',
+    },
   },
   'david-dong': {
-    en: 'Will it hold? Technical desk checks',
-    zh: '撐得住嗎？技術組正在檢查',
-    hans: '撑得住吗？技术组正在检查',
+    desk: {
+      en: 'Science',
+      zh: '科學',
+      hans: '科学',
+    },
+    headline: {
+      en: 'Will it hold? Technical desk checks',
+      zh: '撐得住嗎？技術組正在檢查',
+      hans: '撑得住吗？技术组正在检查',
+    },
+    text: {
+      en: 'Forces were considered. Loads were measured. The numbers held up, and so did the table he was leaning on.',
+      zh: '力已考慮，負荷已量度。數字站得住腳，他靠著的桌子也一樣。',
+      hans: '力已考虑，负荷已量度。数字站得住脚，他靠着的桌子也一样。',
+    },
   },
   'jackie-xue': {
-    en: 'Researcher asks what everyone missed',
-    zh: '研究員追問：大家漏了什麼？',
-    hans: '研究员追问：大家漏了什么？',
+    desk: {
+      en: 'Society',
+      zh: '社會',
+      hans: '社会',
+    },
+    headline: {
+      en: 'Researcher asks what everyone missed',
+      zh: '研究員追問：大家漏了什麼？',
+      hans: '研究员追问：大家漏了什么？',
+    },
+    text: {
+      en: 'The proposal was finished at nine. At one minute past, a hand went up. The proposal is now better.',
+      zh: '建議書九時完成。九時零一分，有人舉手。建議書現在更好了。',
+      hans: '建议书九时完成。九时零一分，有人举手。建议书现在更好了。',
+    },
   },
 };
