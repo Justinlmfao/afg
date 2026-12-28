@@ -6,8 +6,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTop from './PageTop.astro';
 import Photo from './Photo.astro';
 import Share from './Share.astro';
+import SummaryList from './SummaryList.astro';
 import '../styles/pages/team.css';
-import { reads, teamWords } from '../data/team';
+import { profiles, reads, teamWords } from '../data/team';
 import { getMembers, type Member } from '../lib/team';
 import { getLangFromUrl, localizePath } from '../i18n';
 
@@ -29,6 +30,8 @@ const t = (key: keyof typeof teamWords) =>
 const { Content } = await render(m.entry);
 const others = (await getMembers(lang)).filter((o) => o.slug !== m.slug);
 const next = reads[m.slug] ?? [];
+const profile = profiles[m.slug];
+const line = profile && (profile.quote ? (lang === 'zh' ? `「${profile.line.zh}」` : `“${profile.line[lang]}”`) : profile.line[lang]);
 const at = [m.school, m.classOf && t('classOf')].filter(Boolean).join(lang === 'en' ? ', ' : '，');
 
 // For search engines: who this is, and that they belong to AFG
@@ -72,16 +75,33 @@ const person = {
     </div>
   </PageTop>
 
+  {
+    profile && (
+      <section class="sec" aria-labelledby="glance">
+        <div class="wrap rail">
+          <div class="rail-head">
+            <h2 id="glance">{t('glance')}</h2>
+          </div>
+          <SummaryList
+            rows={(['role', 'interest', 'cares', 'hopes'] as const).map((key) => ({ key: t(key), value: profile[key][lang] }))}
+          />
+        </div>
+      </section>
+    )
+  }
+
   <section class="sec" aria-labelledby="about">
     <div class="wrap rail">
       <div class="rail-head">
         <h2 id="about">{t('about')}</h2>
       </div>
       <div>
+        {line && <p class="tagline member-line">{lang === 'en' ? line : line.split(/(?<=，)/).map((part) => <span>{part}</span>)}</p>}
         <div class="prose" lang={lang === 'en' || m.bio ? undefined : 'en'}>
           {m.bio ? m.bio.map((p) => <p>{p}</p>) : <Content />}
         </div>
         <div class="actions no-print">
+          <a class="textlink" href={localizePath('/get-involved', lang)}>{t('write')}</a>
           <Share text={`${m.name}, AI For Good Hong Kong`} />
         </div>
       </div>

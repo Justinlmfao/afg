@@ -75,6 +75,22 @@
     color: var(--muted);
   }
 
+  .member-line {
+    max-width: 30ch;
+    margin-bottom: var(--space-4);
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  /* Chinese breaks at a comma, not inside a word */
+  .member-line span {
+    display: inline-block;
+  }
+
+  html[lang^='zh'] & .member-line {
+    max-width: none;
+  }
+
   .member-reads,
   .member-others {
     margin: 0;

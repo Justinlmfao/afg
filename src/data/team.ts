@@ -37,6 +37,36 @@ export const teamWords = {
     zh: '{name} 的照片',
     hans: '{name} 的照片',
   },
+  glance: {
+    en: 'At a glance',
+    zh: '一覽',
+    hans: '一览',
+  },
+  role: {
+    en: 'At AFG',
+    zh: '在 AFG',
+    hans: '在 AFG',
+  },
+  interest: {
+    en: 'Interested in',
+    zh: '感興趣的',
+    hans: '感兴趣的',
+  },
+  cares: {
+    en: 'Cares about',
+    zh: '關心的',
+    hans: '关心的',
+  },
+  hopes: {
+    en: 'Hopes to',
+    zh: '希望',
+    hans: '希望',
+  },
+  write: {
+    en: 'Write to the team',
+    zh: '聯絡團隊',
+    hans: '联系团队',
+  },
   next: {
     en: 'Read next',
     zh: '延伸閱讀',
@@ -165,11 +195,207 @@ const howWeWrite: Read = {
   },
 };
 
+const submissions: Read = {
+  path: '/policy#submissions',
+  title: {
+    en: 'Everything we’ve sent the government',
+    zh: '我們向政府提交過的所有意見書',
+    hans: '我们向政府提交过的所有意见书',
+  },
+  note: {
+    en: 'Every submission, what it asked for, and where it stands.',
+    zh: '每一份意見書、我們提出的要求，以及最新進展。',
+    hans: '每一份意见书、我们提出的要求，以及最新进展。',
+  },
+};
+const schools: Read = {
+  path: '/teaching/schools',
+  title: {
+    en: 'For schools',
+    zh: '給學校',
+    hans: '给学校',
+  },
+  note: {
+    en: 'How the free tutoring works, and how to ask for it.',
+    zh: '免費補習怎樣進行，以及怎樣聯絡我們。',
+    hans: '免费补习怎样进行，以及怎样联系我们。',
+  },
+};
+const vote: Read = {
+  path: '/policy/vote',
+  title: {
+    en: 'This month’s question',
+    zh: '本月問題',
+    hans: '本月问题',
+  },
+  note: {
+    en: 'Pick a side, then read the case against it.',
+    zh: '先選一邊，再看看反方的理由。',
+    hans: '先选一边，再看看反方的理由。',
+  },
+};
+
 /** By the member's address: /team/justin-lo → "justin-lo". */
 export const reads: Record<string, Read[]> = {
-  'justin-lo': [why, aiForAll],
-  'ka-hei-ng': [thinkFirst, lesson],
-  'oscar-zheng': [retrain, record],
-  'david-dong': [modules, record],
-  'jackie-xue': [howWeWrite, thinkFirst],
+  'justin-lo': [why, aiForAll, submissions],
+  'ka-hei-ng': [thinkFirst, lesson, schools],
+  'oscar-zheng': [retrain, aiForAll, record],
+  'david-dong': [modules, lesson, record],
+  'jackie-xue': [howWeWrite, thinkFirst, vote],
+};
+
+interface Profile {
+  /** A line for the top of the bio. Taken from what they wrote. */
+  line: Words;
+  /** True only for their own words, which are set in quotation marks. */
+  quote: boolean;
+  role: Words;
+  interest: Words;
+  cares: Words;
+  hopes: Words;
+}
+
+/** The "At a glance" list. Everything here comes from the member's own bio
+    (or Justin's account on the About page): change the bio first. */
+export const profiles: Record<string, Profile> = {
+  'justin-lo': {
+    quote: true,
+    line: {
+      en: 'AI arrived in Hong Kong faster than the city could decide who it was for.',
+      zh: '人工智能來到香港的速度，比這座城市決定它應該為誰服務還要快。',
+      hans: '人工智能来到香港的速度，比这座城市决定它应该为谁服务还要快。',
+    },
+    role: {
+      en: 'Founded AFG in June 2023 and leads it.',
+      zh: '在 2023 年 6 月創辦 AFG，並帶領團隊。',
+      hans: '在 2023 年 6 月创办 AFG，并带领团队。',
+    },
+    interest: {
+      en: 'Developmental and financial economics.',
+      zh: '發展經濟學與金融經濟學。',
+      hans: '发展经济学与金融经济学。',
+    },
+    cares: {
+      en: 'Who pays for a policy, who benefits from it, and who is never asked.',
+      zh: '一項政策由誰付出代價、誰從中得益，又有誰從來沒有被問過。',
+      hans: '一项政策由谁付出代价、谁从中得益，又有谁从来没有被问过。',
+    },
+    hopes: {
+      en: 'Become an economist and policymaker whose research turns into action.',
+      zh: '成為經濟學家及政策制定者，讓研究化為行動。',
+      hans: '成为经济学家及政策制定者，让研究化为行动。',
+    },
+  },
+  'ka-hei-ng': {
+    quote: false,
+    line: {
+      en: 'A project succeeds when a child leaves the room able to use what they have learned, not just remember it.',
+      zh: '一個項目成功與否，在於孩子離開課室時能否運用所學，而不只是記住。',
+      hans: '一个项目成功与否，在于孩子离开教室时能否运用所学，而不只是记住。',
+    },
+    role: {
+      en: 'Co-founded AFG in June 2023. Turns ideas into projects students can carry out.',
+      zh: '在 2023 年 6 月共同創辦 AFG，把構想轉化為學生能夠執行的項目。',
+      hans: '在 2023 年 6 月共同创办 AFG，把构想转化为学生能够执行的项目。',
+    },
+    interest: {
+      en: 'Healthcare and rehabilitation.',
+      zh: '醫療及復康。',
+      hans: '医疗及康复。',
+    },
+    cares: {
+      en: 'Helping younger students use AI with confidence, and responsibly.',
+      zh: '幫助年紀較小的學生有信心、負責任地運用人工智能。',
+      hans: '帮助年纪较小的学生有信心、负责任地运用人工智能。',
+    },
+    hopes: {
+      en: 'Bring science, technology and human-centred care together.',
+      zh: '讓科學、科技與以人為本的照顧結合起來。',
+      hans: '让科学、科技与以人为本的照顾结合起来。',
+    },
+  },
+  'oscar-zheng': {
+    quote: false,
+    line: {
+      en: 'Choices can be questioned, argued over and changed by anyone willing to do the work.',
+      zh: '選擇，是任何願意付出努力的人都可以質疑、辯論和改變的。',
+      hans: '选择，是任何愿意付出努力的人都可以质疑、辩论和改变的。',
+    },
+    role: {
+      en: 'Co-founded AFG in June 2023. Turns research into proposals.',
+      zh: '在 2023 年 6 月共同創辦 AFG，把研究化為提案。',
+      hans: '在 2023 年 6 月共同创办 AFG，把研究化为提案。',
+    },
+    interest: {
+      en: 'The social sciences and economics.',
+      zh: '社會科學與經濟學。',
+      hans: '社会科学与经济学。',
+    },
+    cares: {
+      en: 'Unequal access to education, and opportunity that follows family income.',
+      zh: '不平等的教育機會，以及隨家庭收入而定的出路。',
+      hans: '不平等的教育机会，以及随家庭收入而定的出路。',
+    },
+    hopes: {
+      en: 'Show young people that their voices belong where the future is decided.',
+      zh: '讓年輕人看見，在決定未來的地方，他們的聲音理應佔一席位。',
+      hans: '让年轻人看见，在决定未来的地方，他们的声音理应占一席位。',
+    },
+  },
+  'david-dong': {
+    quote: true,
+    line: {
+      en: 'The most powerful weapon is the mastery of language.',
+      zh: '最強大的武器，是對語言的駕馭。',
+      hans: '最强大的武器，是对语言的驾驭。',
+    },
+    role: {
+      en: 'Checks the numbers in our proposals, and builds the tools that carry them further.',
+      zh: '檢驗提案中的數字，並建立讓我們的想法走得更遠的工具。',
+      hans: '检验提案中的数字，并建立让我们的想法走得更远的工具。',
+    },
+    interest: {
+      en: 'Mathematics and physics.',
+      zh: '數學與物理。',
+      hans: '数学与物理。',
+    },
+    cares: {
+      en: 'Evidence that holds up, explained so people can trust it and use it.',
+      zh: '站得住腳的證據，並把它說清楚，讓人信任和採用。',
+      hans: '站得住脚的证据，并把它说清楚，让人信任和采用。',
+    },
+    hopes: {
+      en: 'Work where science meets society.',
+      zh: '投身科學與社會交匯之處。',
+      hans: '投身科学与社会交汇之处。',
+    },
+  },
+  'jackie-xue': {
+    quote: false,
+    line: {
+      en: 'The people closest to a problem deserve a voice in solving it.',
+      zh: '最貼近問題的人，理應在解決問題時有發言權。',
+      hans: '最贴近问题的人，理应在解决问题时有发言权。',
+    },
+    role: {
+      en: 'Researches issues, speaks with stakeholders and helps draft proposals.',
+      zh: '研究議題、與持份者對話，並協助起草提案。',
+      hans: '研究议题、与利益相关方对话，并协助起草提案。',
+    },
+    interest: {
+      en: 'Social science, and how policy shapes everyday lives.',
+      zh: '社會科學，以及政策怎樣塑造日常生活。',
+      hans: '社会科学，以及政策怎样塑造日常生活。',
+    },
+    cares: {
+      en: 'Hearing every side before making the case for change.',
+      zh: '在提出改變之前，先聆聽各方的聲音。',
+      hans: '在提出改变之前，先聆听各方的声音。',
+    },
+    hopes: {
+      en: 'Help build public institutions that listen before they act.',
+      zh: '協助建立先聆聽、後行動的公共機構。',
+      hans: '协助建立先聆听、后行动的公共机构。',
+    },
+  },
 };
