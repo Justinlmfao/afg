@@ -399,3 +399,80 @@ export const profiles: Record<string, Profile> = {
     },
   },
 };
+
+interface Together {
+  /** File name in src/assets/photos/. */
+  photo: string;
+  alt: Words;
+  caption: Words;
+}
+
+/** One group photo on each member's page, after the bio. Everyone gets a
+    different one, and none of them says who is who. */
+export const together: Record<string, Together> = {
+  'justin-lo': {
+    photo: 'team-harbour.jpg',
+    alt: {
+      en: 'The five members of the team standing in a row by the harbour at night.',
+      zh: '五位團隊成員晚上在海旁並排站著。',
+      hans: '五位团队成员晚上在海旁并排站着。',
+    },
+    caption: {
+      en: 'The team by the harbour.',
+      zh: '團隊攝於海旁。',
+      hans: '团队摄于海旁。',
+    },
+  },
+  'ka-hei-ng': {
+    photo: 'team-outside-school-close.jpg',
+    alt: {
+      en: 'Five AI For Good members outside Ho Man Tin Ling To Catholic School.',
+      zh: '五位 AI For Good 成員在天主教領島學校門外。',
+      hans: '五位 AI For Good 成员在天主教领岛学校门外。',
+    },
+    caption: {
+      en: 'Outside Ho Man Tin Ling To Catholic School.',
+      zh: '攝於天主教領島學校門外。',
+      hans: '摄于天主教领岛学校门外。',
+    },
+  },
+  'oscar-zheng': {
+    photo: 'team-dinner.jpg',
+    alt: {
+      en: 'The five members of the team around a restaurant table with a slice of birthday cake.',
+      zh: '五位團隊成員在餐廳桌旁合照，桌上有一件生日蛋糕。',
+      hans: '五位团队成员在餐厅桌旁合照，桌上有一件生日蛋糕。',
+    },
+    caption: {
+      en: 'A birthday dinner with the team.',
+      zh: '團隊的生日晚餐。',
+      hans: '团队的生日晚餐。',
+    },
+  },
+  'david-dong': {
+    photo: 'team-out-together.jpg',
+    alt: {
+      en: 'A selfie of the five members of the team, out together.',
+      zh: '五位團隊成員外出時自拍。',
+      hans: '五位团队成员外出时自拍。',
+    },
+    caption: {
+      en: 'The team, out together.',
+      zh: '團隊外出時的合照。',
+      hans: '团队外出时的合照。',
+    },
+  },
+  'jackie-xue': {
+    photo: 'vsa-2025-26-group.jpg',
+    alt: {
+      en: 'Five tutors in front of a board reading “Thanks for joining, A.I. For Good 25–26” at the end of the year.',
+      zh: '年度結束時，五位導師在寫著「Thanks for joining, A.I. For Good 25–26」的白板前合照。',
+      hans: '年度结束时，五位导师在写着“Thanks for joining, A.I. For Good 25–26”的白板前合照。',
+    },
+    caption: {
+      en: 'The end of the 2025/26 year.',
+      zh: '2025/26 年度結束時的合照。',
+      hans: '2025/26 年度结束时的合照。',
+    },
+  },
+};

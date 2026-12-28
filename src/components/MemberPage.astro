@@ -8,7 +8,7 @@ import Photo from './Photo.astro';
 import Share from './Share.astro';
 import SummaryList from './SummaryList.astro';
 import '../styles/pages/team.css';
-import { profiles, reads, teamWords } from '../data/team';
+import { profiles, reads, teamWords, together } from '../data/team';
 import { getMembers, type Member } from '../lib/team';
 import { getLangFromUrl, localizePath } from '../i18n';
 
@@ -31,6 +31,7 @@ const { Content } = await render(m.entry);
 const others = (await getMembers(lang)).filter((o) => o.slug !== m.slug);
 const next = reads[m.slug] ?? [];
 const profile = profiles[m.slug];
+const group = together[m.slug];
 const line = profile && (profile.quote ? (lang === 'zh' ? `「${profile.line.zh}」` : `“${profile.line[lang]}”`) : profile.line[lang]);
 const at = [m.school, m.classOf && t('classOf')].filter(Boolean).join(lang === 'en' ? ', ' : '，');
 
@@ -104,6 +105,14 @@ const person = {
           <a class="textlink" href={localizePath('/get-involved', lang)}>{t('write')}</a>
           <Share text={`${m.name}, AI For Good Hong Kong`} />
         </div>
+        {
+          group && (
+            <figure class="member-together">
+              <Photo name={group.photo} alt={group.alt[lang]} sizes="(min-width: 48rem) 40rem, 92vw" widths={[480, 800, 1200]} />
+              <figcaption>{group.caption[lang]}</figcaption>
+            </figure>
+          )
+        }
       </div>
     </div>
   </section>
