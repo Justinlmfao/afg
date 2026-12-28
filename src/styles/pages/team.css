@@ -91,23 +91,6 @@
     max-width: none;
   }
 
-  /* The group photo after the bio, no wider than the text above it */
-  .member-together {
-    max-width: 40rem;
-    margin: var(--space-5) 0 0;
-  }
-
-  .member-together img {
-    width: 100%;
-    height: auto;
-  }
-
-  .member-together figcaption {
-    padding-top: 0.6rem;
-    font-size: var(--step--1);
-    color: var(--muted);
-  }
-
   .member-reads,
   .member-others {
     margin: 0;
