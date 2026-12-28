@@ -7,6 +7,7 @@ import PageTop from '../components/PageTop.astro';
 import OnThisPage from '../components/OnThisPage.astro';
 import SummaryList from '../components/SummaryList.astro';
 import Timeline from '../components/Timeline.astro';
+import Clippings from '../components/Clippings.astro';
 import Photo from '../components/Photo.astro';
 import '../styles/pages/about.css';
 import { facts } from '../data/facts';
@@ -307,6 +308,8 @@ const f = facts;
       </div>
     </div>
   </section>
+
+  <Clippings />
 
   <!-- 7. Partners -->
   <section class="sec" aria-labelledby="partners">
