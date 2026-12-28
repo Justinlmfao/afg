@@ -57,7 +57,7 @@ const t = ui[getLangFromUrl(Astro.url)];
         <input type="hidden" name="_subject" value="来自 AI For Good 网站的留言" />
         <p class="hidden-field" aria-hidden="true">
           <label>
-            如果您是真人，请勿填写此栏： <input name="_gotcha" tabindex="-1" autocomplete="off" />
+            如果你是真人，请勿填写此栏： <input name="_gotcha" tabindex="-1" autocomplete="off" />
           </label>
         </p>
 
@@ -81,7 +81,7 @@ const t = ui[getLangFromUrl(Astro.url)];
         </div>
 
         <div class="field">
-          <label for="organization">机构 <span class="optional">（选填）</span></label>
+          <label for="organization">机构<span class="optional">（选填）</span></label>
           <input id="organization" type="text" name="organization" autocomplete="organization" />
         </div>
 
@@ -90,6 +90,7 @@ const t = ui[getLangFromUrl(Astro.url)];
           <textarea id="message" name="message" rows="6" required></textarea>
         </div>
 
+        <p class="form-note">我们只会用你的资料来回复你。留言经 Formspree 这项服务转交给我们。</p>
         <button type="submit" class="btn" data-sending={t.sending}>发送留言</button>
         <p class="form-error" role="alert" hidden>{t.formError}</p>
       </form>

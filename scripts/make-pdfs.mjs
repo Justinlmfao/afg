@@ -48,7 +48,7 @@ const style = (cjk) => `
   h1 { font-size: 27px !important; line-height: 1.2 !important; max-width: none !important; }
   h2 { font-size: 21px !important; }
   h3, h4, dt, .person-head, .record-asked, .paper p:has(+ table) { break-after: avoid; }
-  .record-list li, .paper li, .paper table, tr, .meters, figure { break-inside: avoid; }
+  .record-asked, .record-list li, .paper li, .paper table, tr, .meters, figure { break-inside: avoid; }
   a { color: inherit; }
 `;
 

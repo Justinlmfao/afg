@@ -1867,6 +1867,15 @@ html[lang^='zh'] .annotated .pins li {
     grid-template-columns: 7.5rem minmax(0, 1fr);
   }
 
+  /* Chinese dates are longer: "2026 年 6–8 月" stays on one line */
+  :lang(zh) .timeline li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+
+  :lang(zh) .timeline-when {
+    white-space: nowrap;
+  }
+
   .timeline-who {
     padding-top: 0.25rem;
   }

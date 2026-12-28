@@ -12,7 +12,7 @@ import Share from './Share.astro';
 import '../styles/pages/policy.css';
 import { formatDate } from '../lib/dates';
 import { statusText, type Submission } from '../lib/submissions';
-import { getLangFromUrl, localizePath, ui } from '../i18n';
+import { getLangFromUrl, htmlLangs, localizePath, ui } from '../i18n';
 
 interface Props {
   submission: Submission;
@@ -27,6 +27,17 @@ const sections = headings.filter((h) => h.depth === 3);
 const sent = formatDate(s.date, lang, 'long');
 const year = s.date.slice(0, 4);
 const address = new URL(localizePath(`/policy/${s.key}`, lang) + '/', Astro.site).href;
+// For search engines: what this document is, who wrote it and when
+const report = {
+  '@context': 'https://schema.org',
+  '@type': 'Report',
+  name: s.title,
+  abstract: s.summary,
+  datePublished: s.date,
+  inLanguage: htmlLangs[lang],
+  url: address,
+  author: { '@type': 'NGO', name: 'AI For Good Hong Kong', url: new URL('/', Astro.site).href },
+};
 ---
 
 <BaseLayout title={s.short ?? s.title} description={s.ask ?? s.summary} pageClass="page-policy tone-policy">
@@ -101,11 +112,12 @@ const address = new URL(localizePath(`/policy/${s.key}`, lang) + '/', Astro.site
           <Content />
         </article>
         <p class="cite">
-          <b>{t.cite}</b>{lang === 'en' ? ': ' : '：'}AI For Good Hong Kong ({year}). <cite>{s.title}</cite>. {t.citeSubmitted}{lang === 'en' ? ' ' : ' '}{sent}. {address}
+          <b>{t.cite}</b>{lang === 'en' ? ': ' : '：'}AI For Good Hong Kong ({year}){lang === 'en' ? '. ' : '。'}<cite>{s.title}</cite>{lang === 'en' ? '. ' : '。'}{t.citeSubmitted} {sent}{lang === 'en' ? '. ' : '。'}{address}
         </p>
       </div>
     </div>
   </section>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(report)} />
 </BaseLayout>
 
 <script>

@@ -76,8 +76,8 @@ export const story: Moment[] = [
     who: 'government',
     text: {
       en: 'The 2026–27 Budget sets aside HK$50 million for AI for All.',
-      zh: '2026–27 年度財政預算案撥款五千萬港元推行 AI for All。',
-      hans: '2026–27 年度财政预算案拨款五千万港元推行 AI for All。',
+      zh: '2026–27 年度財政預算案撥款五千萬港元推行 AI for All（「全民AI」普惠計劃）。',
+      hans: '2026–27 年度财政预算案拨款五千万港元推行 AI for All（“全民AI”普惠计划）。',
     },
     link: '/policy#ai-for-all',
   },
@@ -86,8 +86,8 @@ export const story: Moment[] = [
     who: 'government',
     text: {
       en: 'The Education Bureau publishes a blueprint with a guide to using AI in teaching and compulsory training for teachers.',
-      zh: '教育局公布藍圖，當中包括人工智能教學指引和教師必修培訓。',
-      hans: '教育局公布蓝图，当中包括人工智能教学指引和教师必修培训。',
+      zh: '教育局公布藍圖，當中包括人工智能教學指南和教師必修培訓。',
+      hans: '教育局公布蓝图，当中包括人工智能教学指南和教师必修培训。',
     },
     link: '/policy/think-first',
   },
@@ -96,8 +96,8 @@ export const story: Moment[] = [
     who: 'government',
     text: {
       en: 'AI for All opens. Cyberport’s part starts with students, parents, older people and underprivileged groups.',
-      zh: 'AI for All 展開。數碼港的部分以學生、家長、長者和基層社群為重點。',
-      hans: 'AI for All 展开。数码港的部分以学生、家长、长者和基层社群为重点。',
+      zh: 'AI for All 展開。數碼港的部分以學生、家長、長者和弱勢社群為重點。',
+      hans: 'AI for All 展开。数码港的部分以学生、家长、长者和弱势社群为重点。',
     },
     link: '/policy#record',
   },
@@ -121,6 +121,16 @@ export const story: Moment[] = [
       hans: '第一个五年规划公布，承诺提升市民和学生的人工智能素养。',
     },
     link: '/policy#record-five-year-plan',
+  },
+  {
+    date: '2026-12',
+    who: 'government',
+    text: {
+      en: 'The Employees Retraining Board is to become Upskill Hong Kong from April 2027, with a free online AI course for everyone.',
+      zh: '僱員再培訓局將於 2027 年 4 月易名為技能提升局，並推出免費的全民網上人工智能課程。',
+      hans: '雇员再培训局将于 2027 年 4 月易名为技能提升局，并推出免费的全民网上人工智能课程。',
+    },
+    link: '/policy#record-retraining',
   },
   {
     who: 'both',

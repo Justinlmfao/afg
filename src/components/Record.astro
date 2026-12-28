@@ -20,7 +20,7 @@ const lang = getLangFromUrl(Astro.url);
         </summary>
         <div>
           <p class="record-asked">
-            {topic.asked[lang]} <a href={localizePath(topic.link, lang)}>{w.what[lang]}</a>
+            {topic.asked[lang]}{lang === 'en' ? ' ' : ''}<a href={localizePath(topic.link, lang)}>{w.what[lang]}</a>
           </p>
           <ol class="record-list">
             {topic.sources.map((s) => (

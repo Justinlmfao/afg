@@ -129,6 +129,12 @@
     border-color: var(--accent);
   }
 
+  .form-note {
+    margin: 0 0 1rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
   .contact-form .btn {
     justify-self: start;
   }
