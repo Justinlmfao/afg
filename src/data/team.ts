@@ -271,19 +271,19 @@ export const profiles: Record<string, Profile> = {
       hans: '在 2023 年 6 月创办 AFG，并带领团队。',
     },
     interest: {
-      en: 'Developmental and financial economics.',
-      zh: '發展經濟學與金融經濟學。',
-      hans: '发展经济学与金融经济学。',
+      en: 'Policymaking of every kind, AI and healthcare most of all.',
+      zh: '各種政策制定，尤其是人工智能和醫療。',
+      hans: '各种政策制定，尤其是人工智能和医疗。',
     },
     cares: {
-      en: 'Who pays for a policy, who benefits from it, and who is never asked.',
-      zh: '一項政策由誰付出代價、誰從中得益，又有誰從來沒有被問過。',
-      hans: '一项政策由谁付出代价、谁从中得益，又有谁从来没有被问过。',
+      en: 'Whether a policy reaches the people it was written for.',
+      zh: '一項政策有沒有真正幫到它原本要幫的人。',
+      hans: '一项政策有没有真正帮到它原本要帮的人。',
     },
     hopes: {
-      en: 'Become an economist and policymaker whose research turns into action.',
-      zh: '成為經濟學家及政策制定者，讓研究化為行動。',
-      hans: '成为经济学家及政策制定者，让研究化为行动。',
+      en: 'Become a policymaker, first in Hong Kong and then anywhere else he can be useful.',
+      zh: '成為政策制定者，先在香港，再到任何能出一分力的地方。',
+      hans: '成为政策制定者，先在香港，再到任何能出一分力的地方。',
     },
   },
   'ka-hei-ng': {
@@ -396,189 +396,6 @@ export const profiles: Record<string, Profile> = {
       en: 'Help build public institutions that listen before they act.',
       zh: '協助建立先聆聽、後行動的公共機構。',
       hans: '协助建立先聆听、后行动的公共机构。',
-    },
-  },
-};
-
-interface Together {
-  /** File name in src/assets/photos/. */
-  photo: string;
-  alt: Words;
-  caption: Words;
-}
-
-/** One group photo on each member's page, after the bio. Everyone gets a
-    different one, and none of them says who is who. */
-export const together: Record<string, Together> = {
-  'justin-lo': {
-    photo: 'team-harbour.jpg',
-    alt: {
-      en: 'The five members of the team standing in a row by the harbour at night.',
-      zh: '五位團隊成員晚上在海旁並排站著。',
-      hans: '五位团队成员晚上在海旁并排站着。',
-    },
-    caption: {
-      en: 'The team by the harbour.',
-      zh: '團隊攝於海旁。',
-      hans: '团队摄于海旁。',
-    },
-  },
-  'ka-hei-ng': {
-    photo: 'team-outside-school-close.jpg',
-    alt: {
-      en: 'Five AI For Good members outside Ho Man Tin Ling To Catholic School.',
-      zh: '五位 AI For Good 成員在天主教領島學校門外。',
-      hans: '五位 AI For Good 成员在天主教领岛学校门外。',
-    },
-    caption: {
-      en: 'Outside Ho Man Tin Ling To Catholic School.',
-      zh: '攝於天主教領島學校門外。',
-      hans: '摄于天主教领岛学校门外。',
-    },
-  },
-  'oscar-zheng': {
-    photo: 'team-classroom.jpg',
-    alt: {
-      en: 'Six AI For Good members in a classroom at Ho Man Tin Ling To Catholic School, after a session.',
-      zh: '六位 AI For Good 成員在天主教領島學校的課室內，攝於一節課之後。',
-      hans: '六位 AI For Good 成员在天主教领岛学校的教室内，摄于一节课之后。',
-    },
-    caption: {
-      en: 'After a session at Ho Man Tin Ling To Catholic School.',
-      zh: '在天主教領島學校上課之後。',
-      hans: '在天主教领岛学校上课之后。',
-    },
-  },
-  'david-dong': {
-    photo: 'team-out-together.jpg',
-    alt: {
-      en: 'A selfie of the five members of the team, out together.',
-      zh: '五位團隊成員外出時自拍。',
-      hans: '五位团队成员外出时自拍。',
-    },
-    caption: {
-      en: 'The team, out together.',
-      zh: '團隊外出時的合照。',
-      hans: '团队外出时的合照。',
-    },
-  },
-  'jackie-xue': {
-    photo: 'vsa-2025-26-group.jpg',
-    alt: {
-      en: 'Five tutors in front of a board reading “Thanks for joining, A.I. For Good 25–26” at the end of the year.',
-      zh: '年度結束時，五位導師在寫著「Thanks for joining, A.I. For Good 25–26」的白板前合照。',
-      hans: '年度结束时，五位导师在写着“Thanks for joining, A.I. For Good 25–26”的白板前合照。',
-    },
-    caption: {
-      en: 'The end of the 2025/26 year.',
-      zh: '2025/26 年度結束時的合照。',
-      hans: '2025/26 年度结束时的合照。',
-    },
-  },
-};
-
-/** The joke newspaper clippings on the About page (Clippings.astro). The
-    stories are jokes about something true in that person's bio. Keep the
-    photos in colour: black-and-white portraits read as memorial photos in
-    Chinese. */
-export const paper = {
-  title: {
-    en: 'From The AFG Gazette',
-    zh: 'AFG 日報摘錄',
-    hans: 'AFG 日报摘录',
-  },
-  note: {
-    en: 'Not a real newspaper. The people and the work are real.',
-    zh: '這不是真的報紙，但人和工作都是真的。',
-    hans: '这不是真的报纸，但人和工作都是真的。',
-  },
-} satisfies Record<string, Words>;
-
-/** One story each, by the member's address. */
-export const stories: Record<string, { desk: Words; headline: Words; text: Words }> = {
-  'justin-lo': {
-    desk: {
-      en: 'Local news',
-      zh: '港聞',
-      hans: '港闻',
-    },
-    headline: {
-      en: 'One simple question gets out of hand',
-      zh: '一條簡單問題，一發不可收拾',
-      hans: '一条简单问题，一发不可收拾',
-    },
-    text: {
-      en: 'In June 2023 he asked what would happen if students didn’t wait. More than 35 of them are now finding out. The group chat has not been quiet since.',
-      zh: '2023 年 6 月，他問：如果學生不再等，會怎樣？現在有超過 35 位學生正在找答案。群組從此沒有靜過。',
-      hans: '2023 年 6 月，他问：如果学生不再等，会怎样？现在有超过 35 位学生正在找答案。群组从此没有静过。',
-    },
-  },
-  'ka-hei-ng': {
-    desk: {
-      en: 'Health',
-      zh: '健康',
-      hans: '健康',
-    },
-    headline: {
-      en: 'Vice president prescribes better healthcare',
-      zh: '副會長處方：更好的醫療',
-      hans: '副会长处方：更好的医疗',
-    },
-    text: {
-      en: 'Take one healthcare policy, twice daily, with evidence. Side effects may include helping younger students use AI with confidence.',
-      zh: '醫療政策一份，每日兩次，連同證據服用。副作用包括幫助年幼學生有信心地使用 AI。',
-      hans: '医疗政策一份，每日两次，连同证据服用。副作用包括帮助年幼学生有信心地使用 AI。',
-    },
-  },
-  'oscar-zheng': {
-    desk: {
-      en: 'Economics',
-      zh: '經濟',
-      hans: '经济',
-    },
-    headline: {
-      en: 'Everything has a cost, research desk finds',
-      zh: '研究組發現：凡事皆有代價',
-      hans: '研究组发现：凡事皆有代价',
-    },
-    text: {
-      en: 'Offered a free snack, our economist asked what the incentive was. Markets were calm. The snack was eaten.',
-      zh: '有人請吃小食，本報經濟學家先問誘因是什麼。市場平靜，小食已吃完。',
-      hans: '有人请吃小食，本报经济学家先问诱因是什么。市场平静，小食已吃完。',
-    },
-  },
-  'david-dong': {
-    desk: {
-      en: 'Science',
-      zh: '科學',
-      hans: '科学',
-    },
-    headline: {
-      en: 'Will it hold? Technical desk checks',
-      zh: '撐得住嗎？技術組正在檢查',
-      hans: '撑得住吗？技术组正在检查',
-    },
-    text: {
-      en: 'Forces were considered. Loads were measured. The numbers held up, and so did the table he was leaning on.',
-      zh: '力已考慮，負荷已量度。數字站得住腳，他靠著的桌子也一樣。',
-      hans: '力已考虑，负荷已量度。数字站得住脚，他靠着的桌子也一样。',
-    },
-  },
-  'jackie-xue': {
-    desk: {
-      en: 'Society',
-      zh: '社會',
-      hans: '社会',
-    },
-    headline: {
-      en: 'Researcher asks what everyone missed',
-      zh: '研究員追問：大家漏了什麼？',
-      hans: '研究员追问：大家漏了什么？',
-    },
-    text: {
-      en: 'The proposal was finished at nine. At one minute past, a hand went up. The proposal is now better.',
-      zh: '建議書九時完成。九時零一分，有人舉手。建議書現在更好了。',
-      hans: '建议书九时完成。九时零一分，有人举手。建议书现在更好了。',
     },
   },
 };
