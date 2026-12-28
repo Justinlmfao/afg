@@ -108,8 +108,8 @@ const programs = defineCollection({
   }),
 });
 
-// The people who lead AFG (the People section of the About page, where each
-// name opens a bio). The Markdown body is the English bio. `bio_zh` is the
+// The people who lead AFG (the Team page, where each name opens a bio, and a
+// page each at /team/<name>). The Markdown body is the English bio. `bio_zh` is the
 // Traditional Chinese, one string per paragraph; `bio_hans` is generated from
 // it by `npm run zh-hans`.
 const team = defineCollection({
@@ -121,6 +121,18 @@ const team = defineCollection({
     photo: z.string().optional(),
     role_zh: z.string().optional(),
     role_hans: z.string().optional(),
+    // For the member's own page, /team/<name>: what they work on, a sentence
+    // or two for the top, their school and the year they finish.
+    area: z.string().optional(),
+    area_zh: z.string().optional(),
+    area_hans: z.string().optional(),
+    intro: z.string().optional(),
+    intro_zh: z.string().optional(),
+    intro_hans: z.string().optional(),
+    school: z.string().optional(),
+    school_zh: z.string().optional(),
+    school_hans: z.string().optional(),
+    class_of: z.number().optional(),
     bio_zh: z.array(z.string()).optional(),
     bio_hans: z.array(z.string()).optional(),
     draft: z.boolean().default(false),

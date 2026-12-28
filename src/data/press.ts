@@ -228,6 +228,11 @@ export const press = {
     zh: '我們提交過的每一份意見書、提出了什麼，以及目前進展。',
     hans: '我们提交过的每一份意见书、提出了什么，以及目前进展。',
   },
+  teamLink: {
+    en: 'The people who lead it',
+    zh: '帶領團隊的成員',
+    hans: '带领团队的成员',
+  },
   recordLink: {
     en: 'Government action since, with press reports',
     zh: '政府之後的行動和相關報道',

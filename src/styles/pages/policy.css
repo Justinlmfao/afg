@@ -129,6 +129,22 @@
     gap: 0 1rem;
   }
 
+  .record-all {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0 0 0.4rem auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
   .record-count {
     font-size: var(--step--1);
     color: var(--muted);
