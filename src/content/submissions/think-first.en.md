@@ -181,6 +181,11 @@ teachers to complete at least 30 hours of digital education training in every
 three-year professional development cycle, starting from the 2026/27 school
 year.
 
+The [2026 Policy Address](https://www.policyaddress.gov.hk/2026/public/pdf/policy/policy-full_en.pdf), in September 2026, promised more AI
+activities for children from grassroots families (paragraph 375(vi)) and a free
+learning platform with AI built in (paragraph 270(i)). Neither is
+the pilot we asked for in the lowest-income schools.
+
 ### References
 
 - [Bastani, H. et al. (2025). "Generative AI without guardrails can harm learning: Evidence from high school mathematics." *PNAS* 122(26)](https://www.pnas.org/doi/10.1073/pnas.2422633122)

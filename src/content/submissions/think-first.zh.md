@@ -106,6 +106,8 @@ order: 3
 
 2026 年 6 月，教育局發表《中小學數字教育發展藍圖》，當中包括人工智能素養學習架構和《中小學應用人工智能教學指南》，並要求教師由 2026/27 學年起，在每三年的專業發展周期內完成至少 30 小時的數字教育培訓。
 
+2026 年 9 月，[2026 年施政報告](https://www.policyaddress.gov.hk/2026/public/pdf/policy/policy-full_tc.pdf)承諾為基層家庭兒童及青少年舉辦更多人工智能體驗及培訓項目（第 375(vi) 段），並推出配備人工智能的免費學習資源平台（第 270(i) 段）。兩者都不是我們要求在最低收入家庭的小學推行的試驗計劃。
+
 ### 參考資料
 
 - [Bastani, H. et al. (2025). "Generative AI without guardrails can harm learning: Evidence from high school mathematics." *PNAS* 122(26)](https://www.pnas.org/doi/10.1073/pnas.2422633122)
