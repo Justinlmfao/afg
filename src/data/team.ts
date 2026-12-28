@@ -476,3 +476,72 @@ export const together: Record<string, Together> = {
     },
   },
 };
+
+/** The joke newspaper at the foot of the Team page (FrontPage.astro). Every
+    headline is a joke about something true in that person's bio. */
+export const paper = {
+  title: {
+    en: 'The AFG Gazette',
+    zh: 'AFG 日報',
+    hans: 'AFG 日报',
+  },
+  edition: {
+    en: 'Student edition',
+    zh: '學生版',
+    hans: '学生版',
+  },
+  price: {
+    en: 'Free, like our lessons',
+    zh: '免費，跟我們的課堂一樣',
+    hans: '免费，跟我们的课堂一样',
+  },
+  weather: {
+    en: 'Weather: homework, heavy at times',
+    zh: '天氣：有功課，間中較多',
+    hans: '天气：有功课，间中较多',
+  },
+  headline: {
+    en: 'Students decline to wait until they’re older',
+    zh: '學生表示：不等長大了',
+    hans: '学生表示：不等长大了',
+  },
+  lead: {
+    en: 'Five of them have been writing to the government instead. Sources close to the team say there is still homework to do.',
+    zh: '其中五位改為向政府提交建議。據接近團隊的消息，功課仍未做完。',
+    hans: '其中五位改为向政府提交建议。据接近团队的消息，功课仍未做完。',
+  },
+  note: {
+    en: 'Not a real newspaper. The work is real.',
+    zh: '這不是真的報紙，但工作是真的。',
+    hans: '这不是真的报纸，但工作是真的。',
+  },
+} satisfies Record<string, Words>;
+
+/** One headline each, by the member's address. */
+export const headlines: Record<string, Words> = {
+  'justin-lo': {
+    en: 'Founder writes to government. Again.',
+    zh: '創辦人又寫信給政府了',
+    hans: '创办人又写信给政府了',
+  },
+  'ka-hei-ng': {
+    en: 'Vice president prescribes better healthcare',
+    zh: '副會長開出醫療改善處方',
+    hans: '副会长开出医疗改善处方',
+  },
+  'oscar-zheng': {
+    en: 'Everything has a cost, research desk finds',
+    zh: '研究組發現：凡事皆有代價',
+    hans: '研究组发现：凡事皆有代价',
+  },
+  'david-dong': {
+    en: 'Will it hold? Technical desk checks',
+    zh: '撐得住嗎？技術組正在檢查',
+    hans: '撑得住吗？技术组正在检查',
+  },
+  'jackie-xue': {
+    en: 'Researcher asks what everyone missed',
+    zh: '研究員追問：大家漏了什麼？',
+    hans: '研究员追问：大家漏了什么？',
+  },
+};

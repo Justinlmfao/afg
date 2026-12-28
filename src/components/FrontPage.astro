@@ -1,0 +1,43 @@
+---
+// A joke front page at the foot of the Team page: each lead's own portrait,
+// cut out and taped on, under a headline drawn from their bio. The words are
+// `paper` and `headlines` in src/data/team.ts.
+import Photo from './Photo.astro';
+import { headlines, paper } from '../data/team';
+import { getMembers } from '../lib/team';
+import { getLangFromUrl, localizePath } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const members = (await getMembers(lang)).filter((m) => m.photo && headlines[m.slug]);
+---
+
+<section class="sec" aria-labelledby="gazette">
+  <div class="wrap">
+    <div class="gazette">
+      <p class="gazette-line"><span>{paper.edition[lang]}</span><span>{paper.price[lang]}</span><span>{paper.weather[lang]}</span></p>
+      <p class="gazette-name">{paper.title[lang]}</p>
+      <div class="gazette-lead">
+        <h2 id="gazette">{paper.headline[lang]}</h2>
+        <p>{paper.lead[lang]}</p>
+      </div>
+      <ul class="gazette-people">
+        {
+          members.map((m) => (
+            <li>
+              <a href={localizePath(`/team/${m.slug}`, lang)}>
+                <span class="cutout">
+                  <span class="cutout-paper">
+                    <Photo name={m.photo!} alt="" sizes="(min-width: 64rem) 13rem, (min-width: 40rem) 30vw, 42vw" widths={[160, 240, 320, 480]} />
+                  </span>
+                </span>
+                <b>{headlines[m.slug][lang]}</b>
+              </a>
+              <span>{m.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="gazette-note">{paper.note[lang]}</p>
+    </div>
+  </div>
+</section>

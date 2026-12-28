@@ -28,8 +28,8 @@ gets which is the `together` list in `src/data/team.ts`:
 
 | File | What it shows |
 | --- | --- |
-| `team-harbour.jpg` | By the harbour at night. Edited: people who are not on the team were taken out and the gap closed |
-| `team-dinner.jpg` | A birthday dinner. Edited in the same way, and the diners behind were taken out |
+| `team-harbour.jpg` | By the harbour at night. Edited: two people who are not on the team were taken out and the gap closed |
+| `team-dinner.jpg` | A birthday dinner. Edited: two people who are not on the team were taken out, and the diners behind cropped or painted out |
 | `team-out-together.jpg` | A selfie, out together. Passers-by were taken out |
 | `team-outside-school-close.jpg` | `team-outside-school.jpg`, cropped closer |
 | `vsa-2025-26-group.jpg` | The end of the 2025–26 year (also on About, Teaching and Press) |
