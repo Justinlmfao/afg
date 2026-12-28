@@ -230,8 +230,8 @@ would become a template.
 - **Navigation:** About · Policy · Teaching · Team · Contact. Each proposal
   has its own page; so does the sample lesson, which prints, and so does each
   person on the Team page (`/team/<name>`). Portraits appear only on the Team
-  and member pages. The Team page ends with a joke newspaper
-  (`FrontPage.astro`), the one place where things sit crooked.
+  and member pages, and in the joke newspaper clippings on About
+  (`Clippings.astro`), the one place where things sit crooked.
 - **Header:** 60px (56px on phones), sticky, white, hairline below. On
   phones: the wordmark, one visible language link (中文, or EN on the Chinese
   pages) and a Menu button. The menu opens as a full-width sheet with large

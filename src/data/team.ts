@@ -477,129 +477,20 @@ export const together: Record<string, Together> = {
   },
 };
 
-/** The joke newspaper at the foot of the Team page (FrontPage.astro). The
-    stories are jokes about something true in that person's bio. Keep it in
-    colour: black-and-white portraits read as memorial photos in Chinese. */
+/** The joke newspaper clippings on the About page (Clippings.astro). The
+    stories are jokes about something true in that person's bio. Keep the
+    photos in colour: black-and-white portraits read as memorial photos in
+    Chinese. */
 export const paper = {
   title: {
-    en: 'The AFG Gazette',
-    zh: 'AFG 日報',
-    hans: 'AFG 日报',
-  },
-  edition: {
-    en: 'Student edition',
-    zh: '學生版',
-    hans: '学生版',
-  },
-  price: {
-    en: 'Price: free, like our lessons',
-    zh: '售價：免費，跟我們的課堂一樣',
-    hans: '售价：免费，跟我们的课堂一样',
-  },
-  hours: {
-    en: 'Printed after homework',
-    zh: '做完功課才付印',
-    hans: '做完功课才付印',
-  },
-  kicker: {
-    en: 'Front page',
-    zh: '頭條',
-    hans: '头条',
-  },
-  headline: {
-    en: 'Students decline to wait until they’re older',
-    zh: '學生表示：不等長大了',
-    hans: '学生表示：不等长大了',
-  },
-  lead: {
-    en: 'Told they could shape policy one day, five students checked the calendar and picked today. They now send the government around 20 recommendations a year.',
-    zh: '有人說他們將來可以參與政策，五位學生看了看日曆，決定就是今天。他們現時每年向政府提交約 20 項建議。',
-    hans: '有人说他们将来可以参与政策，五位学生看了看日历，决定就是今天。他们现时每年向政府提交约 20 项建议。',
-  },
-  lead2: {
-    en: 'Sources close to the team confirm there is still homework to do.',
-    zh: '據接近團隊的消息，功課仍未做完。',
-    hans: '据接近团队的消息，功课仍未做完。',
-  },
-  photo: {
-    en: 'The editorial board, off duty.',
-    zh: '編輯部全體成員，下班後。',
-    hans: '编辑部全体成员，下班后。',
-  },
-  photoAlt: {
-    en: 'A selfie of the five members of the team, out together.',
-    zh: '五位團隊成員外出時自拍。',
-    hans: '五位团队成员外出时自拍。',
-  },
-  weather: {
-    en: 'Weather',
-    zh: '天氣',
-    hans: '天气',
-  },
-  weatherText: {
-    en: 'Homework, heavy at times. Exams moving in from the east. Sunny by Friday, 4 pm.',
-    zh: '有功課，間中較多。考試正由東面移入。星期五下午四時起天晴。',
-    hans: '有功课，间中较多。考试正由东面移入。星期五下午四时起天晴。',
-  },
-  stars: {
-    en: 'Student horoscope',
-    zh: '學生星座運程',
-    hans: '学生星座运程',
-  },
-  starsText: {
-    en: 'A 90-page consultation paper will enter your life. You will say you’re only reading the summary. You will read all of it.',
-    zh: '一份 90 頁的諮詢文件將會走進你的生命。你會說只看摘要，最後全部看完。',
-    hans: '一份 90 页的咨询文件将会走进你的生命。你会说只看摘要，最后全部看完。',
-  },
-  ads: {
-    en: 'Classifieds',
-    zh: '分類廣告',
-    hans: '分类广告',
-  },
-  ad1: {
-    en: 'Lost: one free weekend. If found, please return it to the technical desk.',
-    zh: '尋物：空閒周末一個。拾獲者請交回技術組。',
-    hans: '寻物：空闲周末一个。拾获者请交回技术组。',
-  },
-  ad2: {
-    en: 'For sale: nothing. Our lessons are free.',
-    zh: '出售：沒有。我們的課堂是免費的。',
-    hans: '出售：没有。我们的课堂是免费的。',
-  },
-  ad3: {
-    en: 'Wanted: people who want to help.',
-    zh: '誠徵：想幫忙的人。',
-    hans: '诚征：想帮忙的人。',
-  },
-  ad3Link: {
-    en: 'Apply here',
-    zh: '按此報名',
-    hans: '按此报名',
-  },
-  quiz: {
-    en: 'Quick quiz',
-    zh: '有獎問答',
-    hans: '有奖问答',
-  },
-  quizText: {
-    en: 'How many of us are there? (a) five, (b) a dozen, (c) more than 35',
-    zh: '我們一共有多少人？（一）五個（二）十二個（三）超過 35 個',
-    hans: '我们一共有多少人？（一）五个（二）十二个（三）超过 35 个',
-  },
-  quizShow: {
-    en: 'Show the answer',
-    zh: '看答案',
-    hans: '看答案',
-  },
-  quizAnswer: {
-    en: '(c), more than 35. The prize is more homework.',
-    zh: '（三），超過 35 個。獎品是更多功課。',
-    hans: '（三），超过 35 个。奖品是更多功课。',
+    en: 'From The AFG Gazette',
+    zh: 'AFG 日報摘錄',
+    hans: 'AFG 日报摘录',
   },
   note: {
-    en: 'Not a real newspaper. The work is real.',
-    zh: '這不是真的報紙，但工作是真的。',
-    hans: '这不是真的报纸，但工作是真的。',
+    en: 'Not a real newspaper. The people and the work are real.',
+    zh: '這不是真的報紙，但人和工作都是真的。',
+    hans: '这不是真的报纸，但人和工作都是真的。',
   },
 } satisfies Record<string, Words>;
 
@@ -641,9 +532,9 @@ export const stories: Record<string, { desk: Words; headline: Words; text: Words
   },
   'oscar-zheng': {
     desk: {
-      en: 'Business',
-      zh: '財經',
-      hans: '财经',
+      en: 'Economics',
+      zh: '經濟',
+      hans: '经济',
     },
     headline: {
       en: 'Everything has a cost, research desk finds',

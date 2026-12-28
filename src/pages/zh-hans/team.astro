@@ -8,7 +8,6 @@
 // without a bio is listed without the toggle.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTop from '../../components/PageTop.astro';
-import FrontPage from '../../components/FrontPage.astro';
 import Photo from '../../components/Photo.astro';
 import '../../styles/pages/team.css';
 import { getCollection, render } from 'astro:content';
@@ -99,6 +98,4 @@ const members = await Promise.all(
       </div>
     </div>
   </section>
-
-  <FrontPage />
 </BaseLayout>
