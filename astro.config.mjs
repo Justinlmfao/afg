@@ -2,6 +2,23 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// Members' pages are at their first name: /justin, /ka-hei. Their full name
+// (/ka-hei-ng) and the first address they had (/team/ka-hei-ng) forward there,
+// in each language. Taken from src/content/team/, so new members are included.
+const members = readdirSync('src/content/team').flatMap((file) => {
+  const text = readFileSync(`src/content/team/${file}`, 'utf8');
+  const name = text.match(/^name: "(.+)"/m)?.[1];
+  if (!name || /^draft: true/m.test(text)) return [];
+  const first = (name.split(' ').slice(0, -1).join(' ') || name).toLowerCase().replaceAll(' ', '-');
+  const full = file.replace(/^\d+-|\.md$/g, '');
+  return ['', '/zh', '/zh-hans'].flatMap((lang) =>
+    [`${lang}/team/${full}`, `${lang}/${full}`]
+      .filter((from) => from !== `${lang}/${first}`)
+      .map((from) => [from, `${lang}/${first}/`])
+  );
+});
 
 // The old URLs below only redirect, so they stay out of the sitemap.
 const redirects = {
@@ -9,6 +26,7 @@ const redirects = {
   '/programs': '/teaching/',
   // Traditional Chinese lives at /zh; catch the explicit script code too.
   '/zh-hant': '/zh/',
+  ...Object.fromEntries(members),
 };
 
 // Static output — no server needed, deploys free to Netlify or Cloudflare

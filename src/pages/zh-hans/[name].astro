@@ -1,13 +1,15 @@
 ---
-// A page for each member: /team/justin-lo and so on.
+// GENERATED FILE — do not edit by hand.
+// Run `npm run zh-hans` to rebuild this from src/pages/zh/.
+// A page for each member, in Simplified Chinese: /zh/justin, /zh/ka-hei and so on.
 // The page itself is laid out in src/components/MemberPage.astro.
 import MemberPage from '../../components/MemberPage.astro';
 import { getMembers, type Member } from '../../lib/team';
 
 export async function getStaticPaths() {
   // Astro runs this on its own, so the language is named inside it.
-  const LANG = 'en';
-  return (await getMembers(LANG)).map((member) => ({ params: { name: member.slug }, props: { member } }));
+  const LANG = 'hans';
+  return (await getMembers(LANG)).map((member) => ({ params: { name: member.path.slice(1) }, props: { member } }));
 }
 
 interface Props {

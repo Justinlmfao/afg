@@ -30,4 +30,8 @@ import '../styles/pages/utility.css';
       <p lang="zh-Hans">找不到这个页面。<a href="/zh-hans/">前往简体中文首页</a></p>
     </div>
   </PageTop>
+  <script is:inline>
+    // Addresses are all lower case, so /Justin typed by hand goes to /justin
+    if (/[A-Z]/.test(location.pathname)) location.replace(location.pathname.toLowerCase() + location.search + location.hash);
+  </script>
 </BaseLayout>

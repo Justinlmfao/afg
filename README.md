@@ -45,7 +45,7 @@ below.
 | `/teaching/sample-lesson` | A small interactive version, then the sample lesson, set up to print |
 | `/about` | Why Justin started it, why we do both, how it started, the story so far, at a glance, what we do and how, our impact, what's next |
 | `/team` | The five people who lead the work, with their bios, and the team photographs |
-| `/team/<name>` | One page for each of them: role, subject, school, the bio in full, what to read next, and the rest of the team |
+| `/justin`, `/ka-hei`, `/oscar`, `/david`, `/jackie` | One page for each of them, at their first name (full names like `/justin-lo`, and the older `/team/justin-lo`, forward here): role, subject, school, the bio in full, what to read next, and the rest of the team |
 | `/get-involved` | Contact form and email |
 
 Old URLs redirect: `/research` and `/programs` go to the pages that replaced
@@ -130,7 +130,7 @@ Three things to know when writing Chinese in these files:
 | --- | --- | --- |
 | A submission | `src/content/submissions/` | One file per language: `name.en.md` and `name.zh.md`, sharing the same `key`. A file with only the fields at the top is **a row in the ledger** on the Policy page: `title`, `lang`, `key`, `date` (`"2025-12"`, `"2024"`, or `"2025/2026"` for a consultation spanning two years), `status` (`submitted`, `reflected` or `in-progress`), `ask` (one line), `order` (lower shows first, so give the newest the lowest number). Add the paper as the Markdown body, using `###` for its headings, and it also gets **its own page** at `/policy/<key>`; then fill in `case_title`, `noticed`, `did`, `changed`, `changed_status` (`changed` or `pending`) and the three lines `case_for`, `case_against`, `recommendation`. Copy `think-first.en.md` and `think-first.zh.md` as a starting point. Run `npm run zh-hans` to make the Simplified `name.hans.md`. **Real submissions only.** |
 | A teaching module | `src/content/programs/` | `summary` is the one sentence always on show; the Markdown body opens beneath it; `why` is the "How it helps" line. Chinese goes in `title_zh`, `summary_zh`, `body_zh` and `why_zh`. |
-| A team member | `src/content/team/` | `name`, `role`, `order`. The Markdown body is their bio, which opens when you press their name on the Team page. `role_zh` and `bio_zh` are the Traditional Chinese (`bio_zh` is one quoted line per paragraph); run `npm run zh-hans` for the Simplified. A member with no bio is listed without the button. Each member also gets **their own page** at `/team/<name>`, taken from the file name: `area`, `intro` (a sentence or two), `school` and `class_of` go at the top, with `area_zh`, `intro_zh` and `school_zh`. The "At a glance" list, the line above the bio and what to read next are in `src/data/team.ts`. For a new member, add their name in `scripts/make-share.mjs` too, then run `npm run build && npm run share`. |
+| A team member | `src/content/team/` | `name`, `role`, `order`. The Markdown body is their bio, which opens when you press their name on the Team page. `role_zh` and `bio_zh` are the Traditional Chinese (`bio_zh` is one quoted line per paragraph); run `npm run zh-hans` for the Simplified. A member with no bio is listed without the button. Each member also gets **their own page** at their first name (`/justin`), taken from `name`, so two members can't share a first name, or have one that is already a page: `area`, `intro` (a sentence or two), `school` and `class_of` go at the top, with `area_zh`, `intro_zh` and `school_zh`. The "At a glance" list, the line above the bio and what to read next are in `src/data/team.ts`. For a new member, add their address and photo in `scripts/make-share.mjs` too, then run `npm run build && npm run share`. |
 
 Set `draft: true` on any file to keep it as a hidden template.
 
@@ -192,6 +192,9 @@ called `afg`, built from this repository. It runs `npm run build` and serves
 the `dist/` folder, as set in `wrangler.jsonc`. aiforgoodhk.org and afghk.org point at it, with free
 HTTPS that renews itself. Unknown addresses show `404.html`; the thank-you
 pages are kept out of search results and the sitemap.
+
+`public/_headers` tells Cloudflare how long browsers may keep each kind of file,
+and sets a few basic security headers.
 
 **PDFs and link pictures:** the PDFs in `public/research/` and the pictures in
 `public/share/` are made from the built pages. After changing a proposal, the AI

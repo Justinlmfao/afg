@@ -17,6 +17,7 @@ case_against: "Nobody knows exactly which jobs AI will replace, some of the mone
 recommendation: "All five measures, starting with an AI Exposure Index that is reviewed every year."
 summary: "Hong Kong is short of workers just as AI looks set to make many routine office jobs unnecessary. That's how structural unemployment starts: the jobs exist, but the people who lose theirs can't fill them. Hong Kong mostly pays people to retrain after they lose their job. We propose paying at-risk workers to retrain before it happens, steering them towards sectors that are short of staff, and rewarding employers who retrain people instead of letting them go. The money would come from the levy employers already pay to import workers."
 changed_date: "2026-02/2026-12"
+paper_note: "As we sent it, except that the costs are now given per worker and later developments are added at the end."
 pdf: "/research/retrain-before-redundancy-en.pdf"
 order: 5
 ---

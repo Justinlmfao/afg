@@ -31,11 +31,13 @@ const pages = [
   { path: '/teaching/schools/', ground: green },
   { path: '/teaching/sample-lesson/', ground: green },
   { path: '/team/', ground: ink, photo: 'team-classroom.jpg', crop: 'south' },
-  ...['justin-lo', 'ka-hei-ng', 'oscar-zheng', 'david-dong', 'jackie-xue'].map((name) => ({
-    path: `/team/${name}/`,
-    ground: ink,
-    portrait: `team-${name}.jpg`,
-  })),
+  ...Object.entries({
+    '/justin/': 'team-justin-lo.jpg',
+    '/ka-hei/': 'team-ka-hei-ng.jpg',
+    '/oscar/': 'team-oscar-zheng.jpg',
+    '/david/': 'team-david-dong.jpg',
+    '/jackie/': 'team-jackie-xue.jpg',
+  }).map(([path, portrait]) => ({ path, ground: ink, portrait })),
   { path: '/get-involved/', ground: ink },
   { path: '/press/', ground: ink },
 ];

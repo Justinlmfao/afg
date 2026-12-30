@@ -50,7 +50,7 @@
   }
 }
 
-/* One member's page, /team/<name> (MemberPage.astro) */
+/* One member's page, /justin and so on (MemberPage.astro) */
 .page-member {
   .member-top {
     display: grid;
@@ -113,6 +113,13 @@
 
   .member-reads h3 {
     font-size: var(--step-1);
+  }
+
+  /* Taller to press, without moving anything */
+  .member-reads h3 a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    margin-block: -0.4rem;
   }
 
   .member-reads p {

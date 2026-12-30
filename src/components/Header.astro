@@ -14,6 +14,7 @@ import {
   htmlLangs,
   hreflangs,
 } from '../i18n';
+import { getMembers } from '../lib/team';
 
 const lang = getLangFromUrl(Astro.url);
 const t = ui[lang];
@@ -24,11 +25,14 @@ const path = localizePath(Astro.url.pathname, 'en');
 const switchPath = /^\/404(\.html)?\/?$/.test(Astro.url.pathname) ? '/' : Astro.url.pathname;
 const quick = lang === 'en' ? ({ code: 'zh', label: '中文' } as const) : ({ code: 'en', label: 'EN' } as const);
 
+// The members' own pages (/justin…) belong to the Team section.
+const isMember = (await getMembers(lang)).some((m) => m.path === path);
+
 const links = navItems.map((item) => ({
   href: localizePath(item.path, lang),
   label: t.nav[item.key],
   // "Here" covers pages inside a section too, e.g. /policy/think-first.
-  here: path === item.path || path.startsWith(item.path + '/'),
+  here: path === item.path || path.startsWith(item.path + '/') || (item.key === 'team' && isMember),
   current: path === item.path,
 }));
 const languages = langOrder.map((code) => ({

@@ -1,4 +1,4 @@
-// Labels for the members' own pages (/team/<name>), and what each page
+// Labels for the members' own pages (/justin and so on), and what each page
 // suggests reading next. Names, roles and bios are in src/content/team/*.md.
 //
 // `reads` are pages about AI For Good's work that fit the member's subject.
@@ -235,7 +235,7 @@ const vote: Read = {
   },
 };
 
-/** By the member's address: /team/justin-lo → "justin-lo". */
+/** By the member's file name: 01-justin-lo.md → "justin-lo". */
 export const reads: Record<string, Read[]> = {
   'justin-lo': [why, aiForAll, submissions],
   'ka-hei-ng': [thinkFirst, lesson, schools],

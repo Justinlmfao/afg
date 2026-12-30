@@ -10,8 +10,8 @@ import Photo from '../../components/Photo.astro';
 import '../../styles/pages/team.css';
 import { getCollection, render } from 'astro:content';
 import { teamWords } from '../../data/team';
-import { memberSlug } from '../../lib/team';
-import { getLangFromUrl } from '../../i18n';
+import { firstName, memberPath } from '../../lib/team';
+import { getLangFromUrl, localizePath } from '../../i18n';
 
 const lang = getLangFromUrl(Astro.url);
 
@@ -21,7 +21,7 @@ const members = await Promise.all(
     .sort((a, b) => a.data.order - b.data.order)
     .map(async (m) => ({
       name: m.data.name,
-      slug: memberSlug(m.id),
+      path: memberPath(m.data.name),
       role: m.data.role_zh ?? m.data.role,
       photo: m.data.photo,
       paras: m.data.bio_zh,
@@ -67,7 +67,7 @@ const members = await Promise.all(
       </figure>
       <div class="people">
         {
-          members.map(({ name, slug, role, photo, paras, Bio }) =>
+          members.map(({ name, path, role, photo, paras, Bio }) =>
             paras || Bio ? (
               <details class="person">
                 <summary>
@@ -79,7 +79,7 @@ const members = await Promise.all(
                 </summary>
                 <div class="prose" lang={paras ? undefined : 'en'}>
                   {paras ? paras.map((p) => <p>{p}</p>) : Bio && <Bio />}
-                  <p><a class="textlink" href={`/zh/team/${slug}`}>{teamWords.more[lang].replace('{first}', name.split(' ').slice(0, -1).join(' '))}</a></p>
+                  <p><a class="textlink" href={localizePath(path, lang)}>{teamWords.more[lang].replace('{first}', firstName(name))}</a></p>
                 </div>
               </details>
             ) : (
