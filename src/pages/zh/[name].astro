@@ -1,0 +1,19 @@
+---
+// A page for each member, in Traditional Chinese: /zh/justin, /zh/ka-hei and so on.
+// The page itself is laid out in src/components/MemberPage.astro.
+import MemberPage from '../../components/MemberPage.astro';
+import { getMembers, type Member } from '../../lib/team';
+
+export async function getStaticPaths() {
+  // Astro runs this on its own, so the language is named inside it.
+  const LANG = 'zh';
+  return (await getMembers(LANG)).map((member) => ({ params: { name: member.path.slice(1) }, props: { member } }));
+}
+
+interface Props {
+  member: Member;
+}
+const { member } = Astro.props;
+---
+
+<MemberPage member={member} />

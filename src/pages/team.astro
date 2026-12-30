@@ -2,14 +2,14 @@
 // Team page: the people who lead AFG, and two photographs of the team.
 // Names, roles and bios come from src/content/team/*.md. Anyone without a
 // bio is listed without the toggle. Each open bio links to that person's
-// own page, /team/<name>.
+// own page, /justin and so on.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTop from '../components/PageTop.astro';
 import Photo from '../components/Photo.astro';
 import '../styles/pages/team.css';
 import { getCollection, render } from 'astro:content';
 import { teamWords } from '../data/team';
-import { memberSlug } from '../lib/team';
+import { firstName, memberPath } from '../lib/team';
 
 const members = await Promise.all(
   (await getCollection('team'))
@@ -17,7 +17,7 @@ const members = await Promise.all(
     .sort((a, b) => a.data.order - b.data.order)
     .map(async (m) => ({
       name: m.data.name,
-      slug: memberSlug(m.id),
+      path: memberPath(m.data.name),
       role: m.data.role,
       photo: m.data.photo,
       Bio: m.body?.trim() ? (await render(m)).Content : null,
@@ -65,7 +65,7 @@ const members = await Promise.all(
       </figure>
       <div class="people">
         {
-          members.map(({ name, slug, role, photo, Bio }) =>
+          members.map(({ name, path, role, photo, Bio }) =>
             Bio ? (
               <details class="person">
                 <summary>
@@ -77,7 +77,7 @@ const members = await Promise.all(
                 </summary>
                 <div class="prose">
                   <Bio />
-                  <p><a class="textlink" href={`/team/${slug}`}>{teamWords.more.en.replace('{first}', name.split(' ').slice(0, -1).join(' '))}</a></p>
+                  <p><a class="textlink" href={path}>{teamWords.more.en.replace('{first}', firstName(name))}</a></p>
                 </div>
               </details>
             ) : (

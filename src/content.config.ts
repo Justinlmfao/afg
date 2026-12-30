@@ -75,6 +75,9 @@ const submissions = defineCollection({
 
     // Two or three sentences: the page's description in search results.
     summary: z.string().optional(),
+    // Replaces "As we sent it." beside the paper, when something in it has
+    // changed since.
+    paper_note: z.string().optional(),
     // Optional PDF in /public/research/, referenced as "/research/file.pdf".
     pdf: z.string().optional(),
     draft: z.boolean().default(false),
@@ -109,7 +112,7 @@ const programs = defineCollection({
 });
 
 // The people who lead AFG (the Team page, where each name opens a bio, and a
-// page each at /team/<name>). The Markdown body is the English bio. `bio_zh` is the
+// page each, at /justin and so on). The Markdown body is the English bio. `bio_zh` is the
 // Traditional Chinese, one string per paragraph; `bio_hans` is generated from
 // it by `npm run zh-hans`.
 const team = defineCollection({
@@ -121,7 +124,7 @@ const team = defineCollection({
     photo: z.string().optional(),
     role_zh: z.string().optional(),
     role_hans: z.string().optional(),
-    // For the member's own page, /team/<name>: what they work on, a sentence
+    // For the member's own page, /justin and so on: what they work on, a sentence
     // or two for the top, their school and the year they finish.
     area: z.string().optional(),
     area_zh: z.string().optional(),

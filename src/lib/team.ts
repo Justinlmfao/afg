@@ -1,11 +1,13 @@
 // The members who lead AFG, in one language, in order. Used by their own
-// pages (/team/<name>) and by the links to them.
+// pages (/justin, /ka-hei…) and by the links to them.
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Lang } from '../i18n';
 
 export interface Member {
-  /** Their address: 01-justin-lo.md is /team/justin-lo. */
+  /** From the file name: 01-justin-lo.md is "justin-lo". */
   slug: string;
+  /** Their page: the first name, so Ka Hei Ng is /ka-hei. */
+  path: string;
   name: string;
   /** The name without the surname, for "About Ka Hei". */
   first: string;
@@ -23,6 +25,12 @@ export interface Member {
 /** "01-justin-lo" → "justin-lo" */
 export const memberSlug = (id: string) => id.replace(/^\d+-/, '');
 
+/** "Ka Hei Ng" → "Ka Hei" */
+export const firstName = (name: string) => name.split(' ').slice(0, -1).join(' ') || name;
+
+/** "Ka Hei Ng" → "/ka-hei". The older addresses forward here (astro.config.mjs). */
+export const memberPath = (name: string) => `/${firstName(name).toLowerCase().replaceAll(' ', '-')}`;
+
 export async function getMembers(lang: Lang): Promise<Member[]> {
   return (await getCollection('team'))
     .filter((m) => !m.data.draft)
@@ -34,7 +42,8 @@ export async function getMembers(lang: Lang): Promise<Member[]> {
       return {
         slug: memberSlug(entry.id),
         name: d.name,
-        first: d.name.split(' ').slice(0, -1).join(' ') || d.name,
+        path: memberPath(d.name),
+        first: firstName(d.name),
         role: pick(d.role, d.role_zh, d.role_hans),
         area: pick(d.area, d.area_zh, d.area_hans),
         intro: pick(d.intro, d.intro_zh, d.intro_hans),

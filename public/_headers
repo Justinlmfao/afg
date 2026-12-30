@@ -1,0 +1,12 @@
+# How Cloudflare sends the files (see "Publishing" in README.md).
+# Pages are always checked for a newer version. Files in /_astro/ get a new
+# name whenever they change, so browsers can keep them for a year.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=2592000

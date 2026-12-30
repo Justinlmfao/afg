@@ -93,7 +93,7 @@ const report = {
     <div class="wrap rail">
       <div class="rail-head paper-meta">
         <h2 id="paper">{t.paper}</h2>
-        <p>{t.paperNote}</p>
+        <p>{s.paper_note ?? t.paperNote}</p>
         {s.pdf && <p><a class="textlink" href={s.pdf}>{t.pdf}</a></p>}
         {
           sections.length > 2 && (

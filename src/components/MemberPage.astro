@@ -1,5 +1,5 @@
 ---
-// One member's page, /team/<name>: who they are, their bio in full, what to
+// One member's page, /justin, /ka-hei and so on: who they are, their bio in full, what to
 // read next, and the rest of the team. Shared by the three languages.
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -43,7 +43,7 @@ const person = {
     name: m.name,
     jobTitle: m.role,
     description: m.intro,
-    url: new URL(localizePath(`/team/${m.slug}`, lang) + '/', Astro.site).href,
+    url: new URL(localizePath(m.path, lang) + '/', Astro.site).href,
     worksFor: { '@type': 'NGO', name: 'AI For Good Hong Kong', url: new URL('/', Astro.site).href },
   },
 };
@@ -137,7 +137,7 @@ const person = {
         {
           others.map((o) => (
             <li>
-              <a href={localizePath(`/team/${o.slug}`, lang)}>
+              <a href={localizePath(o.path, lang)}>
                 {o.photo && <Photo name={o.photo} alt="" sizes="(min-width: 48rem) 15rem, 45vw" widths={[160, 240, 320, 480]} />}
                 <b>{o.name}</b>
               </a>
