@@ -70,8 +70,8 @@
   }
 
   .member-portrait .signature {
-    width: 9rem;
-    margin: 0.9rem auto 0;
+    width: 7rem;
+    margin: 0.8rem auto 0;
   }
 
   .member-portrait .signature-zh {
@@ -79,7 +79,7 @@
   }
 
   .member-portrait .signature-zh svg {
-    height: 3rem;
+    height: 2.2rem;
   }
 
   .member-role {
