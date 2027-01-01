@@ -92,6 +92,7 @@ Chinese changes.
 | A person's portrait | `photo:` in their file in `src/content/team/` |
 | The sample lesson's text (shown on Teaching and on its own page) | `src/pages/_lesson.astro` and `src/pages/zh/_lesson.astro` |
 | Chinese page copy | `src/pages/zh/*.astro`, then `npm run zh-hans` |
+| The lesson and worksheet people download from Teaching | made from `/teaching/sample-lesson`: `npm run build && npm run pdfs -- sample-lesson worksheet` |
 | The guessing questions on Home | `src/data/guess.ts`, then `npm run zh-hans` |
 | The problem and hints on Teaching | `src/data/thinkfirst.ts`, then `npm run zh-hans` |
 | "Plan a visit" and the message it starts | `src/data/visit.ts`, then `npm run zh-hans` |

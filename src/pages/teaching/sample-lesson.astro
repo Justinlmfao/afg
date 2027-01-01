@@ -9,6 +9,7 @@ import Worksheet from '../../components/Worksheet.astro';
 import TryIt from '../../components/TryIt.astro';
 import Lesson from '../_lesson.astro';
 import '../../styles/pages/teaching.css';
+import { getLangFromUrl } from '../../i18n';
 ---
 
 <BaseLayout
@@ -28,6 +29,10 @@ import '../../styles/pages/teaching.css';
       <li><span>Length</span>60 minutes</li>
       <li><span>Staffing</span>2 tutors for every 8–10 students</li>
     </ul>
+    <div class="actions no-print">
+      <a class="btn-light" href={`/lessons/sample-lesson-${getLangFromUrl(Astro.url)}.pdf`} download>Download the lesson (PDF)</a>
+      <a class="textlink" href={`/lessons/worksheet-${getLangFromUrl(Astro.url)}.pdf`} download>Just the worksheet (PDF)</a>
+    </div>
   </PageTop>
 
   <section class="sec no-print" aria-labelledby="try">
