@@ -24,7 +24,7 @@ EN = {
 ZH = {
     "justin-lo": ("羅子傑", "罗子杰", "c720", 2, 0, 1.0, 1),
     "ka-hei-ng": ("伍家希", "伍家希", "c060", 2, 0, 1.1, 1),
-    "oscar-zheng": ("鄭君堯", "郑君尧", "c1004", 2, 0, 0.9, 1),
+    "oscar-zheng": ("鄭珺堯", "郑珺尧", "c1004", 2, 0, 0.9, 1),
     "david-dong": ("董浩揚", "董浩扬", "c530", 2, 0, 1.05, 1),
     "jackie-xue": ("學澤仁", "学泽仁", "c620", 2, 0, 0.9, 1.35),
 }
@@ -75,6 +75,19 @@ def english():
         save(ink, f"{OUT}/{slug}-en.svg", 190 * size[1] / size[0], slant, weight)
 
 
+def jun(pen, hand, seed, body):
+    """The model has no strokes for 珺, so build it: a 王 side written at full size, set small to the left of a 君."""
+    side = pen.standard("理")[:4]
+    lo = np.concatenate(side).min(0)
+    made = min(pen.candidates("\ue000", pen.hand(hand, seed), hand, 0.2, 8, [(s - lo) * [1.5, 1.25] + [0, -0.19] for s in side]), key=lambda m: m[0])[2]
+    body = [np.asarray(s, float) for s in body]
+    p, q = np.concatenate(made), np.concatenate(body)
+    size = np.array([0.085, np.ptp(q[:, 1]) * 0.66]) / np.ptp(p, 0)
+    at = [q[:, 0].min() - 0.085 - 0.008, q[:, 1].min() + np.ptp(q[:, 1]) * 0.14]
+    mid = q[:, 0].min()
+    return [(np.asarray(s, float) - p.min(0)) * size + at for s in made] + [(s - [mid, 0]) * [0.88, 1] + [mid, 0] for s in body]
+
+
 def chinese():
     sys.path.insert(0, os.environ["PENGPT_ZH_SCRIPTS"])
     from write_zh import ZhPen
@@ -84,7 +97,9 @@ def chinese():
             continue
         for lang, name in (("zh", zh), ("hans", hans)):
             ink, x = [], 0
-            for c, (_, strokes, how) in zip(name, pen.write(name, hand, seed=seed)):
+            for c, (_, strokes, how) in zip(name, pen.write(name.replace("珺", "君"), hand, seed=seed)):
+                if c == "珺":
+                    strokes = jun(pen, hand, seed, strokes)
                 p = np.concatenate([np.asarray(s, float) for s in strokes])
                 ink += [np.asarray(s, float) + [x - p[:, 0].min(), 0] for s in strokes]
                 x += np.ptp(p[:, 0]) + 0.05                             # closer together than in a sentence
