@@ -1,70 +1,33 @@
 ---
-// Draft 1, "The classroom": photographs lead. The classroom photo fills the
-// first screen and the headline is set large on chalkboard green beneath it.
+// Draft 1, "Full photo": the class photo fills the screen with the headline on it.
 import BaseLayout from '../../src/layouts/BaseLayout.astro';
 import NowStrip from '../../src/components/NowStrip.astro';
 import Photo from '../../src/components/Photo.astro';
-import FigureRow from '../../src/components/FigureRow.astro';
-import Part from './Part.astro';
-import { facts as f } from '../../src/data/facts';
+import Words from './Words.astro';
+import Rest from './Rest.astro';
+
 import './drafts.css';
 ---
 
-<BaseLayout title="Draft 1: The classroom" pageClass="page-home home-1" noindex>
+<BaseLayout title="Draft 1: Full photo" pageClass="page-home home-1" noindex>
   <NowStrip />
-  <div class="board">
-    <figure class="board-photo">
-      <Photo
-        name="teaching-classroom.jpg"
-        alt="A tutor leads a session at Ho Man Tin Ling To Catholic School while a pupil raises her hand to answer."
-        sizes="100vw"
-        position="62% 22%"
-        positionPhone="68% 40%"
-        eager
-      />
-    </figure>
-    <div class="board-words band tone-teaching">
-      <div class="wrap">
-        <p class="board-caption">A tutoring session at Ho Man Tin Ling To Catholic School.</p>
-        <h1>We teach kids in Hong Kong <span class="drawn-under">for free</span>, then tell the government what we saw in class.</h1>
-        <div class="board-cols">
-          <div>
-            <p class="lead">In 2024 we were teaching in schools with no AI lessons and no money to start any. In August 2025 we put what we saw into our Policy Address submission. The {f.aiForAll.budget} Budget gave {f.aiForAll.amount.en} to AI for All, the kind of programme we'd asked for.</p>
-            <div class="actions">
-              <a class="btn-light" href="/policy">See what we told the government</a>
-              <a class="textlink" href="/teaching/sample-lesson">Try one of our lessons</a>
-            </div>
-          </div>
-          <div>
-            <p class="hero-sub">We're more than 35 students. We study how AI and economic policy are changing the city, send around {f.recsPerYear.word.en} recommendations a year to the government, and teach AI and economics, for free, to primary school children from underprivileged families.</p>
-            <p class="hand-note">Our tutors are still at secondary school themselves.</p>
-          </div>
-        </div>
+  <div class="top full">
+    <div class="full-photo">
+      <Photo name="teaching-classroom.jpg" alt="A tutor leads a session at Ho Man Tin Ling To Catholic School while a pupil raises her hand to answer." sizes="100vw" position="50% 30%" positionPhone="70% 40%" eager />
+      <div class="wrap full-words">
+        <Words part="h1" />
+        <Words part="actions" light />
       </div>
     </div>
+    <p class="wrap top-caption">A tutoring session at Ho Man Tin Ling To Catholic School.</p>
+    <div class="wrap full-below">
+      <Words part="lead" />
+      <div>
+        <Words part="sub" />
+        <Words part="note" />
+      </div>
+    </div>
+    <div class="wrap"><Words part="figures" /></div>
   </div>
-
-  <div class="wrap big-figures">
-    <FigureRow
-      items={[
-        { figure: f.recsPerYear.value, label: 'recommendations a year' },
-        { figure: f.children.value, label: 'children taught' },
-        { figure: f.schools.value, label: 'partner schools' },
-        { figure: f.tutors.value, label: 'student tutors trained' },
-      ]}
-    />
-  </div>
-
-  <Part name="teaching" />
-  <Part name="case" />
-  <Part name="doors" />
-  <Part name="guess" />
-  <Part name="policy" />
-  <Part name="cohort" />
-  <div class="pair">
-    <Part name="who" />
-    <Part name="current" />
-  </div>
-  <Part name="latest" />
-  <Part name="partners" />
+  <Rest />
 </BaseLayout>

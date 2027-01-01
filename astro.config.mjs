@@ -37,12 +37,12 @@ export default defineConfig({
   site: 'https://aiforgoodhk.org',
   integrations: [
     // Drafts of pages, kept in drafts/ and never published. To look at them:
-    //   DRAFTS=1 npx astro dev     then open /drafts/home-1, -2 or -3
+    //   DRAFTS=1 npx astro dev     then open /drafts/home-1 to home-4
     process.env.DRAFTS && {
       name: 'drafts',
       hooks: {
         'astro:config:setup': ({ injectRoute }) =>
-          ['1', '2', '3'].forEach((n) =>
+          ['1', '2', '3', '4'].forEach((n) =>
             injectRoute({ pattern: `/drafts/home-${n}`, entrypoint: `./drafts/home/home-${n}.astro` })
           ),
       },

@@ -1,0 +1,40 @@
+---
+// Draft 4, "Photo row": a large centred headline over a row of photos from our sessions.
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import NowStrip from '../../src/components/NowStrip.astro';
+import Photo from '../../src/components/Photo.astro';
+import Words from './Words.astro';
+import Rest from './Rest.astro';
+
+import './drafts.css';
+
+const row = [
+  { name: 'vsa-2024-25-helping.jpg', alt: 'A tutor leans in to help a pupil in a yellow shirt at a laptop.', position: '50% 45%' },
+  { name: 'teaching-classroom.jpg', alt: 'A tutor leads a session at Ho Man Tin Ling To Catholic School while a pupil raises her hand to answer.', position: '60% 40%' },
+  { name: 'vsa-2025-26-uses.jpg', alt: 'A student presents ideas for what AI could be used for.', position: '50% 25%' },
+  { name: 'vsa-2024-25-helping-pair.jpg', alt: 'A tutor points something out on a laptop to two primary pupils.', position: '60% 40%' },
+];
+---
+
+<BaseLayout title="Draft 4: Photo row" pageClass="page-home home-4" noindex>
+  <NowStrip />
+  <div class="top row">
+    <div class="wrap row-words">
+      <Words part="h1" />
+      <Words part="actions" />
+    </div>
+    <div class="row-photos" role="group" aria-label="Photos from our sessions" tabindex="0">
+      {row.map((p) => <Photo name={p.name} alt={p.alt} sizes="(min-width: 60rem) 33vw, 70vw" position={p.position} eager />)}
+    </div>
+    <p class="wrap top-caption">Sessions at Ho Man Tin Ling To Catholic School and with Victoria Shanghai Academy, 2024–26.</p>
+    <div class="wrap row-below">
+      <Words part="lead" />
+      <div>
+        <Words part="sub" />
+        <Words part="note" />
+      </div>
+    </div>
+    <div class="wrap"><Words part="figures" /></div>
+  </div>
+  <Rest />
+</BaseLayout>
