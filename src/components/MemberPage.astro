@@ -3,6 +3,7 @@
 // read next, and the rest of the team. Shared by the three languages.
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MemberName from './MemberName.astro';
 import PageTop from './PageTop.astro';
 import Photo from './Photo.astro';
 import Share from './Share.astro';
@@ -42,6 +43,7 @@ const person = {
   mainEntity: {
     '@type': 'Person',
     name: m.name,
+    alternateName: m.chinese,
     jobTitle: m.role,
     description: m.intro,
     url: new URL(localizePath(m.path, lang) + '/', Astro.site).href,
@@ -55,7 +57,7 @@ const person = {
     <p class="back"><a class="textlink" href={localizePath('/team', lang)}>{t('back')}</a></p>
     <div class="member-top">
       <div>
-        <h1>{m.name}</h1>
+        <h1><MemberName name={m.name} chinese={m.chinese} lang={lang} /></h1>
         <p class="member-role">{m.role}</p>
         {m.area && <p class="member-area">{m.area}</p>}
         {at && <p class="member-school">{at}</p>}
@@ -72,7 +74,7 @@ const person = {
               frame="member-photo"
               eager
             />
-            <Signature slug={m.slug} lang={lang} label={m.chinese} />
+            <Signature slug={m.slug} lang={lang} />
           </div>
         )
       }

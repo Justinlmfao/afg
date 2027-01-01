@@ -119,7 +119,8 @@ const team = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/team' }),
   schema: z.object({
     name: z.string(),
-    // The Chinese name: signed by hand on the Chinese pages (Signature.astro)
+    // The Chinese name: in brackets after the name in headings
+    // (MemberName.astro), and signed by hand on the Chinese pages
     name_zh: z.string().optional(),
     name_hans: z.string().optional(),
     role: z.string(),

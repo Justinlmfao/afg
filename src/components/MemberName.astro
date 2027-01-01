@@ -1,0 +1,15 @@
+---
+// A member's name in a heading, with the Chinese name after it in brackets:
+// "Justin Lo (羅子傑)". If the line wraps, it wraps between the two.
+import type { Lang } from '../i18n';
+
+interface Props {
+  name: string;
+  /** Traditional, or Simplified on the Simplified pages. */
+  chinese?: string;
+  lang: Lang;
+}
+const { name, chinese, lang } = Astro.props;
+---
+
+<span class="name-part">{name}</span>{chinese && <Fragment>{' '}<span class="name-part name-zh" lang={lang === 'en' ? 'zh-Hant-HK' : undefined}>({chinese})</span></Fragment>}
