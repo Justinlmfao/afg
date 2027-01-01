@@ -1658,7 +1658,7 @@ div.person {
    the role on a phone, at the right of the row from 40rem */
 .signature {
   display: block;
-  width: 9rem;
+  width: 6.75rem;
   color: var(--pencil);
 }
 
@@ -1676,7 +1676,7 @@ div.person {
 
 .signature-zh svg {
   width: auto;
-  height: 2.5rem;
+  height: 1.9rem;
 }
 
 .person .signature {
