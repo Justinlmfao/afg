@@ -1,12 +1,24 @@
 ---
-// A first name written by hand in pencil, like the one under Justin's note on
-// About: on each row of the Team page, and under the portrait on each
-// member's own page. The typed name is always next to it, so screen readers
-// skip this one.
+// A member's full name by hand, each in a different one: on each row of the
+// Team page, and under the portrait on each member's own page. Chinese pages
+// show the Chinese name.
+//
+// The drawings are in src/assets/signatures/, made by
+// scripts/make-signatures.py. They are decoration, not real signatures. A
+// member without one simply doesn't show any.
+import type { Lang } from '../i18n';
+
 interface Props {
-  name: string;
+  slug: string;
+  lang: Lang;
+  /** The Chinese name, read out on Chinese pages, where it isn't typed. */
+  label?: string;
 }
-const { name } = Astro.props;
+const { slug, lang, label } = Astro.props;
+const files = import.meta.glob<string>('../assets/signatures/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = files[`../assets/signatures/${slug}-${lang}.svg`];
+// In English the typed name is right next to it, so screen readers skip it
+const read = lang !== 'en' && label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' as const };
 ---
 
-<span class="signature" aria-hidden="true">{name}</span>
+{svg && <span class:list={['signature', `signature-${lang === 'en' ? 'en' : 'zh'}`]} {...read} set:html={svg} />}

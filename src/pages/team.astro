@@ -10,13 +10,14 @@ import Signature from '../components/Signature.astro';
 import '../styles/pages/team.css';
 import { getCollection, render } from 'astro:content';
 import { teamWords } from '../data/team';
-import { firstName, memberPath } from '../lib/team';
+import { firstName, memberPath, memberSlug } from '../lib/team';
 
 const members = await Promise.all(
   (await getCollection('team'))
     .filter((m) => !m.data.draft)
     .sort((a, b) => a.data.order - b.data.order)
     .map(async (m) => ({
+      slug: memberSlug(m.id),
       name: m.data.name,
       path: memberPath(m.data.name),
       role: m.data.role,
@@ -66,7 +67,7 @@ const members = await Promise.all(
       </figure>
       <div class="people">
         {
-          members.map(({ name, path, role, photo, Bio }) =>
+          members.map(({ slug, name, path, role, photo, Bio }) =>
             Bio ? (
               <details class="person">
                 <summary>
@@ -74,7 +75,7 @@ const members = await Promise.all(
                   <span class="person-head">
                     <h2>{name}</h2>
                     <span class="person-role">{role}</span>
-                    <Signature name={firstName(name)} />
+                    <Signature slug={slug} lang="en" />
                   </span>
                 </summary>
                 <div class="prose">
@@ -88,7 +89,7 @@ const members = await Promise.all(
                 <span class="person-head">
                   <h2>{name}</h2>
                   <span class="person-role">{role}</span>
-                  <Signature name={firstName(name)} />
+                  <Signature slug={slug} lang="en" />
                 </span>
               </div>
             )

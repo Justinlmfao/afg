@@ -1,5 +1,7 @@
 ---
 name: "Jackie Xue"
+name_zh: "學澤仁"
+name_hans: "学泽仁"
 role: "Research"
 photo: "team-jackie-xue.jpg"
 role_zh: "研究"

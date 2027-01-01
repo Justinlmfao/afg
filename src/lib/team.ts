@@ -9,6 +9,8 @@ export interface Member {
   /** Their page: the first name, so Ka Hei Ng is /ka-hei. */
   path: string;
   name: string;
+  /** The Chinese name, in the page's own characters. */
+  chinese?: string;
   /** The name without the surname, for "About Ka Hei". */
   first: string;
   role: string;
@@ -42,6 +44,7 @@ export async function getMembers(lang: Lang): Promise<Member[]> {
       return {
         slug: memberSlug(entry.id),
         name: d.name,
+        chinese: pick(undefined, d.name_zh, d.name_hans),
         path: memberPath(d.name),
         first: firstName(d.name),
         role: pick(d.role, d.role_zh, d.role_hans),

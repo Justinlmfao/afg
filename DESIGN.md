@@ -161,8 +161,9 @@ phrase that matters most.
     (`.drawn-circle`), at most one of each per page;
   - short handwritten notes (`.hand-note`), in Caveat for English and the
     serif for Chinese.
-  - Justin's signature on About, each member's first name on the Team page
-    and under their portrait (`Signature.astro`), and the notes beside the worksheet on
+  - Justin's signature on About, each member's full name on the Team page
+    and under their portrait, each in a different hand and in Chinese on the
+    Chinese pages (`Signature.astro`), and the notes beside the worksheet on
     Teaching. On a solid band the underline is chalk yellow (`--mark`).
   These are deliberately a little imperfect. Keep them rare, or they stop
   reading as handwritten.
