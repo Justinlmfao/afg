@@ -9,7 +9,7 @@ classroom" grid on the Teaching page, in this order (the first is shown large):
 
 | File | What it shows | Also appears |
 | --- | --- | --- |
-| `teaching-classroom.jpg` | A tutor leading a session, a pupil's hand raised | Home, full width under the hero |
+| `teaching-classroom.jpg` | A tutor leading a session, a pupil's hand raised | Home, full width behind the headline |
 | `teaching-chalkboard-maths.jpg` | A tutor working through 1117 × 1117 on the chalkboard | The thumbnail in the AI for All case |
 | `teaching-ai-study-partner.jpg` | Explaining a maths idea aloud to an AI | Home gallery |
 | `teaching-ai-tools.jpg` | Two tutors introducing what an AI assistant can do | |

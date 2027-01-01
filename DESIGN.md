@@ -31,8 +31,8 @@ policy paper and a school notice board, not a startup landing page.
   photographs, a photograph beside each teaching module, and solid bands for
   a quotation or a short list. No illustrations, icons, gradients, textures
   or emoji, and no pictures we don't hold the rights to.
-- **Asymmetric on purpose.** Left-aligned headings, an 8/3 split in the home
-  hero, rails with the heading on the left. Nothing is centred except the
+- **Asymmetric on purpose.** Left-aligned headings, a 7/5 split under the home
+  photo, rails with the heading on the left. Nothing is centred except the
   text inside a button.
 
 ## 2. Logo
@@ -242,8 +242,10 @@ would become a template.
   full logo, one column for schools and organisations and one for students,
   each with a cream button; then email, nav, languages and "Last updated".
   No page has a separate closing section.
-- **Hero (home):** the heading across the full width; below it the
-  standfirst and actions in eight columns and the "Now" note in three.
+- **Hero (home):** the classroom photo fills the first screen, darkened evenly
+  (48% over ink, no gradient), with the heading and buttons on it in white. The
+  standfirst, "who we are" and the four figures sit on paper below. It is the
+  one place words are set on a photograph.
 - **Rail:** from 56rem a section's heading sits in a 17rem left column and
   its content on the right, and the heading stays in view under the header
   while a long section scrolls past. Below 56rem they stack.
