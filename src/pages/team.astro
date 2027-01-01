@@ -6,6 +6,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTop from '../components/PageTop.astro';
 import Photo from '../components/Photo.astro';
+import Signature from '../components/Signature.astro';
 import '../styles/pages/team.css';
 import { getCollection, render } from 'astro:content';
 import { teamWords } from '../data/team';
@@ -73,6 +74,7 @@ const members = await Promise.all(
                   <span class="person-head">
                     <h2>{name}</h2>
                     <span class="person-role">{role}</span>
+                    <Signature name={firstName(name)} />
                   </span>
                 </summary>
                 <div class="prose">
@@ -86,6 +88,7 @@ const members = await Promise.all(
                 <span class="person-head">
                   <h2>{name}</h2>
                   <span class="person-role">{role}</span>
+                  <Signature name={firstName(name)} />
                 </span>
               </div>
             )

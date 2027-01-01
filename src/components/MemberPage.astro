@@ -6,6 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTop from './PageTop.astro';
 import Photo from './Photo.astro';
 import Share from './Share.astro';
+import Signature from './Signature.astro';
 import SummaryList from './SummaryList.astro';
 import '../styles/pages/team.css';
 import { profiles, reads, teamWords } from '../data/team';
@@ -62,14 +63,17 @@ const person = {
       </div>
       {
         m.photo && (
-          <Photo
-            name={m.photo}
-            alt={t('portrait')}
-            sizes="(min-width: 48rem) 15rem, 10rem"
-            widths={[160, 240, 320, 480]}
-            frame="member-photo"
-            eager
-          />
+          <div class="member-portrait">
+            <Photo
+              name={m.photo}
+              alt={t('portrait')}
+              sizes="(min-width: 48rem) 15rem, 10rem"
+              widths={[160, 240, 320, 480]}
+              frame="member-photo"
+              eager
+            />
+            <Signature name={m.first} />
+          </div>
         )
       }
     </div>

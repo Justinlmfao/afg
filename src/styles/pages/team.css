@@ -64,6 +64,16 @@
     object-fit: cover;
   }
 
+  /* Signed under the portrait, like a photograph given to someone */
+  .member-portrait {
+    width: fit-content;
+  }
+
+  .member-portrait .signature {
+    margin: 0.7rem auto 0;
+    font-size: 2.6rem;
+  }
+
   .member-role {
     margin-top: 0.6rem;
     font-size: var(--step-1);
@@ -171,8 +181,16 @@
       align-items: start;
     }
 
+    .member-portrait {
+      width: auto;
+    }
+
     .member-photo img {
       width: 100%;
+    }
+
+    .member-portrait .signature {
+      font-size: 3.2rem;
     }
 
     .member-others {

@@ -1,0 +1,12 @@
+---
+// A first name written by hand in pencil, like the one under Justin's note on
+// About: on each row of the Team page, and under the portrait on each
+// member's own page. The typed name is always next to it, so screen readers
+// skip this one.
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+---
+
+<span class="signature" aria-hidden="true">{name}</span>
