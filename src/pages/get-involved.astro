@@ -2,6 +2,7 @@
 // Contact page: the email address, who usually writes to us, and the form.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageTop from '../components/PageTop.astro';
+import VisitMessage from '../components/VisitMessage.astro';
 import '../styles/pages/contact.css';
 import { contactEmail, contactForm } from '../data/facts';
 import { getLangFromUrl, ui } from '../i18n';
@@ -103,6 +104,8 @@ const t = ui[getLangFromUrl(Astro.url)];
       </form>
     </div>
   </section>
+  <!-- Starts the message for schools coming from "Plan a visit" -->
+  <VisitMessage />
 </BaseLayout>
 
 <script>

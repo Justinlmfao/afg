@@ -1,0 +1,127 @@
+---
+// One problem, done in the four steps of our lessons: attempt, ask for a
+// hint, check, explain. Each step opens when the one before is done. Without
+// JavaScript the steps, the answer and our explanation are simply shown.
+import { thinkFirst as w, problem } from '../data/thinkfirst';
+import { getLangFromUrl } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const spoken = Object.fromEntries(
+  (['noAnswer', 'hintAdded', 'hintLow', 'hintRight', 'hintOther', 'rightFirst', 'rightNow', 'wrong'] as const).map((k) => [k, w[k][lang]])
+);
+---
+
+<div class="tf" data-words={JSON.stringify(spoken)} data-now={problem.now} data-before={problem.before}>
+  <h3 id="try-think-first">{w.title[lang]}</h3>
+  <p class="tf-problem">{w.problem[lang]}</p>
+  <ol class="tf-steps">
+    <li data-step="1">
+      <h4>{w.attempt[lang]}</h4>
+      <p>{w.attemptText[lang]}</p>
+      <form class="tf-do tf-row">
+        <label for="tf-first">{w.yours[lang]}</label>
+        <input id="tf-first" type="number" inputmode="decimal" min="0" max="9999" step="any" required autocomplete="off" />
+        <button class="btn" type="submit">{w.send[lang]}</button>
+      </form>
+    </li>
+    <li data-step="2">
+      <h4>{w.ask[lang]}</h4>
+      <p>{w.askText[lang]}</p>
+      <div class="tf-do tf-row">
+        <button class="btn" type="button" data-ask="hint">{w.askHint[lang]}</button>
+        <button class="btn btn-plain" type="button" data-ask="answer">{w.askAnswer[lang]}</button>
+      </div>
+      <p class="tf-said" role="status">{w.hintOther[lang]}</p>
+    </li>
+    <li data-step="3">
+      <h4>{w.check[lang]}</h4>
+      <p>{w.checkText[lang]}</p>
+      <form class="tf-do tf-row">
+        <label for="tf-second">{w.yours[lang]}</label>
+        <input id="tf-second" type="number" inputmode="decimal" min="0" max="9999" step="any" required autocomplete="off" />
+        <button class="btn" type="submit">{w.checkSend[lang]}</button>
+      </form>
+      <p class="tf-said" role="status">{w.wrong[lang]}</p>
+    </li>
+    <li data-step="4">
+      <h4>{w.explain[lang]}</h4>
+      <p>{w.explainText[lang]}</p>
+      <form class="tf-do">
+        <label for="tf-why">{w.explainLabel[lang]}</label>
+        <textarea id="tf-why" rows="3" required></textarea>
+        <button class="btn" type="submit">{w.compare[lang]}</button>
+      </form>
+      <div class="tf-said tf-ours" role="status">
+        <p>{w.ours[lang]}</p>
+        <p>{w.end[lang]}</p>
+      </div>
+      <button class="textbutton tf-again" type="button">{w.again[lang]}</button>
+    </li>
+  </ol>
+  <p class="tf-note">{w.note[lang]}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.tf').forEach((box) => {
+    const words = JSON.parse(box.dataset.words ?? '{}') as Record<string, string>;
+    const now = Number(box.dataset.now);
+    const before = Number(box.dataset.before);
+    const steps = [...box.querySelectorAll<HTMLElement>('.tf-steps > li')];
+    const said = steps.map((step) => step.querySelector<HTMLElement>('.tf-said'));
+    const ours = said[3]!.innerHTML;
+    const first = box.querySelector<HTMLInputElement>('#tf-first')!;
+    const second = box.querySelector<HTMLInputElement>('#tf-second')!;
+    const why = box.querySelector<HTMLTextAreaElement>('#tf-why')!;
+    const same = (a: number, b: number) => Math.abs(a - b) < 0.005;
+
+    // Opens a step and closes off the ones before it
+    const open = (n: number, focus = true) => {
+      steps.forEach((step, i) => {
+        step.hidden = i > n;
+        step.classList.toggle('is-done', i < n);
+        step.querySelectorAll<HTMLInputElement>('.tf-do :is(input, textarea, button)').forEach((el) => (el.disabled = i < n));
+      });
+      if (focus) steps[n].querySelector<HTMLElement>('.tf-do :is(input, textarea, button)')?.focus();
+    };
+    const start = (focus: boolean) => {
+      [first, second, why].forEach((field) => (field.value = ''));
+      said.forEach((line) => line && (line.textContent = ''));
+      steps[3].classList.remove('is-done');
+      open(0, focus);
+    };
+
+    steps[0].querySelector('form')!.addEventListener('submit', (event) => {
+      event.preventDefault();
+      open(1);
+    });
+
+    steps[1].querySelectorAll<HTMLButtonElement>('[data-ask]').forEach((button) =>
+      button.addEventListener('click', () => {
+        const n = Number(first.value);
+        const hint = same(n, before) ? 'hintRight' : same(n, now * 1.2) ? 'hintAdded' : n <= now ? 'hintLow' : 'hintOther';
+        said[1]!.textContent = (button.dataset.ask === 'answer' ? `${words.noAnswer} ` : '') + words[hint];
+        second.value = first.value;
+        open(2);
+      })
+    );
+
+    steps[2].querySelector('form')!.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const right = same(Number(second.value), before);
+      said[2]!.textContent = !right ? words.wrong : same(Number(first.value), before) ? words.rightFirst : words.rightNow;
+      open(3);
+    });
+
+    steps[3].querySelector('form')!.addEventListener('submit', (event) => {
+      event.preventDefault();
+      said[3]!.innerHTML = ours;
+      steps[3].classList.add('is-done');
+      steps[3].querySelectorAll<HTMLInputElement>('.tf-do :is(textarea, button)').forEach((el) => (el.disabled = true));
+      steps[3].querySelector<HTMLElement>('.tf-again')!.focus({ preventScroll: true });
+    });
+    steps[3].querySelector('.tf-again')!.addEventListener('click', () => start(true));
+
+    box.dataset.ready = '';
+    start(false);
+  });
+</script>

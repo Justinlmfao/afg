@@ -9,6 +9,7 @@ import PageTop from './PageTop.astro';
 import Case from './Case.astro';
 import ThreePart from './ThreePart.astro';
 import Share from './Share.astro';
+import OneWorker from './OneWorker.astro';
 import '../styles/pages/policy.css';
 import { formatDate } from '../lib/dates';
 import { statusText, type Submission } from '../lib/submissions';
@@ -88,6 +89,8 @@ const report = {
       </section>
     )
   }
+
+  {s.key === 'retrain-before-redundancy' && <OneWorker />}
 
   <section class="sec" aria-labelledby="paper">
     <div class="wrap rail">

@@ -4,11 +4,16 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageTop from '../../../components/PageTop.astro';
 import Steps from '../../../components/Steps.astro';
+import PlanVisit from '../../../components/PlanVisit.astro';
 import Photo from '../../../components/Photo.astro';
 import FigureRow from '../../../components/FigureRow.astro';
 import '../../../styles/pages/teaching.css';
 import { getCollection } from 'astro:content';
 import { facts as f } from '../../../data/facts';
+import { visitWords } from '../../../data/visit';
+import { getLangFromUrl } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
 
 const modules = (await getCollection('programs'))
   .filter((m) => !m.data.draft)
@@ -91,6 +96,17 @@ const questions = [
           ))
         }
       </ul>
+    </div>
+  </section>
+
+  <!-- Three questions, then the Contact form with the message started -->
+  <section class="sec" aria-labelledby="plan-a-visit">
+    <div class="wrap rail">
+      <div class="rail-head">
+        <h2 id="plan-a-visit">{visitWords.title[lang]}</h2>
+        <p>{visitWords.side[lang]}</p>
+      </div>
+      <PlanVisit />
     </div>
   </section>
 

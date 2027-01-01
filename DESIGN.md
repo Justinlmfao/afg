@@ -169,7 +169,10 @@ phrase that matters most.
   heading (`.case-period`). Dates above a stage of a case, and "Part 1 · Maths"
   on the lesson, stay: they are information, not decoration.
 - Interactive pieces ask for a guess before they show an answer, the way a
-  lesson does (`Guess.astro` on Home, `TryIt.astro` on the sample lesson).
+  lesson does (`Guess.astro` on Home, `TryIt.astro` on the sample lesson,
+  `TryThinkFirst.astro` on Teaching). Sliders (`PlanVisit.astro`,
+  `OneWorker.astro`) only work out figures we already publish. All of them
+  still say something useful without JavaScript, and keep nothing.
   Real figures carry their source; invented ones say so. Both show the answer
   outright without JavaScript.
 - Photographs in a grid open in `Viewer.astro`, over the page.

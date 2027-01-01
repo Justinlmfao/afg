@@ -11,6 +11,30 @@ export interface Moment {
   link?: string;
 }
 
+/** The buttons above the timeline */
+export const filterWords: Record<'label' | 'all' | 'us' | 'government', Words> = {
+  label: {
+    en: 'Show',
+    zh: '顯示',
+    hans: '显示',
+  },
+  all: {
+    en: 'Everything',
+    zh: '全部',
+    hans: '全部',
+  },
+  us: {
+    en: 'What we did',
+    zh: '我們做的',
+    hans: '我们做的',
+  },
+  government: {
+    en: 'What the government did',
+    zh: '政府做的',
+    hans: '政府做的',
+  },
+};
+
 export const story: Moment[] = [
   {
     date: '2023-06',

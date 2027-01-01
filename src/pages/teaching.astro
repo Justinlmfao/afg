@@ -9,6 +9,7 @@ import OnThisPage from '../components/OnThisPage.astro';
 import Case from '../components/Case.astro';
 import Steps from '../components/Steps.astro';
 import Annotated from '../components/Annotated.astro';
+import TryThinkFirst from '../components/TryThinkFirst.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import Viewer from '../components/Viewer.astro';
 import Photo from '../components/Photo.astro';
@@ -236,6 +237,9 @@ const modulePhotos = [
           { name: 'Explain', text: 'With the AI switched off, they explain the answer in their own words.' },
         ]}
       />
+
+      <!-- One problem, done in the four steps (src/data/thinkfirst.ts) -->
+      <TryThinkFirst />
 
       <p class="sheet-intro">
         This is the worksheet from one of our lessons, where children compare two characters from a game

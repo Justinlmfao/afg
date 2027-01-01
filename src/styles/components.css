@@ -1804,8 +1804,13 @@ html[lang^='zh'] .annotated .pins li {
   padding: 0 0 1.75rem 2rem;
 }
 
+/* Filtered out by the buttons above */
+.timeline li[hidden] {
+  display: none;
+}
+
 /* The line runs from dot to dot and stops at the last */
-.timeline li:not(:last-child)::before {
+.timeline li:not(:last-child, .is-last)::before {
   content: '';
   position: absolute;
   top: 0.8em;
@@ -2131,6 +2136,365 @@ html[lang^='zh'] .guess-question {
 
 .guess[data-step='guess'] .guess-answer {
   margin: 0;
+}
+
+/* Plain squares where the hundred aren't homes */
+.guess-homes.is-blocks span {
+  clip-path: none;
+}
+
+.guess-count {
+  margin-bottom: 0.4rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.guess-question {
+  outline: none;
+}
+
+.guess-next {
+  margin-top: 1rem;
+}
+
+.guess:not([data-step]) .guess-next {
+  display: none;
+}
+
+.guess:not([data-step]) + .guess {
+  margin-top: var(--space-6);
+}
+
+/* ---- Choices: press one, or several ------------------------------------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chips[hidden] {
+  display: none;
+}
+
+.chips label {
+  position: relative;
+  cursor: pointer;
+}
+
+.chips input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chips :is(span, button) {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 1px solid var(--field);
+  border-radius: 4px;
+  background: none;
+  font: 400 var(--step-0) / 1.2 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.chips :is(label:hover span, button:hover) {
+  border-color: var(--accent);
+}
+
+.chips :is(input:checked + span, button[aria-pressed='true']) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.chips input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.timeline-show {
+  margin-bottom: var(--space-5);
+}
+
+/* A button that reads as a link */
+.textbutton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 600 var(--step-0) / 1.2 var(--sans);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ---- A slider with its value beside the label ---------------------------- */
+:is(.plan-count, .worker label) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+
+:is(.plan-count, .worker label) span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+:is(.plan-count, .worker label) output {
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+:is(.plan-count, .worker label) input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ---- Try it yourself: the four steps (TryThinkFirst.astro) --------------- */
+.tf {
+  max-width: 46rem;
+  margin-top: var(--space-6);
+}
+
+.tf h3 {
+  font-size: var(--step-2);
+}
+
+.tf-problem {
+  max-width: 30ch;
+  margin-top: 0.6rem;
+  font-family: var(--serif);
+  font-size: var(--step-2);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+html[lang^='zh'] .tf-problem {
+  max-width: 24em;
+  line-height: 1.5;
+}
+
+.tf-steps {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.tf-steps > li {
+  padding-block: 1.2rem 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tf-steps > li[hidden] {
+  display: none;
+}
+
+.tf-steps h4 {
+  font-size: var(--step-1);
+}
+
+.tf-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.tf-do label {
+  font-size: var(--step--1);
+  color: var(--text);
+}
+
+.tf-row label {
+  flex-basis: 100%;
+}
+
+.tf-do :is(input, textarea) {
+  min-height: 48px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--field);
+  border-radius: 4px;
+  background: var(--paper);
+  font: 400 1.0625rem/1.5 var(--sans);
+  color: var(--ink);
+}
+
+.tf-do input {
+  width: 8rem;
+}
+
+.tf-do textarea {
+  display: block;
+  width: 100%;
+  margin-block: 0.4rem 0.9rem;
+  resize: vertical;
+}
+
+.tf-do :is(input, textarea)[disabled] {
+  min-height: 0;
+  padding: 0;
+  border-color: transparent;
+  resize: none;
+  field-sizing: content;
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  background: none;
+  color: var(--text);
+  opacity: 1;
+  -webkit-text-fill-color: currentcolor;
+}
+
+form.tf-do:not(.tf-row) {
+  margin-top: 0.9rem;
+}
+
+.tf .is-done .tf-do .btn {
+  display: none;
+}
+
+.tf-said {
+  max-width: var(--text-w);
+  margin-top: 0.9rem;
+  font-family: var(--serif);
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.tf-said:empty {
+  display: none;
+}
+
+.tf-ours p + p {
+  margin-top: 0.7rem;
+}
+
+.tf-note {
+  margin-top: 0.9rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.tf:not([data-ready]) :is(.tf-do, .tf-again),
+.tf-steps > li:not(.is-done) .tf-again {
+  display: none;
+}
+
+/* ---- Plan a visit (PlanVisit.astro) -------------------------------------- */
+.plan {
+  display: grid;
+  gap: 1.6rem;
+  justify-items: start;
+  max-width: 46rem;
+}
+
+.plan-count,
+.plan-result {
+  width: 100%;
+}
+
+.plan fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.plan legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.plan-result {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--ink);
+}
+
+.plan-tutors {
+  font-family: var(--serif);
+  font-size: var(--step-3);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.plan-why {
+  max-width: var(--text-w);
+  margin-top: 0.4rem;
+}
+
+.plan-after {
+  margin-top: -0.9rem;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+/* ---- What it means for one worker (OneWorker.astro) ---------------------- */
+.worker {
+  max-width: 46rem;
+}
+
+.worker dl {
+  margin: 1.2rem 0 0;
+  border-top: 1px solid var(--ink);
+}
+
+.worker dl > div {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.worker dt {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.worker dd {
+  margin: 0.2rem 0 0;
+}
+
+.worker dd b {
+  display: block;
+  font: 500 var(--step-3) / 1.2 var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.worker-bar {
+  height: 10px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.worker-bar span {
+  display: block;
+  width: calc(var(--v) * 100%);
+  height: 100%;
+  background: var(--accent);
 }
 
 /* ---- The photo viewer (Viewer.astro) ------------------------------------ */
