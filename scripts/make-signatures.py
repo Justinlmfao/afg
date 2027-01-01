@@ -22,7 +22,7 @@ EN = {
 }
 # slug: (Traditional, Simplified, hand, seed, slant, line width, stretched sideways by)
 ZH = {
-    "justin-lo": ("羅子傑", "罗子杰", "c242", 2, 0, 0.95, 1),
+    "justin-lo": ("羅子傑", "罗子杰", "c720", 2, 0, 1.0, 1),
     "ka-hei-ng": ("伍家希", "伍家希", "c060", 2, 0, 1.1, 1),
     "oscar-zheng": ("鄭君堯", "郑君尧", "c1004", 2, 0, 0.9, 1),
     "david-dong": ("董浩揚", "董浩扬", "c530", 2, 0, 1.05, 1),

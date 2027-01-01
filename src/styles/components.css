@@ -102,6 +102,7 @@
   padding-inline: 0.6rem;
   font-size: var(--step--1);
   font-weight: 600;
+  white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
 }
@@ -1640,6 +1641,17 @@ div.person {
   display: block;
   margin-top: 0.15rem;
   color: var(--muted);
+}
+
+/* The Chinese name after a member's name (MemberName.astro) */
+.name-zh {
+  font-size: 0.82em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.name-part {
+  white-space: nowrap;
 }
 
 /* Everyone's name by hand, each in a different one (Signature.astro): under
