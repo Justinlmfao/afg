@@ -1,0 +1,363 @@
+/* Styles only the drafts use. The chosen one's move to src/styles/pages/home.css. */
+
+/* The four figures, in one row across the page */
+.big-figures {
+  padding-block: var(--space-5);
+}
+.big-figures .figures {
+  margin: 0;
+}
+.big-figures .figures dt {
+  font-size: var(--step-5);
+  line-height: 1;
+}
+.big-figures + .sec,
+.big-figures + .halves {
+  border-top: 0;
+}
+
+/* ---- 1. The classroom --------------------------------------------------- */
+.home-1 .board-photo {
+  margin: 0;
+}
+.home-1 .board-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: var(--pos-phone);
+}
+.home-1 .board-words {
+  background: var(--band-bg);
+  padding-block: 0.7rem var(--space-6);
+}
+.home-1 .board-caption {
+  font-size: var(--step--1);
+  color: var(--band-muted);
+}
+.home-1 h1 {
+  max-width: 27ch;
+  margin-top: 0.9rem;
+  font-size: clamp(2.35rem, 1.5rem + 3.3vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.home-1 .board-cols {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-5);
+}
+.home-1 .board-cols .actions {
+  margin-top: var(--space-4);
+}
+.home-1 .board-cols .hero-sub {
+  margin-top: 0;
+}
+.home-1 .board-words .hand-note {
+  margin-top: var(--space-4);
+  color: var(--mark);
+}
+@media (min-width: 60rem) {
+  .home-1 .board-photo img {
+    height: clamp(18rem, 42svh, 38rem);
+    aspect-ratio: auto;
+    object-position: var(--pos);
+  }
+  .home-1 .board-cols {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* ---- 2. Guess first ------------------------------------------------------ */
+.home-2 .night {
+  --lit: var(--mark);
+  background: #14233a;
+  color: var(--cream);
+}
+.home-2 .night :is(h1, h2, p, label span, output, a:not(.btn-light)) {
+  color: var(--cream);
+}
+.home-2 .night-in {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  padding-block: var(--space-5) var(--space-6);
+}
+.home-2 .night h1 {
+  font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.014em;
+}
+.home-2 .night .drawn-under::after {
+  background-color: var(--mark);
+}
+.home-2 .night .actions {
+  margin-top: var(--space-4);
+}
+.home-2 .night-game h2 {
+  font-size: var(--step-1);
+}
+.home-2 .night-game h2 span {
+  font: 400 var(--step-0) / 1.5 var(--sans);
+  color: #b9c4d4;
+}
+.home-2 .night .guess {
+  max-width: none;
+  margin-top: 0.9rem;
+}
+.home-2 .night .guess-count,
+.home-2 .night .guess-source {
+  color: #b9c4d4;
+}
+.home-2 .night .guess-homes {
+  margin-top: 1.2rem;
+}
+.home-2 .night .guess-homes span {
+  background: #33455f;
+}
+.home-2 .night .guess-homes .is-on {
+  background: var(--lit);
+}
+.home-2 .night .guess-homes .is-gap:not(.is-on) {
+  background: #e0804f;
+}
+.home-2 .night .guess-ask input {
+  accent-color: var(--lit);
+}
+.home-2 .night :is(.btn, .textbutton) {
+  color: var(--cream);
+}
+.home-2 .night .btn {
+  background: var(--cream);
+  color: var(--night);
+}
+.home-2 .night .btn:hover {
+  background: #fff;
+}
+.home-2 .night :focus-visible {
+  outline-color: var(--cream);
+}
+.home-2 .night .guess-verdict:focus-visible {
+  outline: none;
+}
+@media (min-width: 60rem) {
+  .home-2 .night-in {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    min-height: calc(100svh - 10rem);
+    align-content: center;
+  }
+}
+.home-2 .answer figure {
+  margin: 0;
+}
+.home-2 .answer img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: var(--pos-phone);
+}
+.home-2 .answer figcaption {
+  padding: 0.6rem var(--gutter) 0;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.home-2 .answer-words {
+  padding: var(--space-4) var(--gutter) var(--space-5);
+}
+.home-2 .answer .lead {
+  color: var(--ink);
+}
+.home-2 .answer .hand-note {
+  margin-top: var(--space-4);
+}
+@media (min-width: 60rem) {
+  .home-2 .answer {
+    display: grid;
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  }
+  .home-2 .answer img {
+    height: 100%;
+    min-height: 34rem;
+    aspect-ratio: auto;
+    object-position: var(--pos);
+  }
+  .home-2 .answer figure {
+    position: relative;
+  }
+  .home-2 .answer picture {
+    display: block;
+    height: 100%;
+  }
+  .home-2 .answer figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 0.4rem 0.9rem 0.45rem var(--gutter);
+    background: var(--paper);
+  }
+  .home-2 .answer-words {
+    align-self: center;
+    max-width: 36rem;
+    padding: var(--space-5) var(--gutter) var(--space-5) clamp(2rem, 4vw, 4rem);
+  }
+}
+
+/* ---- 3. Two halves ------------------------------------------------------- */
+.home-3 .open {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  padding-block: var(--space-5);
+}
+.home-3 .open h1 {
+  font-size: clamp(2.3rem, 1.5rem + 2.7vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.016em;
+}
+.home-3 .open .lead {
+  color: var(--ink);
+}
+.home-3 .open .actions {
+  margin-top: var(--space-4);
+}
+@media (min-width: 60rem) {
+  .home-3 .open {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+.home-3 .pick {
+  display: grid;
+}
+.home-3 .pick-half {
+  display: flex;
+  flex-direction: column;
+}
+.home-3 .pick-half img {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 34svh, 24rem);
+  object-fit: cover;
+  object-position: var(--pos);
+}
+.home-3 .pick-half .band {
+  flex: 1;
+  padding: var(--space-4) var(--gutter) var(--space-5);
+}
+.home-3 .pick-half h2 {
+  font-size: var(--step-4);
+}
+.home-3 .pick-half .band p {
+  max-width: 34rem;
+  margin-top: 0.7rem;
+}
+.home-3 .pick-number b {
+  display: block;
+  font: 500 var(--step-4) / 1.15 var(--serif);
+}
+.home-3 .pick-half .band .pick-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  margin-top: var(--space-4);
+}
+.home-3 .pick-go [hidden] {
+  display: none;
+}
+/* The half being read has its button drawn as pressed */
+.home-3 .pick-go [aria-pressed='true'] {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--mark);
+  color: var(--cream);
+}
+@media (min-width: 48rem) {
+  .home-3 .pick {
+    grid-template-columns: 1fr 1fr;
+  }
+  .home-3 .pick-half:first-child .band {
+    padding-left: max(var(--gutter), calc((100vw - var(--wide)) / 2 + var(--gutter)));
+  }
+  .home-3 .pick-half:last-child .band {
+    padding-left: clamp(2rem, 4vw, 4rem);
+  }
+}
+.home-3 .pick-panel {
+  outline: none;
+  scroll-margin-top: var(--header-h);
+}
+.home-3 .pick-panel[hidden] {
+  display: none;
+}
+.home-3 .pick-panel > .sec:first-child {
+  border-top: 0;
+}
+.home-3 .both-note {
+  padding-bottom: var(--space-6);
+}
+.home-3 .both-note .hand-note {
+  margin-top: var(--space-4);
+}
+@media (min-width: 56rem) {
+  .home-3 .both-note {
+    padding-left: calc(max(0px, (100vw - var(--wide)) / 2) + var(--gutter) + 21rem);
+    max-width: none;
+  }
+}
+
+/* ---- Shared by the drafts ------------------------------------------------ */
+.page-home .band a.btn-light,
+.home-2 .night a.btn-light {
+  color: var(--night);
+}
+
+/* "Who we are" and "What we're working on" side by side on wide screens */
+@media (min-width: 60rem) {
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    max-width: var(--wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .pair > .sec {
+    border-top: 0;
+  }
+  .pair .wrap {
+    display: block;
+    padding-inline: 0;
+  }
+  .pair .rail-head {
+    position: static;
+    margin-bottom: var(--space-4);
+  }
+  /* The latest work three across, so no gap is left under the first */
+  .page-home:is(.home-1, .home-2, .home-3) .latest-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-4);
+  }
+  .page-home:is(.home-1, .home-2, .home-3) .latest-cards > li:first-child {
+    grid-row: auto;
+  }
+  .page-home:is(.home-1, .home-2, .home-3) .latest-cards > li:first-child img {
+    aspect-ratio: 16 / 9;
+  }
+  .page-home:is(.home-1, .home-2, .home-3) .latest-cards > li:first-child .card-title {
+    font-size: var(--step-2);
+  }
+}
+
+/* Draft 3: the modules close the Teaching half, on the same green ground */
+.home-3 [data-panel='teaching'] .sec + .sec {
+  padding-top: var(--space-5);
+  border-top: 0;
+  background: var(--teaching-wash);
+}
+.home-3 [data-panel='teaching'] .latest-modules {
+  margin-top: 0;
+}
+.home-3 [data-panel='teaching'] .sec:first-child {
+  padding-bottom: 0;
+}

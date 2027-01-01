@@ -1,0 +1,73 @@
+---
+// Draft 2, "Guess first": the page opens with our guessing game. The hundred
+// homes stand at night, and the ones with internet have their lights on.
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import NowStrip from '../../src/components/NowStrip.astro';
+import Photo from '../../src/components/Photo.astro';
+import FigureRow from '../../src/components/FigureRow.astro';
+import Guess from '../../src/components/Guess.astro';
+import Part from './Part.astro';
+import { facts as f } from '../../src/data/facts';
+import { guessWords } from '../../src/data/guess';
+import './drafts.css';
+---
+
+<BaseLayout title="Draft 2: Guess first" pageClass="page-home home-2" noindex>
+  <NowStrip />
+  <div class="night">
+    <div class="wrap night-in">
+      <div class="night-words">
+        <h1>We teach kids in Hong Kong <span class="drawn-under">for free</span>, then tell the government what we saw in class.</h1>
+        <div class="actions">
+          <a class="btn-light" href="/policy">See what we told the government</a>
+          <a class="textlink" href="/teaching/sample-lesson">Try one of our lessons</a>
+        </div>
+      </div>
+      <section class="night-game" aria-labelledby="guess-h">
+        <h2 id="guess-h">{guessWords.title.en} <span>{guessWords.side.en}</span></h2>
+        <Guess />
+      </section>
+    </div>
+  </div>
+
+  <div class="answer">
+    <figure>
+      <Photo
+        name="teaching-classroom.jpg"
+        alt="A tutor leads a session at Ho Man Tin Ling To Catholic School while a pupil raises her hand to answer."
+        sizes="(min-width: 60rem) 58vw, 100vw"
+        position="62% 45%"
+        positionPhone="68% 40%"
+        eager
+      />
+      <figcaption>A tutoring session at Ho Man Tin Ling To Catholic School.</figcaption>
+    </figure>
+    <div class="answer-words">
+      <p class="lead">In 2024 we were teaching in schools with no AI lessons and no money to start any. In August 2025 we put what we saw into our Policy Address submission. The {f.aiForAll.budget} Budget gave <span class="drawn-circle">{f.aiForAll.amount.en}</span> to AI for All, the kind of programme we'd asked for.</p>
+      <p class="hero-sub">We're more than 35 students. We study how AI and economic policy are changing the city, send around {f.recsPerYear.word.en} recommendations a year to the government, and teach AI and economics, for free, to primary school children from underprivileged families.</p>
+      <p class="hand-note">Our tutors are still at secondary school themselves.</p>
+    </div>
+  </div>
+
+  <Part name="case" />
+  <div class="wrap big-figures">
+    <FigureRow
+      items={[
+        { figure: f.recsPerYear.value, label: 'recommendations a year' },
+        { figure: f.children.value, label: 'children taught' },
+        { figure: f.schools.value, label: 'partner schools' },
+        { figure: f.tutors.value, label: 'student tutors trained' },
+      ]}
+    />
+  </div>
+  <Part name="doors" />
+  <Part name="teaching" />
+  <Part name="policy" />
+  <Part name="cohort" />
+  <div class="pair">
+    <Part name="who" />
+    <Part name="current" />
+  </div>
+  <Part name="latest" />
+  <Part name="partners" />
+</BaseLayout>

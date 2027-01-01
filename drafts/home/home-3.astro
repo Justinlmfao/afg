@@ -1,0 +1,117 @@
+---
+// Draft 3, "Two halves": the visitor picks Policy or Teaching, and the page
+// shows that half. Everything is still on the page; without JavaScript both
+// halves simply follow each other.
+import BaseLayout from '../../src/layouts/BaseLayout.astro';
+import NowStrip from '../../src/components/NowStrip.astro';
+import Photo from '../../src/components/Photo.astro';
+import FigureRow from '../../src/components/FigureRow.astro';
+import Part from './Part.astro';
+import { facts as f } from '../../src/data/facts';
+import './drafts.css';
+---
+
+<BaseLayout title="Draft 3: Two halves" pageClass="page-home home-3" noindex>
+  <NowStrip />
+  <div class="wrap open">
+    <h1>We teach kids in Hong Kong <span class="drawn-under">for free</span>, then tell the government what we saw in class.</h1>
+    <div class="open-side">
+      <p class="lead">In 2024 we were teaching in schools with no AI lessons and no money to start any. In August 2025 we put what we saw into our Policy Address submission. The {f.aiForAll.budget} Budget gave <span class="drawn-circle">{f.aiForAll.amount.en}</span> to AI for All, the kind of programme we'd asked for.</p>
+      <div class="actions">
+        <a class="btn" href="/policy">See what we told the government</a>
+        <a class="textlink" href="/teaching/sample-lesson">Try one of our lessons</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="pick" role="group" aria-label="Choose what to read about">
+    <section class="pick-half tone-teaching" aria-labelledby="pick-teaching">
+      <Photo
+        name="teaching-classroom.jpg"
+        alt="A tutor leads a session at Ho Man Tin Ling To Catholic School while a pupil raises her hand to answer."
+        sizes="(min-width: 48rem) 50vw, 100vw"
+        position="66% 40%"
+        eager
+      />
+      <div class="band">
+        <h2 id="pick-teaching">Teaching</h2>
+        <p>Free tutoring for primary school children, run by student tutors we train ourselves, in seven schools.</p>
+        <p class="pick-number"><b>{f.bandUp.value}{f.bandUp.unit}</b> of our students have moved up at least one class band since {f.bandUp.since}</p>
+        <p class="pick-go">
+          <button class="btn-light" type="button" data-pick="teaching" aria-pressed="false" hidden>Show our teaching</button>
+          <a class="textlink" href="/teaching">How our lessons work</a>
+        </p>
+      </div>
+    </section>
+    <section class="pick-half tone-policy" aria-labelledby="pick-policy">
+      <Photo
+        name="vsa-2025-26-uses.jpg"
+        alt="A student presents what AI can be used for, in front of a projected list of ideas."
+        sizes="(min-width: 48rem) 50vw, 100vw"
+        position="50% 30%"
+        eager
+      />
+      <div class="band">
+        <h2 id="pick-policy">Policy</h2>
+        <p>We write recommendations to the Hong Kong government, and have responded to every Policy Address and Budget consultation since 2024.</p>
+        <p class="pick-number"><b>HK$50M</b> allocated to AI for All in the {f.aiForAll.budget} Budget, the kind of inclusive AI programme we'd been arguing for</p>
+        <p class="pick-go">
+          <button class="btn-light" type="button" data-pick="policy" aria-pressed="false" hidden>Show our policy work</button>
+          <a class="textlink" href="/policy">Every submission we've sent</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div id="half-teaching" class="pick-panel" data-panel="teaching" tabindex="-1" aria-label="Our teaching" role="region">
+    <Part name="teaching" />
+    <Part name="latest-teaching" />
+  </div>
+  <div id="half-policy" class="pick-panel" data-panel="policy" tabindex="-1" aria-label="Our policy work" role="region">
+    <Part name="case" />
+    <Part name="guess" />
+    <Part name="policy" />
+    <Part name="latest-policy" />
+  </div>
+
+  <div class="wrap big-figures">
+    <FigureRow
+      items={[
+        { figure: f.recsPerYear.value, label: 'recommendations a year' },
+        { figure: f.children.value, label: 'children taught' },
+        { figure: f.schools.value, label: 'partner schools' },
+        { figure: f.tutors.value, label: 'student tutors trained' },
+      ]}
+    />
+  </div>
+  <Part name="cohort" />
+  <Part name="who" />
+  <div class="wrap both-note">
+    <p class="hero-sub">We're more than 35 students. We study how AI and economic policy are changing the city, send around {f.recsPerYear.word.en} recommendations a year to the government, and teach AI and economics, for free, to primary school children from underprivileged families.</p>
+    <p class="hand-note">Our tutors are still at secondary school themselves.</p>
+  </div>
+  <Part name="current" />
+  <Part name="partners" />
+</BaseLayout>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const show = (half: string) => {
+    buttons.forEach((b) => {
+      b.hidden = false;
+      b.setAttribute('aria-pressed', String(b.dataset.pick === half));
+    });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== half));
+    document.querySelector('.pick')?.setAttribute('data-on', half);
+  };
+  show('teaching');
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      show(b.dataset.pick!);
+      const panel = document.getElementById(`half-${b.dataset.pick}`)!;
+      panel.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: 'start' });
+    })
+  );
+</script>
