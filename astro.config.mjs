@@ -36,17 +36,6 @@ export default defineConfig({
   // <head>, the sitemap and robots.txt are all built from this.
   site: 'https://aiforgoodhk.org',
   integrations: [
-    // Drafts of pages, kept in drafts/ and never published. To look at them:
-    //   DRAFTS=1 npx astro dev     then open /drafts/home-1 to home-4
-    process.env.DRAFTS && {
-      name: 'drafts',
-      hooks: {
-        'astro:config:setup': ({ injectRoute }) =>
-          ['1', '2', '3', '4'].forEach((n) =>
-            injectRoute({ pattern: `/drafts/home-${n}`, entrypoint: `./drafts/home/home-${n}.astro` })
-          ),
-      },
-    },
     mdx(),
     // sitemap-index.xml, listing every page with its other-language versions
     // so search engines can pair them up.
