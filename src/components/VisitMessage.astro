@@ -1,0 +1,42 @@
+---
+// On the Contact page: starts the message for a school that came from "Plan a
+// visit" (PlanVisit.astro). Only the choices offered there are accepted from
+// the address, and anything already typed is left alone.
+import { subjects, visit, visitWords as w, years } from '../data/visit';
+import { getLangFromUrl } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const words = {
+  max: visit.max,
+  years: Object.fromEntries(years.map((y) => [y.value, y.name[lang]])),
+  subjects: Object.fromEntries(subjects.map((s) => [s.value, s.name[lang]])),
+  comma: lang === 'en' ? ', ' : '、',
+  lines: [w.open, w.lineChildren, w.lineYears, w.lineSubjects, w.close].map((line) => line[lang]),
+};
+---
+
+<div id="visit-words" data-words={JSON.stringify(words)} hidden></div>
+
+<script>
+  const words = JSON.parse(document.querySelector<HTMLElement>('#visit-words')?.dataset.words ?? 'null');
+  const message = document.querySelector<HTMLTextAreaElement>('.contact-form textarea[name="message"]');
+  const asked = new URLSearchParams(location.search);
+  const children = Number(asked.get('children'));
+
+  if (words && message && !message.value && Number.isInteger(children) && children > 0 && children <= words.max) {
+    const pick = (names: Record<string, string>, values: string[]) =>
+      values.filter((v) => Object.hasOwn(names, v)).map((v) => names[v]).join(words.comma);
+    const years = pick(words.years, asked.getAll('years').slice(0, 1));
+    const subjects = pick(words.subjects, [...new Set(asked.getAll('subject'))]);
+    const [open, lineChildren, lineYears, lineSubjects, close] = words.lines;
+    const details = [
+      lineChildren.replace('{n}', String(children)),
+      years && lineYears.replace('{years}', years),
+      subjects && lineSubjects.replace('{subjects}', subjects),
+    ].filter(Boolean);
+    message.value = `${open}\n\n${details.join('\n')}\n\n${close} `;
+    message.rows = 9;
+    // The address points at the note for schools; show the form instead
+    window.addEventListener('load', () => message.form?.scrollIntoView({ block: 'start' }));
+  }
+</script>

@@ -92,6 +92,10 @@ Chinese changes.
 | A person's portrait | `photo:` in their file in `src/content/team/` |
 | The sample lesson's text (shown on Teaching and on its own page) | `src/pages/_lesson.astro` and `src/pages/zh/_lesson.astro` |
 | Chinese page copy | `src/pages/zh/*.astro`, then `npm run zh-hans` |
+| The guessing questions on Home | `src/data/guess.ts`, then `npm run zh-hans` |
+| The problem and hints on Teaching | `src/data/thinkfirst.ts`, then `npm run zh-hans` |
+| "Plan a visit" and the message it starts | `src/data/visit.ts`, then `npm run zh-hans` |
+| The slider on the retraining proposal | `src/data/oneworker.ts`, then `npm run zh-hans` |
 | A submission, module or team member | `src/content/**` (see below), then `npm run zh-hans` |
 | A Hong Kong word that should read differently on the mainland | the `TERMS` list in `scripts/generate-simplified.mjs` |
 | Colours, type sizes, spacing | the `:root` block in `src/styles/global.css` |

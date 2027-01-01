@@ -1,74 +1,112 @@
 ---
-// A hundred homes. The reader guesses how many low-income ones had internet,
-// then checks. Without JavaScript the answer is simply shown.
-import { guess, guessWords as w } from '../data/guess';
+// A few questions with a number out of a hundred. The reader guesses, checks,
+// then goes on to the next. Without JavaScript the answers are simply shown.
+import { rounds, guessWords as w } from '../data/guess';
 import { getLangFromUrl, localizePath } from '../i18n';
 
 const lang = getLangFromUrl(Astro.url);
-const homes = Array.from({ length: 100 }, (_, i) => i + 1);
+const hundred = Array.from({ length: 100 }, (_, i) => i + 1);
+const count = (n: number) => w.count[lang].replace('{n}', String(n)).replace('{all}', String(rounds.length));
 ---
 
-<div
-  class="guess"
-  data-answer={guess.answer}
-  data-close={w.close[lang]}
-  data-high={w.high[lang]}
-  data-low={w.low[lang]}
->
-  <p class="guess-question">{w.question[lang]}</p>
-  <div class="guess-homes" aria-hidden="true">
-    {homes.map((n) => <span class:list={[n <= guess.answer && 'is-on']} />)}
-  </div>
-  <div class="guess-ask">
-    <label>
-      <span>{w.label[lang]}</span>
-      <output>{guess.start}%</output>
-      <input type="range" name="guess" min="0" max="100" step="1" value={guess.start} />
-    </label>
-    <button class="btn" type="button">{w.check[lang]}</button>
-  </div>
-  <div class="guess-answer">
-    <p class="guess-verdict" role="status">{w.high[lang]}</p>
-    <div class="guess-after">
-      <p>{w.after[lang]}</p>
-      <p class="guess-links">
-        <a class="textlink" href={localizePath('/policy/think-first', lang)}>{w.link[lang]}</a>
-        <a class="guess-source" href={guess.source} rel="noopener">{w.sourceName[lang]}</a>
-      </p>
-    </div>
-  </div>
+<div class="guesses">
+  {
+    rounds.map((r, i) => (
+      <div
+        class="guess"
+        data-answer={r.answer}
+        data-unit={r.unit}
+        data-close={r.close[lang]}
+        data-high={r.high[lang]}
+        data-low={r.low[lang]}
+      >
+        <p class="guess-count">{count(i + 1)}</p>
+        <p class="guess-question" tabindex="-1">{r.question[lang]}</p>
+        <div class:list={['guess-homes', r.shape === 'block' && 'is-blocks']} aria-hidden="true">
+          {hundred.map((n) => <span class:list={[n <= r.answer && 'is-on']} />)}
+        </div>
+        <div class="guess-ask">
+          <label>
+            <span>{w.label[lang]}</span>
+            <output>{r.start}{r.unit}</output>
+            <input type="range" name={`guess-${i + 1}`} min="0" max="100" step="1" value={r.start} />
+          </label>
+          <button class="btn guess-check" type="button">{w.check[lang]}</button>
+        </div>
+        <div class="guess-answer">
+          <p class="guess-verdict" role="status">{r.high[lang]}</p>
+          <div class="guess-after">
+            <p>{r.after[lang]}</p>
+            <p class="guess-links">
+              <a class="textlink" href={localizePath(r.link.path, lang)}>{r.link.text[lang]}</a>
+              <a class="guess-source" href={r.source} rel="noopener">{r.sourceName[lang]}</a>
+            </p>
+            <button class:list={['guess-next', i < rounds.length - 1 ? 'btn' : 'textbutton']} type="button">
+              {i < rounds.length - 1 ? w.next[lang] : w.again[lang]}
+            </button>
+          </div>
+        </div>
+      </div>
+    ))
+  }
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.guess').forEach((box) => {
-    const answer = Number(box.dataset.answer);
-    const slider = box.querySelector('input')!;
-    const shown = box.querySelector('output')!;
-    const verdict = box.querySelector<HTMLElement>('.guess-verdict')!;
-    const homes = [...box.querySelectorAll('.guess-homes span')];
-    const fill = (n: number) => homes.forEach((home, i) => home.classList.toggle('is-on', i < n));
+  document.querySelectorAll<HTMLElement>('.guesses').forEach((set) => {
+    const boxes = [...set.querySelectorAll<HTMLElement>('.guess')];
 
-    const move = () => {
-      const n = Number(slider.value);
-      shown.textContent = `${n}%`;
-      slider.setAttribute('aria-valuetext', `${n}%`);
-      fill(n);
-    };
-    box.dataset.step = 'guess';
-    verdict.textContent = '';
-    slider.addEventListener('input', move);
-    move();
+    const begin = boxes.map((box) => {
+      const answer = Number(box.dataset.answer);
+      const slider = box.querySelector('input')!;
+      const shown = box.querySelector('output')!;
+      const verdict = box.querySelector<HTMLElement>('.guess-verdict')!;
+      const shapes = [...box.querySelectorAll('.guess-homes span')];
+      const fill = (n: number) => shapes.forEach((shape, i) => shape.classList.toggle('is-on', i < n));
 
-    box.querySelector('button')!.addEventListener('click', () => {
-      const n = Number(slider.value);
-      fill(answer);
-      // The homes between the guess and the truth are outlined
-      homes.forEach((home, i) => home.classList.toggle('is-gap', i >= Math.min(n, answer) && i < Math.max(n, answer)));
-      box.dataset.step = 'done';
-      verdict.textContent =
-        (Math.abs(n - answer) <= 3 ? box.dataset.close : n > answer ? box.dataset.high : box.dataset.low) ?? '';
-      verdict.tabIndex = -1;
-      verdict.focus({ preventScroll: true });
+      const move = () => {
+        const n = Number(slider.value);
+        shown.textContent = `${n}${box.dataset.unit}`;
+        slider.setAttribute('aria-valuetext', `${n}${box.dataset.unit}`);
+        fill(n);
+      };
+      slider.addEventListener('input', move);
+
+      box.querySelector('.guess-check')!.addEventListener('click', () => {
+        const n = Number(slider.value);
+        fill(answer);
+        // The shapes between the guess and the truth are outlined
+        shapes.forEach((shape, i) => shape.classList.toggle('is-gap', i >= Math.min(n, answer) && i < Math.max(n, answer)));
+        box.dataset.step = 'done';
+        verdict.textContent =
+          (Math.abs(n - answer) <= 3 ? box.dataset.close : n > answer ? box.dataset.high : box.dataset.low) ?? '';
+        verdict.tabIndex = -1;
+        verdict.focus({ preventScroll: true });
+      });
+
+      return () => {
+        box.dataset.step = 'guess';
+        verdict.textContent = '';
+        slider.value = slider.defaultValue;
+        shapes.forEach((shape) => shape.classList.remove('is-gap'));
+        move();
+      };
     });
+
+    const show = (n: number) => {
+      boxes.forEach((box, i) => (box.hidden = i !== n));
+      begin[n]();
+    };
+    show(0);
+
+    // On to the next question, or back to the first after the last
+    boxes.forEach((box, i) =>
+      box.querySelector('.guess-next')!.addEventListener('click', () => {
+        const n = (i + 1) % boxes.length;
+        show(n);
+        const question = boxes[n].querySelector<HTMLElement>('.guess-question')!;
+        question.focus({ preventScroll: true });
+        if (question.getBoundingClientRect().top < 80) question.scrollIntoView({ block: 'center' });
+      })
+    );
   });
 </script>

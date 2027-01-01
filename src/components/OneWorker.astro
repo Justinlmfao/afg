@@ -1,0 +1,55 @@
+---
+// A slider: what one worker would get for retraining while still in a job,
+// then and under our proposal. Without JavaScript it shows one example.
+import { allowance as a, oneWorker as w } from '../data/oneworker';
+import { getLangFromUrl } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const money = (n: number) =>
+  w.money[lang].replace('{n}', n.toLocaleString('en', { minimumFractionDigits: n % 1 ? 2 : 0 }));
+---
+
+<section class="sec no-print" aria-labelledby="one-worker">
+  <div class="wrap rail">
+    <div class="rail-head">
+      <h2 id="one-worker">{w.title[lang]}</h2>
+      <p>{w.side[lang]}</p>
+    </div>
+    <div class="worker" data-rate={a.perSession} data-most={a.perSession * a.sessions} data-money={w.money[lang]}>
+      <label>
+        <span>{w.sessions[lang]}</span>
+        <output>{a.start}</output>
+        <input type="range" name="sessions" min="0" max={a.sessions} step="1" value={a.start} />
+      </label>
+      <dl>
+        <div>
+          <dt>{w.today[lang]}</dt>
+          <dd><b>{money(0)}</b> {w.todayText[lang]}</dd>
+        </div>
+        <div>
+          <dt>{w.ours[lang]}</dt>
+          <dd><b data-show role="status">{money(a.perSession * a.start)}</b> {w.oursText[lang]}</dd>
+          <dd class="worker-bar" aria-hidden="true"><span style={`--v: ${a.start / a.sessions}`} /></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.worker').forEach((box) => {
+    const slider = box.querySelector('input')!;
+    const shown = box.querySelector('output')!;
+    const total = box.querySelector('[data-show]')!;
+    const bar = box.querySelector<HTMLElement>('.worker-bar span')!;
+    const work = () => {
+      const n = Number(slider.value) * Number(box.dataset.rate);
+      const text = n.toLocaleString('en', { minimumFractionDigits: n % 1 ? 2 : 0 });
+      shown.textContent = slider.value;
+      total.textContent = (box.dataset.money ?? '').replace('{n}', text);
+      bar.style.setProperty('--v', String(n / Number(box.dataset.most)));
+    };
+    slider.addEventListener('input', work);
+    work();
+  });
+</script>

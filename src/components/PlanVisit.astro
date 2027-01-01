@@ -1,0 +1,61 @@
+---
+// For schools: how many children, which years and which subjects. It shows
+// how many tutors we'd plan for, then opens the Contact form with the
+// message started. A plain form, so it also works without JavaScript.
+import { subjects, visit, visitWords as w, years } from '../data/visit';
+import { getLangFromUrl, localizePath } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const tutors = Math.ceil(visit.start / visit.perGroup) * visit.tutorsPerGroup;
+---
+
+<form
+  class="plan"
+  method="get"
+  action={`${localizePath('/get-involved', lang)}/#schools`}
+  data-group={visit.perGroup}
+  data-tutors={visit.tutorsPerGroup}
+  data-words={w.tutors[lang]}
+>
+  <label class="plan-count">
+    <span>{w.children[lang]}</span>
+    <output>{visit.start}</output>
+    <input type="range" name="children" min={visit.min} max={visit.max} step="1" value={visit.start} />
+  </label>
+  <fieldset>
+    <legend>{w.years[lang]}</legend>
+    <div class="chips">
+      {years.map((y) => <label><input type="radio" name="years" value={y.value} /><span>{y.name[lang]}</span></label>)}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>{w.subjects[lang]}</legend>
+    <div class="chips">
+      {subjects.map((s) => <label><input type="checkbox" name="subject" value={s.value} /><span>{s.name[lang]}</span></label>)}
+    </div>
+  </fieldset>
+  <div class="plan-result">
+    <p class="plan-tutors" role="status">{w.tutors[lang].replace('{n}', String(tutors))}</p>
+    <p class="plan-why">{w.why[lang]}</p>
+  </div>
+  <button class="btn" type="submit">{w.send[lang]}</button>
+  <p class="plan-after">{w.after[lang]}</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.plan').forEach((form) => {
+    const slider = form.querySelector<HTMLInputElement>('input[name="children"]')!;
+    const shown = form.querySelector('output')!;
+    const line = form.querySelector('.plan-tutors')!;
+    const work = () => {
+      const tutors = Math.ceil(Number(slider.value) / Number(form.dataset.group)) * Number(form.dataset.tutors);
+      const text = (form.dataset.words ?? '').replace('{n}', String(tutors));
+      shown.textContent = slider.value;
+      if (line.textContent !== text) line.textContent = text;
+    };
+    slider.addEventListener('input', work);
+    // The browser may bring back an earlier choice
+    window.addEventListener('pageshow', work);
+    work();
+  });
+</script>

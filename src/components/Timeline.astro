@@ -1,7 +1,9 @@
 ---
 // The story so far: a date, whose doing it was, and one sentence. The dot
 // takes the colour of the work; the government's own steps get a hollow one.
-import { story, whoWords, nowWord } from '../data/story';
+// The buttons above it show one side at a time; they need JavaScript, so
+// they stay hidden without it.
+import { filterWords, story, whoWords, nowWord } from '../data/story';
 import { formatDate, machineDate } from '../lib/dates';
 import { getLangFromUrl, localizePath } from '../i18n';
 
@@ -9,10 +11,18 @@ const lang = getLangFromUrl(Astro.url);
 const tone = { both: '', policy: 'tone-policy', teaching: 'tone-teaching', government: 'is-gov' };
 ---
 
+<div class="timeline-box">
+<div class="chips timeline-show" role="group" aria-label={filterWords.label[lang]} hidden>
+  {
+    (['all', 'us', 'government'] as const).map((side) => (
+      <button type="button" data-show={side} aria-pressed={side === 'all' ? 'true' : 'false'}>{filterWords[side][lang]}</button>
+    ))
+  }
+</div>
 <ol class="timeline">
   {
     story.map((m) => (
-      <li class={tone[m.who]}>
+      <li class={tone[m.who]} data-side={m.who === 'government' ? 'government' : 'us'}>
         <p class="timeline-when">
           {m.date ? (
             machineDate(m.date) ? <time datetime={m.date}>{formatDate(m.date, lang)}</time> : formatDate(m.date, lang)
@@ -28,3 +38,22 @@ const tone = { both: '', policy: 'tone-policy', teaching: 'tone-teaching', gover
     ))
   }
 </ol>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.timeline-box').forEach((box) => {
+    const buttons = [...box.querySelectorAll<HTMLButtonElement>('[data-show]')];
+    const moments = [...box.querySelectorAll<HTMLElement>('.timeline li')];
+    box.querySelector<HTMLElement>('.timeline-show')!.hidden = false;
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const side = button.dataset.show;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        moments.forEach((m) => (m.hidden = side !== 'all' && m.dataset.side !== side));
+        // The line stops at the last one showing
+        const last = moments.filter((m) => !m.hidden).pop();
+        moments.forEach((m) => m.classList.toggle('is-last', m === last));
+      })
+    );
+  });
+</script>
