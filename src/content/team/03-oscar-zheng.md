@@ -1,5 +1,7 @@
 ---
 name: "Oscar Zheng"
+name_zh: "鄭君堯"
+name_hans: "郑君尧"
 role: "Co-founder & Research"
 photo: "team-oscar-zheng.jpg"
 role_zh: "共同創辦人．研究"

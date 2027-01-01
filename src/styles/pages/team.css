@@ -64,6 +64,24 @@
     object-fit: cover;
   }
 
+  /* Signed under the portrait, like a photograph given to someone */
+  .member-portrait {
+    width: fit-content;
+  }
+
+  .member-portrait .signature {
+    width: 9rem;
+    margin: 0.9rem auto 0;
+  }
+
+  .member-portrait .signature-zh {
+    width: fit-content;
+  }
+
+  .member-portrait .signature-zh svg {
+    height: 3rem;
+  }
+
   .member-role {
     margin-top: 0.6rem;
     font-size: var(--step-1);
@@ -171,8 +189,24 @@
       align-items: start;
     }
 
+    .member-portrait {
+      width: auto;
+    }
+
     .member-photo img {
       width: 100%;
+    }
+
+    .member-portrait .signature {
+      width: 12.5rem;
+    }
+
+    .member-portrait .signature-zh {
+      width: fit-content;
+    }
+
+    .member-portrait .signature-zh svg {
+      height: 4rem;
     }
 
     .member-others {

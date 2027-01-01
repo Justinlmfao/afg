@@ -119,6 +119,9 @@ const team = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/team' }),
   schema: z.object({
     name: z.string(),
+    // The Chinese name: signed by hand on the Chinese pages (Signature.astro)
+    name_zh: z.string().optional(),
+    name_hans: z.string().optional(),
     role: z.string(),
     // A portrait in src/assets/photos/: head and shoulders, 4 wide to 5 tall.
     photo: z.string().optional(),

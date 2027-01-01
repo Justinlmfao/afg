@@ -7,10 +7,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageTop from '../../components/PageTop.astro';
 import Photo from '../../components/Photo.astro';
+import Signature from '../../components/Signature.astro';
 import '../../styles/pages/team.css';
 import { getCollection, render } from 'astro:content';
 import { teamWords } from '../../data/team';
-import { firstName, memberPath } from '../../lib/team';
+import { firstName, memberPath, memberSlug } from '../../lib/team';
 import { getLangFromUrl, localizePath } from '../../i18n';
 
 const lang = getLangFromUrl(Astro.url);
@@ -20,7 +21,9 @@ const members = await Promise.all(
     .filter((m) => !m.data.draft)
     .sort((a, b) => a.data.order - b.data.order)
     .map(async (m) => ({
+      slug: memberSlug(m.id),
       name: m.data.name,
+      chinese: m.data.name_zh,
       path: memberPath(m.data.name),
       role: m.data.role_zh ?? m.data.role,
       photo: m.data.photo,
@@ -67,7 +70,7 @@ const members = await Promise.all(
       </figure>
       <div class="people">
         {
-          members.map(({ name, path, role, photo, paras, Bio }) =>
+          members.map(({ slug, name, chinese, path, role, photo, paras, Bio }) =>
             paras || Bio ? (
               <details class="person">
                 <summary>
@@ -75,6 +78,7 @@ const members = await Promise.all(
                   <span class="person-head">
                     <h2>{name}</h2>
                     <span class="person-role">{role}</span>
+                    <Signature slug={slug} lang={lang} label={chinese} />
                   </span>
                 </summary>
                 <div class="prose" lang={paras ? undefined : 'en'}>
@@ -88,6 +92,7 @@ const members = await Promise.all(
                 <span class="person-head">
                   <h2>{name}</h2>
                   <span class="person-role">{role}</span>
+                  <Signature slug={slug} lang={lang} label={chinese} />
                 </span>
               </div>
             )

@@ -1,5 +1,7 @@
 ---
 name: "Ka Hei Ng"
+name_zh: "伍家希"
+name_hans: "伍家希"
 role: "Vice President & Co-founder"
 photo: "team-ka-hei-ng.jpg"
 role_zh: "副會長兼共同創辦人"
