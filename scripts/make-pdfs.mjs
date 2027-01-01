@@ -1,9 +1,11 @@
 // Make the PDFs people can download, from the pages themselves.
 //
 //   npm run build && npm run pdfs
+//   npm run pdfs -- sample-lesson worksheet     (only these)
 //
-// Run it again whenever the words of a proposal, the AI for All story or
-// "On the record" change, and commit the files it writes to public/research/.
+// Run it again whenever the words of a proposal, the AI for All story,
+// "On the record" or the sample lesson change, and commit the files it writes
+// to public/research/ and public/lessons/.
 // It needs Playwright with Chromium, and the Noto CJK fonts for Chinese
 // (on Ubuntu: apt install fonts-noto-cjk).
 import fs from 'node:fs';
@@ -21,7 +23,9 @@ const jobs = [
   { name: 'ai-for-all', path: '/policy/', keep: ['#ai-for-all', '#record'] },
   { name: 'think-first', path: '/policy/think-first/' },
   { name: 'retrain-before-redundancy', path: '/policy/retrain-before-redundancy/' },
-];
+  { name: 'sample-lesson', dir: 'lessons', path: '/teaching/sample-lesson/' },
+  { name: 'worksheet', dir: 'lessons', path: '/teaching/sample-lesson/', keep: ['#worksheet'] },
+].filter((job) => process.argv.length < 3 || process.argv.includes(job.name));
 const words = {
   en: { site: 'AI For Good Hong Kong', title: 'AI for All' },
   zh: { site: 'AI For Good 香港', title: 'AI for All' },
@@ -50,6 +54,22 @@ const style = (cjk) => `
   h3, h4, dt, .person-head, .record-asked, .paper p:has(+ table) { break-after: avoid; }
   .record-asked, .record-list li, .paper li, .paper table, tr, .meters, figure { break-inside: avoid; }
   a { color: inherit; }
+  .lesson-sheet, .sheet { max-width: none !important; break-inside: avoid; }
+  .sec:has(#worksheet) { break-before: page; }
+  .pdf-head + .sec { break-before: auto !important; }
+  .pdf-head + .sec .lesson-sheet { break-before: auto !important; }
+  .rail-head:has(#worksheet) { display: none; }
+  p:has(+ ul), p:has(+ ol) { break-after: avoid; }
+  /* Room to write by hand */
+  .lesson-sheet .sheet { padding: 26px 28px 30px !important; font-size: 16px; }
+  .lesson-sheet .sheet-title { font-size: 24px !important; margin-block: 4px 14px !important; }
+  .lesson-sheet td { height: 84px; }
+  .lesson-sheet table { table-layout: fixed; width: 100% !important; }
+  .lesson-sheet .blank { width: 185px !important; }
+  .lesson-sheet th { padding-block: 10px !important; font-size: 13px !important; }
+  .lesson-sheet table { margin-bottom: 34px !important; }
+  .lesson-sheet li { padding-block: 26px 20px !important; font-size: 17px !important; line-height: 2.5 !important; }
+  .sec:has(#worksheet) .lesson-sheet { break-before: auto !important; }
 `;
 
 for (const [lang, prefix] of Object.entries(langs)) {
@@ -76,7 +96,7 @@ for (const [lang, prefix] of Object.entries(langs)) {
         note.textContent = `aiforgoodhk.org${url}`;
         head.append(note);
         main.prepend(head);
-        document.title = keep ? `${w.title}: ${w.site}` : document.title;
+        document.title = keep?.includes('#worksheet') ? `${document.querySelector('.sheet-name').textContent}: ${w.site}` : keep ? `${w.title}: ${w.site}` : document.title;
         // Links inside the site still work from the PDF
         document.querySelectorAll('main a[href^="/"], main a[href^="#"]').forEach((a) => {
           a.href = new URL(a.getAttribute('href'), `https://aiforgoodhk.org${url}`).href;
@@ -88,7 +108,9 @@ for (const [lang, prefix] of Object.entries(langs)) {
       await document.fonts.ready;
       await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
     });
-    const file = `public/research/${job.name}-${lang}.pdf`;
+    const dir = `public/${job.dir ?? 'research'}`;
+    fs.mkdirSync(dir, { recursive: true });
+    const file = `${dir}/${job.name}-${lang}.pdf`;
     await page.pdf({
       path: file,
       format: 'A4',

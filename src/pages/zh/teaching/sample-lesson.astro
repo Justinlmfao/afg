@@ -8,6 +8,7 @@ import Worksheet from '../../../components/Worksheet.astro';
 import TryIt from '../../../components/TryIt.astro';
 import Lesson from '../_lesson.astro';
 import '../../../styles/pages/teaching.css';
+import { getLangFromUrl } from '../../../i18n';
 ---
 
 <BaseLayout
@@ -26,6 +27,10 @@ import '../../../styles/pages/teaching.css';
       <li><span>時長</span>60 分鐘</li>
       <li><span>人手</span>每 8–10 位學生配 2 位導師</li>
     </ul>
+    <div class="actions no-print">
+      <a class="btn-light" href={`/lessons/sample-lesson-${getLangFromUrl(Astro.url)}.pdf`} download>下載教案（PDF）</a>
+      <a class="textlink" href={`/lessons/worksheet-${getLangFromUrl(Astro.url)}.pdf`} download>只要工作紙（PDF）</a>
+    </div>
   </PageTop>
 
   <section class="sec no-print" aria-labelledby="try">
